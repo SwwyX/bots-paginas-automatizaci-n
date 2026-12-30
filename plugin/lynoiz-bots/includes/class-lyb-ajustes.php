@@ -20,6 +20,8 @@ class LYB_Ajustes {
             'bot_lado' => 'derecha',
             'bot_saludo' => '',
             'preguntas' => '',
+            'carro' => 0,
+            'carro_horas' => 2,
             'agenda' => 0,
             'agenda_horas' => "lunes a viernes: 09:00-13:00, 15:00-18:00",
             'agenda_cerrado' => '',
@@ -30,9 +32,11 @@ class LYB_Ajustes {
             'google_calendario' => '',
             'google_clave' => '',
             'aviso_pedido' => 1,
+            'aviso_caja' => 0,
             'aviso_stock_bajo' => 1,
             'aviso_agotado' => 1,
             'aviso_volvio' => 1,
+            'respaldo' => 'diario',
             'resumen' => 'diario',
             'resumen_hora' => 20,
             'correo_via' => 'wordpress',
@@ -106,10 +110,13 @@ class LYB_Ajustes {
         if (in_array($texto('bot_lado'), ['derecha', 'izquierda'], true)) {
             $sale['bot_lado'] = $texto('bot_lado');
         }
-        foreach (['aviso_pedido', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio', 'bot_cliente', 'agenda'] as $k) {
+        foreach (['aviso_pedido', 'aviso_caja', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio', 'bot_cliente', 'agenda', 'carro'] as $k) {
             if (array_key_exists($k, $entra)) {
                 $sale[$k] = empty($entra[$k]) ? 0 : 1;
             }
+        }
+        if (in_array($texto('respaldo'), ['no', 'diario', '4horas'], true)) {
+            $sale['respaldo'] = $texto('respaldo');
         }
         if (in_array($texto('resumen'), ['no', 'diario', 'semanal'], true)) {
             $sale['resumen'] = $texto('resumen');
@@ -140,7 +147,7 @@ class LYB_Ajustes {
             }
             $sale['agenda_horas'] = $v;
         }
-        foreach (['agenda_paso' => [5, 240], 'agenda_pausa' => [0, 240], 'agenda_anticipo' => [0, 720], 'agenda_dias' => [1, 365]] as $k => [$min, $max]) {
+        foreach (['agenda_paso' => [5, 240], 'agenda_pausa' => [0, 240], 'agenda_anticipo' => [0, 720], 'agenda_dias' => [1, 365], 'carro_horas' => [1, 48]] as $k => [$min, $max]) {
             if (($v = $texto($k)) !== null && ctype_digit($v) && (int) $v >= $min && (int) $v <= $max) {
                 $sale[$k] = (int) $v;
             }

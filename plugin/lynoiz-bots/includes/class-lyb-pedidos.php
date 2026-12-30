@@ -29,9 +29,16 @@ class LYB_Pedidos {
         }
     }
 
+    public static function de_caja($pedido) {
+        return $pedido->get_created_via() === 'woocommerce-pos';
+    }
+
     private static function avisar($pedido, $estados) {
         if (!$pedido || !LYB_Ajustes::ver('aviso_pedido')) {
             return;
+        }
+        if (self::de_caja($pedido) && !LYB_Ajustes::ver('aviso_caja')) {
+            return; // quien vende en el mostrador ya sabe que vendió
         }
         $id = $pedido->get_id();
         $pagado = $pedido->has_status(['processing', 'completed']);

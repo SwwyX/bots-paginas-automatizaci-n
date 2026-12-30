@@ -36,6 +36,10 @@ class LYB_Panel {
             set_transient('lyb_prueba_google', is_wp_error($g) ? $g->get_error_message() : 'ok', 60);
             is_wp_error($g) || delete_option('lyb_google_error');
             $res = 'google';
+        } elseif ($que === 'caja') {
+            $res = LYB_Caja::poner_tope() ? 'caja' : 'nada';
+        } elseif ($que === 'respaldo') {
+            $res = LYB_Respaldo::programar() ? 'respaldo' : 'respaldo-no';
         } elseif ($que === 'reintentar') {
             LYB_Avisos::reintentar_fallidos();
             LYB_Avisos::procesar();
@@ -89,6 +93,17 @@ class LYB_Panel {
         if (isset($_GET['settings-updated']) && !get_settings_errors(LYB_Ajustes::OPCION)) {
             echo '<div class="notice notice-success"><p>Cambios guardados.</p></div>';
         }
+        $res = sanitize_key($_GET['res'] ?? '');
+        if (strpos($res, 'respaldo') === 0) {
+            echo '<div class="notice notice-' . ($res === 'respaldo' ? 'success' : 'error') . '"><p>' . ($res === 'respaldo' ? 'Copias programadas.' : 'No se pudieron programar las copias. Revisa UpdraftPlus.') . '</p></div>';
+        }
+        if (LYB_Caja::activa() && !LYB_Caja::con_tope()) {
+            echo '<div class="notice notice-warning"><div style="padding:8px 0">La caja puede vender productos sin stock. ';
+            self::boton('caja', 'Impedir ventas sin stock');
+            echo '</div></div>';
+        } elseif ($res === 'caja') {
+            echo '<div class="notice notice-success"><p>Listo: la caja ya no vende más de lo que hay.</p></div>';
+        }
         if ($g = get_transient('lyb_prueba_google')) {
             delete_transient('lyb_prueba_google');
             echo '<div class="notice notice-' . ($g === 'ok' ? 'success' : 'error') . '"><p>' . esc_html($g === 'ok' ? 'Google Calendar está conectado y puedo ver tus horas ocupadas.' : "Google Calendar: $g") . '</p></div>';
@@ -115,10 +130,15 @@ class LYB_Panel {
         } else {
             echo '<table class="form-table" role="presentation">';
             self::campo('aviso_pedido', 'Pedido nuevo', 'si');
+            if (LYB_Caja::activa() || LYB_Ajustes::ver('aviso_caja')) {
+                self::campo('aviso_caja', 'Avisar también las ventas de la caja', 'si');
+            }
             self::campo('aviso_stock_bajo', 'Producto que se está acabando', 'si', 'El mínimo se define en WooCommerce, general o por producto.');
             self::campo('aviso_agotado', 'Producto agotado', 'si');
             self::campo('aviso_volvio', 'Producto que volvió a tener stock', 'si');
             self::campo('resumen', 'Resumen de ventas', 'lista', '', ['no' => 'No enviar', 'diario' => 'Todos los días', 'semanal' => 'Los lunes']);
+            self::campo('carro', 'Recordar carros abandonados', 'si', 'Agrega una casilla en el pago. Solo le escribe, una vez, a quien la marque.');
+            self::campo('carro_horas', 'Enviar el recordatorio después de (horas)', 'number');
             self::campo('resumen_hora', 'Hora del resumen', 'lista', 'Hora del sitio: ' . wp_timezone_string() . '.', $horas);
             echo '</table>';
         }
@@ -136,6 +156,9 @@ class LYB_Panel {
         if ($e = get_option('lyb_google_error')) {
             echo '<div class="notice notice-error inline"><p>Google Calendar: ' . esc_html($e) . '</p></div>';
         }
+        echo '<h2>Respaldo</h2><table class="form-table" role="presentation">';
+        self::campo('respaldo', 'Copias del sitio', 'lista', 'Las hace UpdraftPlus. Aquí se vigila que existan y se avisa si fallan. Después de guardar, usa el botón «Programar copias», más abajo.', ['diario' => 'Todos los días', '4horas' => 'Datos cada 4 horas y archivos todos los días', 'no' => 'No vigilar']);
+        echo '</table>';
         echo '<h2>Cómo salen los correos</h2><table class="form-table" role="presentation">';
         self::campo('correo_via', 'Envío', 'lista', 'Con el envío del hosting los correos suelen caer en spam. Es mejor conectar una cuenta.', ['wordpress' => 'El del hosting', 'smtp' => 'Cuenta propia (Brevo, Gmail u otra)']);
         self::campo('smtp_servidor', 'Servidor', 'text', 'Brevo: smtp-relay.brevo.com. Gmail: smtp.gmail.com.');
@@ -152,6 +175,9 @@ class LYB_Panel {
         self::boton('probar', 'Enviar aviso de prueba');
         if (LYB_Google::conectado()) {
             self::boton('google', 'Probar Google Calendar');
+        }
+        if (LYB_Respaldo::activo() && LYB_Ajustes::ver('respaldo') !== 'no') {
+            self::boton('respaldo', 'Programar copias');
         }
         self::boton('reintentar', 'Reintentar los que fallaron');
         echo '</p><table class="widefat striped"><thead><tr><th>Fecha</th><th>Aviso</th><th>Por</th><th>Estado</th></tr></thead><tbody>';

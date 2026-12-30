@@ -87,6 +87,9 @@ class LYB_Bot_Cliente {
         if (trim($n) === '') {
             return self::armar('Escríbeme tu pregunta y la busco.');
         }
+        if (preg_match('/ (?:suicid\w+|(?:quitar|arrancar|sacar)me la vida|(?:quiero|quisiera|voy a|pienso en|ganas de|kiero) (?:morir|matar)me|(?:quiero|quisiera|prefiero|kiero) morir(?! de)|no quiero (?:seguir )?(?:viviendo|vivir)(?! en| con| de)|acabar con mi vida|mi vida no tiene sentido) /', $n)) {
+            return self::armar("Lamento mucho que estés pasando por esto. Yo soy un asistente automático y no puedo acompañarte como mereces, pero hay personas que sí.\n\nSi estás en Chile, llama ahora al *4141: es gratis y atienden psicólogos las 24 horas. Si estás en peligro, llama al 131 o pídele a alguien cercano que te acompañe.");
+        }
         $es = function ($patron) use ($n) {
             return (bool) preg_match("/ (?:$patron)/", $n);
         };

@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 3;
+    const VERSION = 4;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -116,6 +116,29 @@ class LYB_BD {
   PRIMARY KEY  (celda),
   KEY reserva (reserva)
 ) ENGINE=InnoDB $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('carros') . " (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  sesion char(64) NOT NULL,
+  correo varchar(150) NOT NULL,
+  contenido longtext NOT NULL,
+  total decimal(19,4) NOT NULL DEFAULT 0,
+  estado varchar(12) NOT NULL,
+  codigo char(32) NOT NULL,
+  pedido bigint(20) unsigned NOT NULL DEFAULT 0,
+  creado bigint(20) unsigned NOT NULL,
+  actualizado bigint(20) unsigned NOT NULL,
+  avisado bigint(20) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id),
+  UNIQUE KEY codigo (codigo),
+  KEY sesion (sesion),
+  KEY correo (correo),
+  KEY espera (estado,actualizado)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('bajas') . " (
+  huella char(64) NOT NULL,
+  PRIMARY KEY  (huella)
+) $juego;");
+        delete_option('lyb_indice_listo'); // el índice se rehace si cambió la forma de buscar
         update_option('lyb_bd', self::VERSION);
     }
 

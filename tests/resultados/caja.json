@@ -1,0 +1,178 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T23:01:28+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Caja: el mismo stock que la web": [
+            {
+                "caso": "la caja viene sin tope y el botón lo pone",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vende 1 de 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vende 3 de 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vende 10 de 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos productos en una venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la web muestra lo que quedó",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la caja ve lo que se vendió en la web",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta en la web y después en la caja",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la caja vende el último: la web ya no lo ofrece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no vende más de lo que hay",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta abierta (sin cobrar) no descuenta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta abierta que se cobra después descuenta una vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "anular la venta devuelve el stock",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto con tallas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto que no lleva cuenta de stock",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin sesión no se puede vender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un cliente registrado no puede vender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Caja: avisos e informes": [
+            {
+                "caso": "había 10, la caja vende 9",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "había 10, la caja vende 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "había 10, la caja vende 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "había 3, la caja vende 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "había 2, la caja vende 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "había 1, la caja vende 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la venta de caja no manda «pedido nuevo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si el dueño lo pide, sí avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el pedido web sigue avisando",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado en la web, aviso igual que en la caja",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas de hoy suma caja y web, y las separa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin caja no aparece la separación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta abierta no cuenta como venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo más vendido incluye la caja",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el bot de clientes ve el stock de la caja",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

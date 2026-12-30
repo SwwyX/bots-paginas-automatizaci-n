@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-30T22:35:46+00:00",
+    "fecha": "2026-12-30T22:42:07+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -73,6 +73,31 @@
             },
             {
                 "caso": "«filtro»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen kafe etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vlend de la kasa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«asesorios»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colonbia uila»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«prensa fransesa»",
                 "ok": true,
                 "error": ""
             },
@@ -364,6 +389,26 @@
             },
             {
                 "caso": "«qué productos tienen»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me quiero morir de risa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero morir»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no quiero seguir viviendo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«estoy pensando en el suicidio»",
                 "ok": true,
                 "error": ""
             },

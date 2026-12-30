@@ -16,4 +16,20 @@ bot_cliente|class-lyb-bot-cliente.php|if (!$correo && !$fono) {|if (false) {
 agenda|class-lyb-agenda.php|return $ok === count($v);|return true;
 agenda|class-lyb-agenda.php|} elseif ($g) {|} elseif (false) {
 agenda|class-lyb-google.php|OPENSSL_ALGO_SHA256)) {|OPENSSL_ALGO_SHA1)) {
-agenda|class-lyb-agenda.php|AND recordada=0", $r->id)|", $r->id)
+agenda|class-lyb-agenda.php|&& $r->creado < $r->inicio - DAY_IN_SECONDS) {|) {
+carro|class-lyb-carro.php|&& !self::ya_compro($c)|
+carro|class-lyb-carro.php|&& !$hace_poco|
+carro|class-lyb-carro.php|IF(estado='avisado','recuperado','comprado')|'comprado'
+carro|class-lyb-carro.php|$desde + self::HOLGURA|time()
+carro|class-lyb-carro.php|&& $_SERVER['REQUEST_METHOD'] === 'POST'|
+carro|class-lyb-carro.php|&& $p->is_in_stock()|
+carro|../assets/bot.js|(cart|checkout)|(nada)
+carro|class-lyb-carro.php|if (!$acepta|if (false
+carro|class-lyb-carro.php|self::de_baja($correo)) {|false) {
+respaldo|class-lyb-respaldo.php|!is_file($dir . basename($f))|false && !is_file('')
+respaldo|class-lyb-respaldo.php|&& !$gracia|
+respaldo|class-lyb-respaldo.php|$e['mal'] = 0;|
+respaldo|class-lyb-respaldo.php|WHERE estado IN ('espera','enviando')|WHERE 0
+caja|class-lyb-pedidos.php|=== 'woocommerce-pos'|=== 'x'
+caja|class-lyb-caja.php|'prevent_overselling' => true|'prevent_overselling' => false
+caja|class-lyb-informes.php|$r['caja'] += LYB_Pedidos::de_caja($p) ? $neto : 0;|

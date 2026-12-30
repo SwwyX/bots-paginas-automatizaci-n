@@ -11,7 +11,7 @@ class LYB_Informes {
 
     /** @param int $desde @param int $hasta Marcas de tiempo; $hasta no se incluye. */
     public static function ventas($desde, $hasta) {
-        $r = ['pedidos' => 0, 'total' => 0.0, 'por_pagar' => 0, 'productos' => []];
+        $r = ['pedidos' => 0, 'total' => 0.0, 'caja' => 0.0, 'por_pagar' => 0, 'productos' => []];
         $pagina = 1;
         do {
             $pedidos = wc_get_orders([
@@ -20,7 +20,9 @@ class LYB_Informes {
             ]);
             foreach ($pedidos as $p) {
                 $r['pedidos']++;
-                $r['total'] += (float) $p->get_total() - (float) $p->get_total_refunded();
+                $neto = (float) $p->get_total() - (float) $p->get_total_refunded();
+                $r['total'] += $neto;
+                $r['caja'] += LYB_Pedidos::de_caja($p) ? $neto : 0;
                 foreach ($p->get_items() as $id => $item) {
                     $cantidad = $item->get_quantity() + $p->get_qty_refunded_for_item($id);
                     if ($cantidad <= 0) {
@@ -41,6 +43,11 @@ class LYB_Informes {
             return [$b['cantidad'], $b['total']] <=> [$a['cantidad'], $a['total']];
         });
         return $r;
+    }
+
+    /** Frase que separa caja y web; vacía si no se usa la caja. */
+    public static function por_canal($v) {
+        return $v['caja'] ? 'En caja: ' . self::plata($v['caja']) . '. En la web: ' . self::plata($v['total'] - $v['caja']) . '.' : '';
     }
 
     /** Productos en un estado: 'poco' o 'agotado'. */

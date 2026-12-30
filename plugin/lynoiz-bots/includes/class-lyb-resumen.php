@@ -49,6 +49,9 @@ class LYB_Resumen {
         $titulo = ($cada === 'semanal' ? 'Resumen de la semana' : 'Resumen del día') . ": $total";
         $lineas = ['Del ' . $desde->format('d/m H:i') . ' al ' . $hasta->format('d/m H:i')];
         $lineas[] = $v['pedidos'] ? "Pedidos: {$v['pedidos']}. Promedio por pedido: " . LYB_Informes::plata($v['total'] / $v['pedidos']) : 'No hubo ventas en este período.';
+        if ($canal = LYB_Informes::por_canal($v)) {
+            $lineas[] = $canal;
+        }
         if ($v['por_pagar']) {
             $lineas[] = "Pedidos esperando confirmación de pago: {$v['por_pagar']}";
         }

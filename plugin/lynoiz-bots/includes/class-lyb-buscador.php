@@ -26,6 +26,12 @@ class LYB_Buscador {
         return trim(preg_replace('/[^a-z0-9]+/', ' ', $t));
     }
 
+    /** Escribe la palabra como suena, para que "kafe", "prenza" o "vlend" calcen igual. */
+    public static function sonido($p) {
+        $p = preg_replace(['/(?<!c)h/', '/v/', '/(?:cc|sc|xc|c)(?=[ei])|z/', '/qu(?=[ei])|k/', '/ll/', '/([a-z])\\1+/'], ['', 'b', 's', 'c', 'y', '$1'], $p);
+        return $p;
+    }
+
     /** @return string[] palabras con sentido, en singular simple */
     public static function palabras($t) {
         $sale = [];
@@ -33,7 +39,7 @@ class LYB_Buscador {
             $entera = $p;
             $p = strlen($p) > 3 && !ctype_digit($p) ? preg_replace('/s$/', '', $p) : $p;
             if ($p !== '' && !in_array($p, self::VACIAS, true) && !in_array($entera, self::VACIAS, true)) {
-                $sale[$p] = true;
+                $sale[self::sonido($p)] = true;
             }
         }
         return array_map('strval', array_keys($sale));

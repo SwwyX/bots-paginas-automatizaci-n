@@ -29,10 +29,13 @@
       'form.f{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #d9d9d6;border-radius:12px}label{display:block;font-size:14px;font-weight:600}input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #8a8a86;border-radius:8px;font-size:16px;color:#1c1c1c;background:#fff}textarea{height:72px;resize:vertical}' +
       '.ok{min-height:44px;border:0;border-radius:8px;padding:10px 16px;background:var(--c);color:var(--t);font-weight:600}.ok[disabled]{opacity:.6}.nota{margin:0;font-size:13px;color:#555}.nota a{color:inherit}.err{margin:0;color:#a4161a;font-size:14px}.err:empty{display:none}.t{position:absolute;left:-9999px}' +
       '.pie{display:flex;gap:8px;padding:12px;border-top:1px solid #e3e3e0}.pie input{margin:0}.pie label{flex:1}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
+      // En carro y pago no flota: taparía el botón de pagar.
+      '.quieto.todo:not(.abierto){position:static;padding:16px;text-align:center}' +
       '@media(max-width:480px){.abierto.todo{inset:0;bottom:0}.panel{width:100%;height:100%;height:100dvh;border-radius:0}}';
     var todo = el('div', 'todo'), abrir = el('button', 'abrir', '¿Tienes dudas?'), panel = el('div', 'panel'), cab = el('div', 'cab'), cerrar = el('button', 'cerrar', 'Cerrar'),
       charla = el('div', 'charla'), pie = el('form', 'pie'), etiqueta = el('label'), campo = el('input'), enviar = el('button', 'ok', 'Enviar');
     todo.style.setProperty('--c', C.color); todo.style.setProperty('--t', C.colorTexto);
+    if (/\bwoocommerce-(cart|checkout)\b/.test(document.body.className)) todo.classList.add('quieto');
     abrir.type = cerrar.type = 'button';
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Ayuda de ' + C.nombre);
     charla.setAttribute('role', 'log'); charla.setAttribute('aria-live', 'polite');

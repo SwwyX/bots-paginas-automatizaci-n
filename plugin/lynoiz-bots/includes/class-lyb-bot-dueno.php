@@ -142,6 +142,9 @@ class LYB_Bot_Dueno {
         if ($v['pedidos']) {
             $r['lineas'][] = 'Promedio por pedido: ' . LYB_Informes::plata($v['total'] / $v['pedidos']) . '.';
         }
+        if ($canal = LYB_Informes::por_canal($v)) {
+            $r['lineas'][] = $canal;
+        }
         if ($v['por_pagar']) {
             $r['lineas'][] = "Además hay {$v['por_pagar']} esperando pago, que no están sumados.";
         }

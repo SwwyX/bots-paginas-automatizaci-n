@@ -2,9 +2,9 @@
 // Al borrar el plugin se van sus tablas, ajustes y claves. Pedidos y productos no se tocan.
 defined('WP_UNINSTALL_PLUGIN') || exit;
 global $wpdb;
-foreach (['avisos', 'stock', 'indice', 'limites', 'interesados', 'reservas', 'celdas'] as $lyb_t) {
+foreach (['avisos', 'stock', 'indice', 'limites', 'interesados', 'reservas', 'celdas', 'carros', 'bajas'] as $lyb_t) {
     $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}lyb_$lyb_t");
 }
-foreach (['lyb_ajustes', 'lyb_bd', 'lyb_stock_base', 'lyb_ultimo_resumen', 'lyb_stock_va', 'lyb_stock_listo', 'lyb_indice_va', 'lyb_indice_listo', 'lyb_google_visto', 'lyb_google_error'] as $lyb_o) {
+foreach (['lyb_ajustes', 'lyb_bd', 'lyb_stock_base', 'lyb_ultimo_resumen', 'lyb_stock_va', 'lyb_stock_listo', 'lyb_indice_va', 'lyb_indice_listo', 'lyb_google_visto', 'lyb_google_error', 'lyb_respaldo'] as $lyb_o) {
     delete_option($lyb_o);
 }

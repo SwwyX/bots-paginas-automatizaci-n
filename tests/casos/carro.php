@@ -1,0 +1,68 @@
+<?php
+require __DIR__ . '/comun/tienda.php';
+$url = getenv('URL_SITIO'); $T = LYB_BD::tabla('carros');
+ajustar(['carro' => 1, 'carro_horas' => 2, 'whatsapp' => '56912345678']);
+$cero = function () use ($T) { global $wpdb; foreach (['carros', 'bajas', 'limites'] as $t) $wpdb->query('DELETE FROM ' . LYB_BD::tabla($t)); foreach (wc_get_orders(['limit' => -1, 'type' => 'shop_order']) as $o) $o->delete(true); LYB_Stock::despachar(); LYB_Pedidos::despachar(); vaciar_avisos(); };
+$filas = function () use ($T) { global $wpdb; return $wpdb->get_results("SELECT * FROM $T ORDER BY id"); };
+$estados = function () use ($filas) { return array_column($filas(), 'estado'); };
+$correos = function () { return avisos("tipo='carro'"); };
+wc_load_cart(); $cart = WC()->cart;
+$A = $prod(50, ['name' => 'Taza Azul', 'regular_price' => 4000]); $B = $prod(5, ['name' => 'Plato', 'regular_price' => 1500]);
+$llenar = function ($items) use ($cart) { $cart->empty_cart(); foreach ($items as $i => $q) $cart->add_to_cart($i, $q); $cart->calculate_totals(); };
+$dejar = function ($items, $correo = 'ana@ejemplo.test', $ses = 's1', $hace = 7300, $si = true) use ($llenar, $cart, $T) { global $wpdb; $llenar($items); $r = LYB_Carro::guardar($ses, $correo, $si, $cart); $wpdb->query($wpdb->prepare("UPDATE $T SET actualizado=%d, creado=%d WHERE sesion=%s AND estado='abierto'", time() - $hace, time() - $hace, hash_hmac('sha256', $ses, wp_salt('nonce')))); return $r; };
+$paga = function ($correo = 'ana@ejemplo.test', $e = 'processing') use ($pedido, $A) { return $pedido([$A => 1], $e, ['email' => $correo]); };
+
+$F = 'Carro abandonado: a quién se guarda';
+foreach (['con permiso' => ['ana@ejemplo.test', true, 1], 'sin permiso' => ['ana@ejemplo.test', false, 0], 'correo malo' => ['ana@', true, 0], 'correo vacío' => ['', true, 0], 'correo con +' => ['ana+x@ejemplo.test', true, 1]] as $n => [$c, $si, $k]) caso($F, $n, function () use ($cero, $dejar, $filas, $A, $c, $si, $k) { $cero(); igual((bool) $k, $dejar([$A => 1], $c, 's1', 0, $si)); igual($k, count($filas())); });
+caso($F, 'carro vacío', function () use ($cero, $dejar, $filas) { $cero(); $dejar([]); igual([], $filas()); });
+caso($F, 'quita el permiso: se borra', function () use ($cero, $dejar, $filas, $A) { $cero(); $dejar([$A => 1]); $dejar([$A => 1], 'ana@ejemplo.test', 's1', 0, false); igual([], $filas()); });
+caso($F, 'cambia el correo: queda el último', function () use ($cero, $dejar, $filas, $A) { $cero(); $dejar([$A => 1], 'a@ejemplo.test'); $dejar([$A => 1], 'b@ejemplo.test'); igual(['b@ejemplo.test'], array_column($filas(), 'correo')); });
+caso($F, 'cambia el carro: queda lo último', function () use ($cero, $dejar, $filas, $A, $B) { $cero(); $dejar([$A => 1]); $dejar([$A => 2, $B => 1]); igual(1, count($filas())); igual(2, count(json_decode($filas()[0]->contenido))); });
+caso($F, 'dos personas, dos carros', function () use ($cero, $dejar, $filas, $A) { $cero(); $dejar([$A => 1], 'a@ejemplo.test', 's1'); $dejar([$A => 1], 'b@ejemplo.test', 's2'); igual(2, count($filas())); });
+caso($F, 'no guarda la sesión en claro', function () use ($cero, $dejar, $filas, $A) { $cero(); $dejar([$A => 1], 'a@ejemplo.test', 'sesion-secreta'); cierto(strpos(json_encode($filas()), 'sesion-secreta') === false, 'en claro'); });
+caso($F, 'borra lo viejo', function () use ($cero, $dejar, $filas, $A) { $cero(); $dejar([$A => 1], 'a@ejemplo.test', 's1', 61 * 86400); $dejar([$A => 1], 'b@ejemplo.test', 's2', 59 * 86400); LYB_Carro::limpiar(); igual(['b@ejemplo.test'], array_column($filas(), 'correo')); });
+foreach (['producto con variación' => 1, 'cantidad grande' => 40] as $n => $q) caso($F, $n, function () use ($cero, $dejar, $filas, $A, $q) { $cero(); $dejar([$A => $q]); igual($q, json_decode($filas()[0]->contenido, true)[0]['q']); });
+caso($F, 'comprar no crea carro guardado', function () use ($cero, $paga, $filas) { $cero(); $paga(); igual([], $filas()); });
+caso($F, 'limpiar dos veces no falla', function () use ($cero) { $cero(); LYB_Carro::limpiar(); LYB_Carro::limpiar(); });
+
+$F = 'Carro abandonado: cuándo se escribe';
+foreach (['hace 1 h' => [3600, 0], 'hace 1 h 59' => [7140, 0], 'hace 2 h' => [7200, 1], 'hace 1 día' => [86400, 1], 'hace 4 días' => [4 * 86400, 0]] as $n => [$h, $c]) caso($F, $n, function () use ($cero, $dejar, $correos, $A, $h, $c) { $cero(); $dejar([$A => 1], 'ana@ejemplo.test', 's1', $h); igual($c, LYB_Carro::procesar()); igual($c, count($correos())); });
+caso($F, 'una sola vez aunque corra 20 veces', function () use ($cero, $dejar, $correos, $A) { $cero(); $dejar([$A => 1]); for ($i = 0; $i < 20; $i++) LYB_Carro::procesar(); igual(1, count($correos())); });
+foreach (['processing' => 0, 'completed' => 0, 'on-hold' => 0, 'pending' => 1, 'failed' => 1] as $e => $c) caso($F, "con un pedido «{$e}»", function () use ($cero, $dejar, $correos, $paga, $A, $e, $c) { $cero(); $dejar([$A => 1]); $paga('ana@ejemplo.test', $e); LYB_Carro::procesar(); igual($c, count($correos())); });
+caso($F, 'compró otra persona: igual se escribe', function () use ($cero, $dejar, $correos, $paga, $A) { $cero(); $dejar([$A => 1]); $paga('otra@ejemplo.test'); LYB_Carro::procesar(); igual(1, count($correos())); });
+caso($F, 'no más de uno por semana a la misma persona', function () use ($cero, $dejar, $correos, $A) { $cero(); $dejar([$A => 1]); LYB_Carro::procesar(); $dejar([$A => 1], 'ana@ejemplo.test', 's2'); LYB_Carro::procesar(); igual(1, count($correos())); });
+caso($F, 'se agotó todo: no se escribe', function () use ($cero, $dejar, $correos, $stock, $B, $estados) { $cero(); $dejar([$B => 1]); $stock($B, 0); LYB_Carro::procesar(); $stock($B, 5); igual(0, count($correos())); igual(['vencido'], $estados()); });
+caso($F, 'se agotó uno: ofrece solo el otro', function () use ($cero, $dejar, $correos, $stock, $A, $B) { $cero(); $dejar([$A => 1, $B => 1]); $stock($B, 0); LYB_Carro::procesar(); $stock($B, 5); $c = $correos()[0]->cuerpo; cierto(strpos($c, 'Taza Azul') && !strpos($c, 'Plato'), 'mal'); });
+caso($F, 'compró un rato antes de marcar la casilla', function () use ($cero, $dejar, $correos, $paga, $A) { $cero(); $paga(); $dejar([$A => 1]); LYB_Carro::procesar(); igual(0, count($correos())); });
+caso($F, 'marcado agotado sin contar unidades', function () use ($cero, $dejar, $correos, $A, $B) { $cero(); $dejar([$B => 1]); $p = wc_get_product($B); $p->set_manage_stock(false); $p->set_stock_status('outofstock'); $p->save(); LYB_Carro::procesar(); $p->set_manage_stock(true); $p->set_stock_quantity(5); $p->save(); igual(0, count($correos())); });
+caso($F, 'quedan menos: ajusta la cantidad', function () use ($cero, $dejar, $correos, $stock, $B) { $cero(); $dejar([$B => 5]); $stock($B, 2); LYB_Carro::procesar(); $stock($B, 5); cierto(strpos($correos()[0]->cuerpo, '2 × Plato') !== false, $correos()[0]->cuerpo); });
+caso($F, 'precio de hoy, enlace y baja', function () use ($cero, $dejar, $correos, $filas, $A) { $cero(); $dejar([$A => 2]); $p = wc_get_product($A); $p->set_regular_price(3000); $p->save(); LYB_Carro::procesar(); $p->set_regular_price(4000); $p->save(); $c = $correos()[0]; igual('ana@ejemplo.test', $c->destino); foreach (['$6.000', 'lyb_carro=' . $filas()[0]->codigo, 'lyb_baja=', 'wa.me/56912345678'] as $t) cierto(strpos($c->cuerpo, $t) !== false, "falta $t"); });
+caso($F, '4 procesos a la vez: un correo por carro', function () use ($cero, $dejar, $correos, $A) { global $sitio; $cero(); for ($i = 0; $i < 10; $i++) $dejar([$A => 1], "p$i@ejemplo.test", "s$i"); $cod = '$_SERVER["HTTP_HOST"]="x"; require ' . var_export("$sitio/wp-load.php", true) . '; while (microtime(true) < ' . (microtime(true) + 3) . ') usleep(200); LYB_Carro::procesar();'; $ps = []; for ($i = 0; $i < 4; $i++) $ps[] = proc_open([PHP_BINARY, '-r', $cod], [], $t); array_map('proc_close', $ps); igual(10, count($correos())); });
+
+$F = 'Carro abandonado: retomar, baja y recuperados';
+$http = function ($ruta, $post = null) use ($url) { $f = tempnam(sys_get_temp_dir(), 'ck'); $c = curl_init($url . $ruta); curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_PROXY => '', CURLOPT_FOLLOWLOCATION => true, CURLOPT_COOKIEJAR => $f, CURLOPT_COOKIEFILE => $f, CURLOPT_TIMEOUT => 30] + ($post === null ? [] : [CURLOPT_POSTFIELDS => $post])); $r = curl_exec($c); $o = [curl_getinfo($c, CURLINFO_RESPONSE_CODE), curl_getinfo($c, CURLINFO_EFFECTIVE_URL), $r]; if ($post === null) { curl_setopt($c, CURLOPT_URL, "$url/wp-json/wc/store/v1/cart"); $o[] = json_decode(curl_exec($c), true); } return $o; };
+caso($F, 'retomar llena el carro', function () use ($cero, $dejar, $filas, $llenar, $cart, $A, $B) { $cero(); $dejar([$A => 2, $B => 1]); $llenar([]); igual(2, LYB_Carro::retomar($filas()[0], $cart)); igual(3, $cart->get_cart_contents_count()); });
+caso($F, 'retomar dos veces no duplica', function () use ($cero, $dejar, $filas, $llenar, $cart, $A) { $cero(); $dejar([$A => 2]); $llenar([]); LYB_Carro::retomar($filas()[0], $cart); LYB_Carro::retomar($filas()[0], $cart); igual(2, $cart->get_cart_contents_count()); });
+caso($F, 'el enlace del correo lleva al pago con el carro', function () use ($cero, $dejar, $filas, $http, $A) { $cero(); $dejar([$A => 2]); [$s, $u, , $c] = $http('/?lyb_carro=' . $filas()[0]->codigo); igual(200, $s); cierto(strpos($u, '/checkout') !== false, $u); igual(2, $c['items_count']); });
+caso($F, 'todo agotado: manda a la tienda', function () use ($cero, $dejar, $filas, $http, $stock, $B) { $cero(); $dejar([$B => 1]); $stock($B, 0); $u = $http('/?lyb_carro=' . $filas()[0]->codigo)[1]; $stock($B, 5); cierto(strpos($u, '/shop') !== false, $u); });
+foreach (['x', str_repeat('a', 32), "' OR 1=1--", ''] as $i => $c) caso($F, "enlace inventado $i", function () use ($http, $c) { [$s, , $h, $k] = $http('/?lyb_carro=' . urlencode($c)); igual(200, $s); igual(0, $k['items_count']); igual(404, $http('/?lyb_baja=' . urlencode($c))[0]); });
+caso($F, 'abrir el enlace de baja no da de baja', function () use ($cero, $dejar, $filas, $http, $A) { $cero(); $dejar([$A => 1]); igual(200, $http('/?lyb_baja=' . $filas()[0]->codigo)[0]); igual(false, LYB_Carro::de_baja('ana@ejemplo.test')); });
+caso($F, 'confirmar la baja: nunca más', function () use ($cero, $dejar, $filas, $http, $correos, $A) { $cero(); $dejar([$A => 1]); $http('/?lyb_baja=' . $filas()[0]->codigo, 'si=1'); igual(true, LYB_Carro::de_baja('ANA@ejemplo.test ')); igual(false, $dejar([$A => 1], 'ana@ejemplo.test', 's9')); LYB_Carro::procesar(); igual(0, count($correos())); });
+caso($F, 'baja no guarda el correo legible', function () use ($cero) { global $wpdb; $cero(); LYB_Carro::dar_baja('ana@ejemplo.test'); cierto(strpos(json_encode($wpdb->get_results('SELECT * FROM ' . LYB_BD::tabla('bajas'))), 'ana@') === false, 'legible'); });
+caso($F, 'compra después del correo cuenta como recuperada', function () use ($cero, $dejar, $paga, $estados, $A) { $cero(); $dejar([$A => 1]); LYB_Carro::procesar(); $paga(); igual(['recuperado'], $estados()); $r = LYB_Bot_Dueno::responder('carros'); igual(['Recordatorios enviados: 1. Compras recuperadas: 1.', 'Ventas recuperadas: $4.000.'], $r['lineas']); });
+caso($F, 'compra antes del correo no cuenta como recuperada', function () use ($cero, $dejar, $paga, $estados, $A) { $cero(); $dejar([$A => 1]); $paga(); igual(['comprado'], $estados()); });
+caso($F, 'un pedido viejo que hoy se completa no cierra el carro nuevo', function () use ($cero, $dejar, $pedido, $estados, $correos, $A) { $cero(); $o = $pedido([$A => 1], 'processing', ['email' => 'ana@ejemplo.test']); $o = wc_get_order(is_object($o) ? $o->get_id() : $o); $o->set_date_created(time() - 9 * 86400); $o->save(); $dejar([$A => 1]); $o->update_status('completed'); igual(['abierto'], $estados()); LYB_Carro::procesar(); igual(1, count($correos())); });
+caso($F, 'retomar respeta lo que ya había en el carro', function () use ($cero, $dejar, $filas, $llenar, $cart, $A, $B) { $cero(); $dejar([$A => 2]); $llenar([$B => 3]); LYB_Carro::retomar($filas()[0], $cart); igual(5, $cart->get_cart_contents_count()); });
+caso($F, 'confirmar una baja inventada no hace nada', function () use ($cero, $http) { global $wpdb; $cero(); igual(404, $http('/?lyb_baja=' . str_repeat('b', 32), 'si=1')[0]); igual('0', $wpdb->get_var('SELECT COUNT(*) FROM ' . LYB_BD::tabla('bajas'))); });
+caso($F, 'bot dueño sin datos', function () use ($cero) { $cero(); igual(['Todavía no se ha enviado ningún recordatorio.'], LYB_Bot_Dueno::responder('carros')['lineas']); });
+
+// En navegador: los dos tipos de página de pago de WooCommerce.
+$cero(); $clasica = wp_insert_post(['post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Pago clásico', 'post_name' => 'pago-clasico', 'post_content' => '[woocommerce_checkout]']);
+$bloques = get_option('woocommerce_checkout_page_id');
+foreach (['bloques' => $bloques, 'clásico' => $clasica] as $n => $pag) {
+    update_option('woocommerce_checkout_page_id', $pag); $cero(); $s = [];
+    exec('timeout 70 node ' . escapeshellarg(__DIR__ . '/carro.js') . ' ' . escapeshellarg($url) . " $A " . escapeshellarg(get_permalink($pag)) . ' 2>&1', $s);
+    foreach (json_decode(end($s), true) ?: [['corre', implode(' ', $s)]] as [$c, $e]) caso("Carro abandonado: página de pago", "$n: $c", function () use ($e) { cierto($e === '', $e); });
+    wp_cache_flush(); caso("Carro abandonado: página de pago", "$n: al final compró: no se le escribe", function () use ($estados, $T, $correos) { global $wpdb; igual(['comprado'], $estados()); $wpdb->query("UPDATE $T SET actualizado=1000"); LYB_Carro::procesar(); igual(0, count($correos())); });
+}
+update_option('woocommerce_checkout_page_id', $bloques);
