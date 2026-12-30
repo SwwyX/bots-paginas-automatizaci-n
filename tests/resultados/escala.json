@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-30T23:10:43+00:00",
+    "fecha": "2026-12-30T23:18:20+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -80,6 +80,11 @@
                 "caso": "pregunta «aaaa bbbb cccc dddd»",
                 "ok": true,
                 "error": ""
+            },
+            {
+                "caso": "tipeo en una palabra y la otra bien: «blanza verde»",
+                "ok": false,
+                "error": "Cafetera verde modelo 2"
             },
             {
                 "caso": "el dueño pregunta: falta",
