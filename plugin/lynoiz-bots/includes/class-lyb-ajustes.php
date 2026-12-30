@@ -13,6 +13,13 @@ class LYB_Ajustes {
             'color_texto' => '#ffffff',
             'correo_dueno' => get_option('admin_email'),
             'whatsapp' => '',
+            'horario' => '',
+            'direccion' => '',
+            'servicios' => '',
+            'bot_cliente' => 1,
+            'bot_lado' => 'derecha',
+            'bot_saludo' => '',
+            'preguntas' => '',
             'aviso_pedido' => 1,
             'aviso_stock_bajo' => 1,
             'aviso_agotado' => 1,
@@ -50,7 +57,7 @@ class LYB_Ajustes {
             return isset($entra[$k]) && is_scalar($entra[$k]) ? trim((string) $entra[$k]) : null;
         };
 
-        foreach (['nombre', 'smtp_usuario'] as $k) {
+        foreach (['nombre', 'smtp_usuario', 'horario', 'direccion', 'bot_saludo'] as $k) {
             if (($v = $texto($k)) !== null) {
                 $sale[$k] = sanitize_text_field($v);
             }
@@ -82,7 +89,15 @@ class LYB_Ajustes {
                 $sale['whatsapp'] = $numero;
             }
         }
-        foreach (['aviso_pedido', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio'] as $k) {
+        foreach (['servicios', 'preguntas'] as $k) {
+            if (($v = $texto($k)) !== null) {
+                $sale[$k] = mb_substr(sanitize_textarea_field($v), 0, 20000);
+            }
+        }
+        if (in_array($texto('bot_lado'), ['derecha', 'izquierda'], true)) {
+            $sale['bot_lado'] = $texto('bot_lado');
+        }
+        foreach (['aviso_pedido', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio', 'bot_cliente'] as $k) {
             if (array_key_exists($k, $entra)) {
                 $sale[$k] = empty($entra[$k]) ? 0 : 1;
             }
@@ -114,6 +129,30 @@ class LYB_Ajustes {
             }
         }
         return array_intersect_key($sale, self::base());
+    }
+
+    /** Una por línea: Nombre | precio | minutos | detalle */
+    public static function servicios() {
+        $sale = [];
+        foreach (preg_split('/\R/', (string) self::ver('servicios')) as $l) {
+            $p = array_map('trim', explode('|', $l, 4)) + ['', '', '', ''];
+            if ($p[0] !== '') {
+                $sale[] = ['nombre' => $p[0], 'precio' => $p[1], 'minutos' => min(720, absint($p[2])), 'detalle' => $p[3]];
+            }
+        }
+        return array_slice($sale, 0, 50);
+    }
+
+    /** Una por línea: ¿Pregunta? = Respuesta */
+    public static function preguntas_frecuentes() {
+        $sale = [];
+        foreach (preg_split('/\R/', (string) self::ver('preguntas')) as $l) {
+            $p = array_map('trim', explode('=', $l, 2));
+            if (count($p) === 2 && $p[0] !== '' && $p[1] !== '') {
+                $sale[] = ['pregunta' => $p[0], 'respuesta' => $p[1]];
+            }
+        }
+        return array_slice($sale, 0, 200);
     }
 
     /** Solo dígitos con código de país. Un celular chileno sin código (9 dígitos) recibe el 56. */

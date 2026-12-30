@@ -47,6 +47,9 @@ class LYB_Informes {
     public static function stock($estado, $limite = 20) {
         global $wpdb;
         $t = LYB_BD::tabla('stock');
+        if (!get_option('lyb_stock_listo')) {
+            LYB_Stock::revisar_todo(); // recién instalado: sin esto diría que no falta nada
+        }
         $sale = [];
         foreach ($wpdb->get_col($wpdb->prepare("SELECT producto FROM $t WHERE estado=%s ORDER BY cambio DESC, producto LIMIT %d", $estado, $limite * 3)) as $id) {
             $p = wc_get_product($id);

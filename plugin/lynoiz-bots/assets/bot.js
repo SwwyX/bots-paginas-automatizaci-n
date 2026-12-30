@@ -1,0 +1,101 @@
+/* Bot de clientes. En WordPress se carga solo. En otra página:
+   <script src="https://SITIO/wp-content/plugins/lynoiz-bots/assets/bot.js" data-api="https://SITIO/wp-json/lyb/v1/" defer></script> */
+(function () {
+  var guion = document.currentScript, api = guion && guion.dataset.api;
+  if (window.lybBotListo) return;
+  window.lybBotListo = true;
+  if (window.lybBot) partir(window.lybBot);
+  else if (api) fetch(api + (api.indexOf('?') < 0 ? 'bot' : 'bot')).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c) partir(c); }).catch(function () {});
+
+  function partir(C) {
+    if (!document.body) return document.addEventListener('DOMContentLoaded', function () { partir(C); });
+    var casa = document.createElement('div'), sombra = casa.attachShadow({ mode: 'open' }), producto = 0, saludo = false, ocupado = false;
+    casa.id = 'lyb-bot';
+    document.body.appendChild(casa);
+    function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
+    var css = el('style');
+    css.textContent = ':host{all:initial}*{box-sizing:border-box;font-family:inherit}' +
+      '.todo{position:fixed;z-index:99990;bottom:max(16px,env(safe-area-inset-bottom));' + (C.lado === 'izquierda' ? 'left' : 'right') + ':16px;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1c1c}' +
+      'button,a.b{font-size:15px;line-height:1.3;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--c);outline-offset:2px}' +
+      '.abrir{min-height:52px;padding:0 22px;border:0;border-radius:26px;background:var(--c);color:var(--t);font-weight:600;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.22)}' +
+      '.panel{display:none;flex-direction:column;width:380px;height:min(600px,calc(100vh - 32px));background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28)}' +
+      '.abierto .panel{display:flex}.abierto .abrir{display:none}' +
+      '.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 18px;background:var(--c);color:var(--t);font-weight:600}' +
+      '.cab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cerrar{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:15px;padding:0 10px}.cab button:focus-visible{outline-color:var(--t);outline-offset:-3px}' +
+      '.charla{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:10px}' +
+      '.m{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-line;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#f0f0ee}.yo{align-self:flex-end;background:var(--c);color:var(--t)}' +
+      '.p{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #d9d9d6;border-radius:12px;color:inherit;text-decoration:none}.p:hover{border-color:var(--c)}.p img{width:56px;height:56px;object-fit:cover;border-radius:8px}.p b,.p span{display:block}.p .pr{font-weight:600}.p .st{font-size:14px;color:#555}' +
+      '.bs{display:flex;flex-wrap:wrap;gap:8px}.bs button,a.b{min-height:44px;padding:10px 14px;border:1px solid #8a8a86;border-radius:22px;background:#fff;color:#1c1c1c;text-decoration:none;text-align:left}.bs button:hover,a.b:hover{border-color:var(--c)}' +
+      'form.f{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #d9d9d6;border-radius:12px}label{display:block;font-size:14px;font-weight:600}input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #8a8a86;border-radius:8px;font-size:16px;color:#1c1c1c;background:#fff}textarea{height:72px;resize:vertical}' +
+      '.ok{min-height:44px;border:0;border-radius:8px;padding:10px 16px;background:var(--c);color:var(--t);font-weight:600}.ok[disabled]{opacity:.6}.nota{margin:0;font-size:13px;color:#555}.nota a{color:inherit}.err{margin:0;color:#a4161a;font-size:14px}.err:empty{display:none}.t{position:absolute;left:-9999px}' +
+      '.pie{display:flex;gap:8px;padding:12px;border-top:1px solid #e3e3e0}.pie input{margin:0}.pie label{flex:1}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
+      '@media(max-width:480px){.abierto.todo{inset:0;bottom:0}.panel{width:100%;height:100%;height:100dvh;border-radius:0}}';
+    var todo = el('div', 'todo'), abrir = el('button', 'abrir', '¿Tienes dudas?'), panel = el('div', 'panel'), cab = el('div', 'cab'), cerrar = el('button', 'cerrar', 'Cerrar'),
+      charla = el('div', 'charla'), pie = el('form', 'pie'), etiqueta = el('label'), campo = el('input'), enviar = el('button', 'ok', 'Enviar');
+    todo.style.setProperty('--c', C.color); todo.style.setProperty('--t', C.colorTexto);
+    abrir.type = cerrar.type = 'button';
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Ayuda de ' + C.nombre);
+    charla.setAttribute('role', 'log'); charla.setAttribute('aria-live', 'polite');
+    campo.maxLength = 500; campo.placeholder = 'Escribe tu pregunta'; campo.autocomplete = 'off'; campo.enterKeyHint = 'send';
+    etiqueta.append(el('span', 'oculto', 'Tu pregunta'), campo);
+    cab.append(el('span', '', C.nombre), cerrar); pie.append(etiqueta, enviar); panel.append(cab, charla, pie); todo.append(abrir, panel); sombra.append(css, todo);
+
+    function poner(e) { charla.appendChild(e); charla.scrollTop = charla.scrollHeight; return e; }
+    function decir(t, mio) { return poner(el('div', 'm ' + (mio ? 'yo' : 'bot'), t)); }
+    function botones(bs) {
+      if (!bs || !bs.length) return;
+      var caja = el('div', 'bs');
+      bs.forEach(function (b) {
+        var x;
+        if (b.tipo === 'enlace') { x = el('a', 'b', b.texto); x.href = b.url; if (/^https:\/\/wa\.me\//.test(b.url)) { x.target = '_blank'; x.rel = 'noopener'; } }
+        else { x = el('button', '', b.texto); x.type = 'button'; x.onclick = function () { b.tipo === 'enviar' ? preguntar(b.texto) : b.tipo === 'interesado' ? formulario(b.sobre) : C.acciones && C.acciones[b.tipo] && C.acciones[b.tipo](b); }; }
+        if (b.tipo === 'agenda') { x.onclick = function () { location.href = b.url; }; }
+        caja.appendChild(x);
+      });
+      poner(caja);
+    }
+    function pedir(ruta, datos) {
+      return fetch(C.api + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', body: JSON.stringify(datos) }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.message || 'No pude responder ahora.'); e.mio = true; throw e; } return d; });
+      });
+    }
+    function falla(e) { return e.mio ? e.message : 'No hay conexión en este momento. Intenta de nuevo.'; }
+    function preguntar(t) {
+      if (ocupado) return;
+      ocupado = true; decir(t, true);
+      var espera = decir('Buscando…');
+      pedir('bot', { mensaje: t, producto: producto }).then(function (d) {
+        espera.remove(); decir(d.texto);
+        d.productos.forEach(function (p) {
+          var a = el('a', 'p'), i, tx = el('span'); a.href = p.url;
+          if (p.foto) { i = el('img'); i.src = p.foto; i.alt = ''; a.appendChild(i); }
+          tx.append(el('b', '', p.nombre), el('span', 'pr', p.precio), el('span', 'st', p.stock)); a.appendChild(tx); poner(a);
+        });
+        if (d.producto) producto = d.producto;
+        botones(d.botones);
+      }).catch(function (e) { espera.textContent = falla(e); botones(C.whatsapp ? [{ tipo: 'enlace', texto: 'Hablar por WhatsApp', url: C.whatsapp }] : []); }).then(function () { ocupado = false; });
+    }
+    function formulario(sobre) {
+      var f = el('form', 'f'), err = el('p', 'err'), ok = el('button', 'ok', 'Enviar mis datos'), nota = el('p', 'nota', 'Usaremos estos datos solo para contactarte.'), campos = {};
+      f.noValidate = true; err.setAttribute('role', 'alert');
+      [['nombre', 'Tu nombre', 'name', 80], ['contacto', 'Teléfono o correo', 'on', 120], ['mensaje', 'Qué necesitas (opcional)', 'off', 1000]].forEach(function (c) {
+        var l = el('label', '', c[1]), i = el(c[0] === 'mensaje' ? 'textarea' : 'input'); i.name = c[0]; i.autocomplete = c[2]; i.maxLength = c[3]; l.appendChild(i); f.appendChild(l); campos[c[0]] = i;
+      });
+      var trampa = el('input', 't'); trampa.name = 'sitio_web'; trampa.tabIndex = -1; trampa.autocomplete = 'off'; trampa.setAttribute('aria-hidden', 'true');
+      if (C.privacidad) { var a = el('a', '', 'Ver privacidad'); a.href = C.privacidad; nota.append(' ', a); }
+      f.append(trampa, err, ok, nota); poner(f); campos.nombre.focus();
+      f.onsubmit = function (ev) {
+        ev.preventDefault(); ok.disabled = true; err.textContent = '';
+        pedir('interesado', { nombre: campos.nombre.value, contacto: campos.contacto.value, mensaje: campos.mensaje.value, sobre: sobre || '', sitio_web: trampa.value, pagina: location.origin + location.pathname })
+          .then(function (d) { f.remove(); decir(d.texto || 'Listo.'); campo.focus(); }).catch(function (e) { ok.disabled = false; err.textContent = falla(e); });
+      };
+    }
+    function mostrar(si) {
+      todo.classList.toggle('abierto', si);
+      if (si) { if (!saludo) { saludo = true; decir(C.saludo); botones(C.sugerencias.map(function (s) { return { tipo: 'enviar', texto: s }; })); } campo.focus(); } else abrir.focus();
+    }
+    abrir.onclick = function () { mostrar(true); }; cerrar.onclick = function () { mostrar(false); };
+    panel.onkeydown = function (e) { if (e.key === 'Escape') mostrar(false); };
+    pie.onsubmit = function (e) { e.preventDefault(); var t = campo.value.trim(); if (t && !ocupado) { campo.value = ''; preguntar(t); } };
+  }
+})();

@@ -9,3 +9,7 @@ avisos_resumen|class-lyb-informes.php| - (float) $p->get_total_refunded();|;
 avisos_resumen|class-lyb-resumen.php|$evento = "resumen-$cada-" . $hasta->format('Y-m-d');|$evento = "resumen-$cada-" . uniqid();
 bot_dueno|class-lyb-bot-dueno.php|return current_user_can(self::permiso());|return true;
 bot_dueno|class-lyb-bot-dueno.php|'date_created' => '<'|'date_created' => '>'
+bot_cliente|class-lyb-bot-cliente.php|&& $p->get_catalog_visibility() !== 'hidden'|
+bot_cliente|class-lyb-limite.php|<= $maximo|>= 0
+bot_cliente|class-lyb-buscador.php|$corregidas = self::corregir($palabras);|$corregidas = [];
+bot_cliente|class-lyb-bot-cliente.php|if (!$correo && !$fono) {|if (false) {

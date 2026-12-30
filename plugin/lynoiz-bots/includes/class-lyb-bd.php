@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 1;
+    const VERSION = 2;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -61,6 +61,30 @@ class LYB_BD {
   estado varchar(8) NOT NULL,
   cambio bigint(20) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY  (producto)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('indice') . " (
+  producto bigint(20) unsigned NOT NULL,
+  nombre varchar(255) NOT NULL,
+  resto text NOT NULL,
+  PRIMARY KEY  (producto)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('limites') . " (
+  clave char(64) NOT NULL,
+  cuenta int(10) unsigned NOT NULL,
+  vence bigint(20) unsigned NOT NULL,
+  PRIMARY KEY  (clave),
+  KEY vence (vence)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('interesados') . " (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  nombre varchar(100) NOT NULL,
+  contacto varchar(150) NOT NULL,
+  sobre varchar(255) NOT NULL,
+  mensaje text NOT NULL,
+  pagina varchar(400) NOT NULL,
+  creado bigint(20) unsigned NOT NULL,
+  PRIMARY KEY  (id),
+  KEY creado (creado)
 ) $juego;");
         update_option('lyb_bd', self::VERSION);
     }

@@ -52,6 +52,8 @@ class LYB_Panel {
                 echo '<option value="' . esc_attr($o) . '" ' . selected((string) $v, (string) $o, false) . '>' . esc_html($t) . '</option>';
             }
             echo '</select>';
+        } elseif ($tipo === 'parrafo') {
+            echo '<textarea class="large-text" rows="5" id="' . esc_attr($id) . '" name="' . esc_attr($n) . '">' . esc_textarea($v) . '</textarea>';
         } elseif ($tipo === 'secreto') {
             $hay = LYB_Ajustes::ver($k) !== '';
             echo '<input type="password" class="regular-text" autocomplete="new-password" id="' . esc_attr($id) . '" name="' . esc_attr($n) . '" value="" placeholder="' . ($hay ? 'Guardada. Escribe aquí solo para cambiarla' : '') . '">';
@@ -89,6 +91,14 @@ class LYB_Panel {
         self::campo('color_texto', 'Color del texto sobre el principal', 'color');
         self::campo('whatsapp', 'WhatsApp', 'text', 'Con código de país. Ejemplo: +56 9 1234 5678.');
         self::campo('correo_dueno', 'Correo donde llegan los avisos', 'text', 'Puedes poner más de uno, separados por coma.');
+        self::campo('horario', 'Horario', 'text', 'Ejemplo: lunes a viernes de 9:00 a 18:00.');
+        self::campo('direccion', 'Dirección');
+        self::campo('servicios', 'Servicios', 'parrafo', 'Uno por línea: Nombre | precio | minutos | detalle. Ejemplo: Corte de pelo | $12.000 | 45 | Incluye lavado.');
+        echo '</table><h2>Bot para clientes</h2><table class="form-table" role="presentation">';
+        self::campo('bot_cliente', 'Mostrar en la página', 'si');
+        self::campo('bot_saludo', 'Saludo', 'text', 'Si lo dejas vacío dice: Hola, ¿en qué te ayudo?');
+        self::campo('bot_lado', 'Lado de la pantalla', 'lista', '', ['derecha' => 'Derecha', 'izquierda' => 'Izquierda']);
+        self::campo('preguntas', 'Preguntas frecuentes', 'parrafo', 'Una por línea: ¿Pregunta? = Respuesta. El bot responde con tu texto tal cual. Lo que no esté aquí ni en la tienda, lo deriva a una persona.');
         echo '</table><h2>Avisos</h2>';
         if (!class_exists('WooCommerce')) {
             echo '<p>Los avisos de pedidos, stock y ventas necesitan WooCommerce, que no está activo en este sitio.</p>';
