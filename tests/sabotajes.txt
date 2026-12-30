@@ -13,3 +13,7 @@ bot_cliente|class-lyb-bot-cliente.php|&& $p->get_catalog_visibility() !== 'hidde
 bot_cliente|class-lyb-limite.php|<= $maximo|>= 0
 bot_cliente|class-lyb-buscador.php|$corregidas = self::corregir($palabras);|$corregidas = [];
 bot_cliente|class-lyb-bot-cliente.php|if (!$correo && !$fono) {|if (false) {
+agenda|class-lyb-agenda.php|return $ok === count($v);|return true;
+agenda|class-lyb-agenda.php|} elseif ($g) {|} elseif (false) {
+agenda|class-lyb-google.php|OPENSSL_ALGO_SHA256)) {|OPENSSL_ALGO_SHA1)) {
+agenda|class-lyb-agenda.php|AND recordada=0", $r->id)|", $r->id)

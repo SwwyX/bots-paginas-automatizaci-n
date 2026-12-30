@@ -6,6 +6,11 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 
 | Función | Tipo | Pasó | Falló |
 |---|---|---|---|
+| Agenda: horario y horas libres | simulado | 25 de 25 | 0 |
+| Agenda: reservar sin choques | simulado | 18 de 18 | 0 |
+| Agenda: cancelar y recordar | simulado | 19 de 19 | 0 |
+| Google Calendar (simulado) | simulado | 20 de 20 | 0 |
+| Agenda: página, bot y panel | simulado | 17 de 17 | 0 |
 | Aviso: pedido nuevo | simulado | 19 de 19 | 0 |
 | Resumen de ventas | simulado | 19 de 19 | 0 |
 | Aviso: se está acabando | simulado | 19 de 19 | 0 |
@@ -29,7 +34,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
 | Widget en navegador real | simulado | 21 de 21 | 0 |
 
-Total: 411 de 411.
+Total: 510 de 510.
 
 ## Fallas abiertas
 

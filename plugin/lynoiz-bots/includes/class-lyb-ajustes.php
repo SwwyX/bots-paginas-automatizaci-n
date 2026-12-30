@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /** Todo lo que cambia de un negocio a otro. */
 class LYB_Ajustes {
     const OPCION = 'lyb_ajustes';
-    const SECRETOS = ['smtp_clave', 'telegram_token'];
+    const SECRETOS = ['smtp_clave', 'telegram_token', 'google_clave'];
 
     public static function base() {
         return [
@@ -20,6 +20,15 @@ class LYB_Ajustes {
             'bot_lado' => 'derecha',
             'bot_saludo' => '',
             'preguntas' => '',
+            'agenda' => 0,
+            'agenda_horas' => "lunes a viernes: 09:00-13:00, 15:00-18:00",
+            'agenda_cerrado' => '',
+            'agenda_paso' => 30,
+            'agenda_pausa' => 0,
+            'agenda_anticipo' => 2,
+            'agenda_dias' => 30,
+            'google_calendario' => '',
+            'google_clave' => '',
             'aviso_pedido' => 1,
             'aviso_stock_bajo' => 1,
             'aviso_agotado' => 1,
@@ -53,7 +62,7 @@ class LYB_Ajustes {
         $entra = is_array($entra) ? $entra : [];
         $antes = self::todo();
         $sale = $antes;
-        $texto = function ($k) use ($entra) {
+        $texto = function ($k) use (&$entra) {
             return isset($entra[$k]) && is_scalar($entra[$k]) ? trim((string) $entra[$k]) : null;
         };
 
@@ -89,7 +98,7 @@ class LYB_Ajustes {
                 $sale['whatsapp'] = $numero;
             }
         }
-        foreach (['servicios', 'preguntas'] as $k) {
+        foreach (['servicios', 'preguntas', 'agenda_cerrado'] as $k) {
             if (($v = $texto($k)) !== null) {
                 $sale[$k] = mb_substr(sanitize_textarea_field($v), 0, 20000);
             }
@@ -97,7 +106,7 @@ class LYB_Ajustes {
         if (in_array($texto('bot_lado'), ['derecha', 'izquierda'], true)) {
             $sale['bot_lado'] = $texto('bot_lado');
         }
-        foreach (['aviso_pedido', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio', 'bot_cliente'] as $k) {
+        foreach (['aviso_pedido', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio', 'bot_cliente', 'agenda'] as $k) {
             if (array_key_exists($k, $entra)) {
                 $sale[$k] = empty($entra[$k]) ? 0 : 1;
             }
@@ -119,6 +128,35 @@ class LYB_Ajustes {
         }
         if (($v = $texto('telegram_chat')) !== null) {
             $sale['telegram_chat'] = preg_match('/^(-?\d{1,20})?$/', $v) ? $v : $antes['telegram_chat'];
+        }
+        if (($v = $texto('agenda_horas')) !== null) {
+            $v = sanitize_textarea_field($v);
+            foreach (array_filter(array_map('trim', preg_split('/\R/', $v))) as $l) {
+                if (!array_filter(LYB_Agenda::horario($l))) {
+                    self::error('agenda_horas', "No entendí esta línea del horario: \"$l\". Ejemplo: lunes a viernes: 09:00-13:00, 15:00-18:00.");
+                    $v = $antes['agenda_horas'];
+                    break;
+                }
+            }
+            $sale['agenda_horas'] = $v;
+        }
+        foreach (['agenda_paso' => [5, 240], 'agenda_pausa' => [0, 240], 'agenda_anticipo' => [0, 720], 'agenda_dias' => [1, 365]] as $k => [$min, $max]) {
+            if (($v = $texto($k)) !== null && ctype_digit($v) && (int) $v >= $min && (int) $v <= $max) {
+                $sale[$k] = (int) $v;
+            }
+        }
+        if (($v = $texto('google_calendario')) !== null) {
+            $sale['google_calendario'] = $v === '' || is_email($v) ? $v : $antes['google_calendario'];
+            delete_transient('lyb_google_token');
+        }
+        if (($v = $texto('google_clave')) !== null && $v !== '' && strpos($v, 'c1:') !== 0) {
+            if ($c = LYB_Google::leer_clave($v)) {
+                $entra['google_clave'] = wp_json_encode($c); // se guarda solo lo necesario
+                delete_transient('lyb_google_token');
+            } else {
+                $entra['google_clave'] = '';
+                self::error('google_clave', 'Esa clave de Google no sirve. Pega el contenido completo del archivo .json que descargaste.');
+            }
         }
         // Una clave vacía significa "no la cambié". Para quitarla hay una casilla aparte.
         foreach (self::SECRETOS as $k) {

@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 2;
+    const VERSION = 3;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -86,6 +86,36 @@ class LYB_BD {
   PRIMARY KEY  (id),
   KEY creado (creado)
 ) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('reservas') . " (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  servicio varchar(200) NOT NULL,
+  inicio bigint(20) unsigned NOT NULL,
+  fin bigint(20) unsigned NOT NULL,
+  nombre varchar(100) NOT NULL,
+  correo varchar(150) NOT NULL,
+  telefono varchar(30) NOT NULL,
+  nota varchar(600) NOT NULL,
+  estado varchar(12) NOT NULL,
+  codigo char(32) NOT NULL,
+  recordada tinyint(1) unsigned NOT NULL DEFAULT 0,
+  google varchar(8) NOT NULL DEFAULT 'no',
+  google_id varchar(60) NOT NULL,
+  intentos tinyint(3) unsigned NOT NULL DEFAULT 0,
+  proximo bigint(20) unsigned NOT NULL DEFAULT 0,
+  creado bigint(20) unsigned NOT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY codigo (codigo),
+  UNIQUE KEY google_id (google_id),
+  KEY cuando (estado,inicio),
+  KEY pendiente (google,proximo),
+  KEY correo (correo)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('celdas') . " (
+  celda bigint(20) unsigned NOT NULL,
+  reserva bigint(20) unsigned NOT NULL,
+  PRIMARY KEY  (celda),
+  KEY reserva (reserva)
+) ENGINE=InnoDB $juego;");
         update_option('lyb_bd', self::VERSION);
     }
 

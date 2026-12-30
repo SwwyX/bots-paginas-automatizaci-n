@@ -30,6 +30,12 @@ class LYB_Panel {
                 '<h2>Funciona</h2><p>Este es un aviso de prueba. Los avisos de tu negocio llegarán así.</p>', 'Aviso de prueba: funciona.');
             LYB_Avisos::procesar();
             $res = 'probado';
+        } elseif ($que === 'google') {
+            delete_transient('lyb_google_token');
+            $g = LYB_Google::ocupado(time(), time() + DAY_IN_SECONDS);
+            set_transient('lyb_prueba_google', is_wp_error($g) ? $g->get_error_message() : 'ok', 60);
+            is_wp_error($g) || delete_option('lyb_google_error');
+            $res = 'google';
         } elseif ($que === 'reintentar') {
             LYB_Avisos::reintentar_fallidos();
             LYB_Avisos::procesar();
@@ -83,6 +89,10 @@ class LYB_Panel {
         if (isset($_GET['settings-updated']) && !get_settings_errors(LYB_Ajustes::OPCION)) {
             echo '<div class="notice notice-success"><p>Cambios guardados.</p></div>';
         }
+        if ($g = get_transient('lyb_prueba_google')) {
+            delete_transient('lyb_prueba_google');
+            echo '<div class="notice notice-' . ($g === 'ok' ? 'success' : 'error') . '"><p>' . esc_html($g === 'ok' ? 'Google Calendar está conectado y puedo ver tus horas ocupadas.' : "Google Calendar: $g") . '</p></div>';
+        }
         echo '<form method="post" action="options.php">';
         settings_fields('lyb');
         echo '<h2>Tu negocio</h2><table class="form-table" role="presentation">';
@@ -112,6 +122,20 @@ class LYB_Panel {
             self::campo('resumen_hora', 'Hora del resumen', 'lista', 'Hora del sitio: ' . wp_timezone_string() . '.', $horas);
             echo '</table>';
         }
+        echo '<h2>Agenda de horas</h2><table class="form-table" role="presentation">';
+        self::campo('agenda', 'Recibir reservas', 'si', 'Se agendan los servicios que tengan minutos en la lista de arriba.');
+        self::campo('agenda_horas', 'Horario de atención', 'parrafo', 'Una línea por día o grupo. Ejemplo: lunes a viernes: 09:00-13:00, 15:00-18:00.');
+        self::campo('agenda_cerrado', 'Días sin atención', 'parrafo', 'Uno por línea: 2026-09-18, o un rango: 2026-09-18 a 2026-09-21.');
+        self::campo('agenda_paso', 'Ofrecer horas cada (minutos)', 'number');
+        self::campo('agenda_pausa', 'Descanso entre horas (minutos)', 'number');
+        self::campo('agenda_anticipo', 'Anticipación mínima (horas)', 'number');
+        self::campo('agenda_dias', 'Hasta cuántos días adelante', 'number');
+        self::campo('google_clave', 'Clave de Google', 'secreto', 'El contenido completo del archivo .json. Se guarda cifrada.' . (LYB_Google::correo_servicio() ? ' Comparte tu calendario con: ' . LYB_Google::correo_servicio() : ''));
+        self::campo('google_calendario', 'ID del calendario de Google', 'text', 'Normalmente es tu correo de Gmail. Está en la configuración del calendario.');
+        echo '</table>';
+        if ($e = get_option('lyb_google_error')) {
+            echo '<div class="notice notice-error inline"><p>Google Calendar: ' . esc_html($e) . '</p></div>';
+        }
         echo '<h2>Cómo salen los correos</h2><table class="form-table" role="presentation">';
         self::campo('correo_via', 'Envío', 'lista', 'Con el envío del hosting los correos suelen caer en spam. Es mejor conectar una cuenta.', ['wordpress' => 'El del hosting', 'smtp' => 'Cuenta propia (Brevo, Gmail u otra)']);
         self::campo('smtp_servidor', 'Servidor', 'text', 'Brevo: smtp-relay.brevo.com. Gmail: smtp.gmail.com.');
@@ -126,6 +150,9 @@ class LYB_Panel {
         submit_button('Guardar cambios');
         echo '</form><h2 id="registro">Últimos avisos</h2><p>';
         self::boton('probar', 'Enviar aviso de prueba');
+        if (LYB_Google::conectado()) {
+            self::boton('google', 'Probar Google Calendar');
+        }
         self::boton('reintentar', 'Reintentar los que fallaron');
         echo '</p><table class="widefat striped"><thead><tr><th>Fecha</th><th>Aviso</th><th>Por</th><th>Estado</th></tr></thead><tbody>';
         $filas = $wpdb->get_results('SELECT asunto,canal,estado,error,creado FROM ' . LYB_BD::tabla('avisos') . ' ORDER BY id DESC LIMIT 30');

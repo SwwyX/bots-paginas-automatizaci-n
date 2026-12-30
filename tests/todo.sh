@@ -3,7 +3,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."; export LAB="${LAB:-$PWD/.lab}"; L=tests/lab/lab.sh; $L bd || exit 1
 GRUPOS=("$@"); [ $# -gt 0 ] || GRUPOS=($(ls tests/casos/*.php | xargs -n1 basename | sed 's/\.php$//'))
-uno(){ local g=$1 p=$2 n="t${1//_/}${SUF:-}"; local d="$LAB/sitios/$n" woo=woo; [ "$g" = nucleo ] && woo=
+uno(){ local g=$1 p=$2 n="t${1//_/}${SUF:-}"; local d="$LAB/sitios/$n" woo=woo; [[ " nucleo agenda " = *" $g "* ]] && woo=
   { $L sitio "$n" "$p" $woo && cp -r "${PLUGIN:-plugin/lynoiz-bots}" "$d/wp-content/plugins/" && mkdir -p "$d/wp-content/mu-plugins" && cp tests/lab/mu-lab.php "$d/wp-content/mu-plugins/"; } >"$LAB/$n.log" 2>&1 || { cat "$LAB/$n.log"; return 1; }
   export PUERTO_SMTP=$((p+1000)) BUZON="$LAB/buzon-$n" URL_SITIO="http://127.0.0.1:$p"; rm -rf "$BUZON"
   python3 tests/lab/correo_falso.py $PUERTO_SMTP "$BUZON" & local s=$!; $L servir "$n" "$p"

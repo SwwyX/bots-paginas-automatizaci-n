@@ -16,7 +16,7 @@ define('LYB_VERSION', '0.1.0');
 define('LYB_ARCHIVO', __FILE__);
 define('LYB_DIR', __DIR__ . '/');
 
-foreach (['cripto', 'ajustes', 'bd', 'correo', 'telegram', 'avisos', 'panel', 'informes', 'pedidos', 'stock', 'resumen', 'bot-dueno', 'limite', 'buscador', 'bot-cliente'] as $lyb_clase) {
+foreach (['cripto', 'ajustes', 'bd', 'correo', 'telegram', 'avisos', 'panel', 'informes', 'pedidos', 'stock', 'resumen', 'bot-dueno', 'limite', 'buscador', 'bot-cliente', 'google', 'agenda', 'agenda-web'] as $lyb_clase) {
     require_once LYB_DIR . "includes/class-lyb-$lyb_clase.php";
 }
 
@@ -38,6 +38,8 @@ add_action('plugins_loaded', function () {
     LYB_Avisos::iniciar();
     LYB_Bot_Dueno::iniciar();
     LYB_Bot_Cliente::iniciar();
+    LYB_Agenda::iniciar();
+    LYB_Agenda_Web::iniciar();
     LYB_Panel::iniciar();
     if (class_exists('WooCommerce')) {
         LYB_Pedidos::iniciar();

@@ -1,0 +1,16 @@
+.lyb-agenda{display:flex;flex-direction:column;gap:18px;max-width:560px;color:#1c1c1c;font-size:16px;line-height:1.45}
+.lyb-agenda label,.lyb-agenda legend{display:block;font-weight:600;padding:0}
+.lyb-agenda fieldset{margin:0;padding:0;border:0;min-width:0}
+.lyb-agenda input,.lyb-agenda select,.lyb-agenda textarea{display:block;box-sizing:border-box;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #8a8a86;border-radius:8px;background:#fff;color:#1c1c1c;font:inherit;font-weight:400}
+.lyb-horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px;min-height:48px;font-weight:400}
+.lyb-horas.lyb-aviso{display:block}
+.lyb-horas label{position:relative;font-weight:400}
+.lyb-horas input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.lyb-horas span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #8a8a86;border-radius:8px;background:#fff;font-variant-numeric:tabular-nums}
+.lyb-horas input:hover+span{border-color:var(--lyb)}
+.lyb-horas input:checked+span{background:var(--lyb);border-color:var(--lyb);color:var(--lyb-t);font-weight:600}
+.lyb-agenda :focus-visible,.lyb-horas input:focus-visible+span{outline:3px solid var(--lyb);outline-offset:2px}
+.lyb-agenda button{align-self:flex-start;min-height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--lyb);color:var(--lyb-t);font:inherit;font-weight:600;cursor:pointer}
+.lyb-agenda button[disabled]{opacity:.6}
+.lyb-error{margin:0;color:#a4161a}.lyb-error:empty{display:none}
+.lyb-agenda .lyb-trampa{position:absolute;left:-9999px;width:1px}
