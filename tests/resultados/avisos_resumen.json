@@ -1,0 +1,106 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T22:26:32+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Resumen de ventas": [
+            {
+                "caso": "período diario, son las 2026-03-10 21:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período diario, son las 2026-03-10 19:59",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período diario, son las 2026-03-10 20:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período diario, son las 2026-01-01 00:30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período semanal, son las 2026-03-11 10:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período semanal, son las 2026-03-09 08:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período diario, son las 2026-04-05 21:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período diario, son las 2026-09-06 21:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "suma, promedio y más vendido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no cuenta cancelados, fallidos ni pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por confirmar pago va aparte",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "descuenta devoluciones",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fuera del período no cuenta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un solo resumen aunque la tarea corra 20 veces",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "al día siguiente sale otro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recién instalado no manda resumen viejo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "más de 200 pedidos",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

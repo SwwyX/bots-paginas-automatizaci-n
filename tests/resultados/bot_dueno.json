@@ -1,0 +1,357 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T22:29:59+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Bot dueño: quién puede ver": [
+            {
+                "caso": "administrator",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "shop_manager",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "customer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "subscriber",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "editor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "author",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "contributor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin sesión",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "POST no existe (solo lectura)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "PUT no existe (solo lectura)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "DELETE no existe (solo lectura)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "PATCH no existe (solo lectura)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta desconocida «»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta desconocida «borrar-todo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta desconocida «'; DROP TABLE wp_posts;--»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta desconocida «<script>»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no se guarda en caché",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot dueño: no modifica nada": [
+            {
+                "caso": "falta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por-atender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vendido-7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vendido-30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-ayer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-semana",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes-pasado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin-venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "falta, 3 veces da lo mismo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "poco, 3 veces da lo mismo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes, 3 veces da lo mismo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vendido-7, 3 veces da lo mismo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin-venta, 3 veces da lo mismo",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot dueño: qué falta y qué se acaba": [
+            {
+                "caso": "falta vacío",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "poco vacío",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "stock 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "stock -1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "stock 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "stock 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "stock 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "stock 100",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "muestra cantidad y nombre limpio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "al reponer desaparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borrador no aparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borrado no aparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin control de stock y agotado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "más de 50 lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto variable: muestra la variación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ambas listas a la vez",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot dueño: ventas y más vendido": [
+            {
+                "caso": "ventas-hoy sin ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-ayer sin ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-semana sin ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes sin ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes-pasado sin ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-hoy con una venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-ayer con una venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-semana con una venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes con una venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes-pasado con una venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "justo a medianoche es de hoy, un segundo antes es de ayer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "compara con el período anterior",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuando baja dice menos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por pagar no se suma",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "más vendido ordena por unidades",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "más vendido 7 y 30 días separan bien",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto borrado sigue en el historial",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos por atender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "qué no se vende",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

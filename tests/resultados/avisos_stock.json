@@ -1,0 +1,280 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T22:29:58+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Aviso: se está acabando": [
+            {
+                "caso": "de 10 a 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 10 a 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 10 a 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 10 a 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 4 a 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 3 a 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 3 a 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 2 a 50",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 500 a 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bajar de a uno avisa una vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "repone y baja otra vez: avisa de nuevo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mínimo propio del producto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dice cuántas quedan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por un pedido de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagado no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borrador no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto nuevo con poco no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "variación por separado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "stock compartido en el padre avisa una vez",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Aviso: agotado": [
+            {
+                "caso": "de 10 a 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 2 a 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 1 a 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 10 a -2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin conteo, marcado agotado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guardar de nuevo no repite",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar el pedido: volvió",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con venta sin stock lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambio directo en la base: lo atrapa la revisión",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la revisión repetida no repite",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "baja a 0 y sube en la misma visita",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borrar el producto no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "a la papelera no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagado no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "nombre con comillas y HTML",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "instalar con agotados no llena de avisos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "20 productos a la vez, 20 avisos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "8 procesos bajan el mismo producto: un aviso",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Aviso: volvió a tener stock": [
+            {
+                "caso": "de 0 a 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 0 a 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de 0 a 50",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de -3 a 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de -5 a -1 sigue agotado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin conteo, marcado disponible",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ciclo completo 1 veces",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ciclo completo 2 veces",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ciclo completo 3 veces",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ciclo completo 4 veces",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guardar de nuevo no repite",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "editando en el panel",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por la API de la tienda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagado no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "despublicado y repuesto no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "devolución que repone",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

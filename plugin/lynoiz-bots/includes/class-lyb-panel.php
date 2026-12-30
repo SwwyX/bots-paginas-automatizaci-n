@@ -8,7 +8,9 @@ class LYB_Panel {
             return;
         }
         add_action('admin_menu', function () {
-            add_menu_page('Bots y avisos', 'Bots y avisos', 'manage_options', 'lynoiz-bots', [__CLASS__, 'pantalla'], 'dashicons-bell', 56);
+            add_menu_page('Asistente del negocio', 'Asistente', LYB_Bot_Dueno::permiso(), 'lyb-asistente', ['LYB_Bot_Dueno', 'pantalla'], 'dashicons-format-chat', 3);
+            add_submenu_page('lyb-asistente', 'Asistente del negocio', 'Preguntar', LYB_Bot_Dueno::permiso(), 'lyb-asistente', ['LYB_Bot_Dueno', 'pantalla']);
+            add_submenu_page('lyb-asistente', 'Ajustes y avisos', 'Ajustes y avisos', 'manage_options', 'lynoiz-bots', [__CLASS__, 'pantalla']);
         });
         add_action('admin_init', function () {
             register_setting('lyb', LYB_Ajustes::OPCION, ['type' => 'array', 'sanitize_callback' => ['LYB_Ajustes', 'limpiar'], 'autoload' => false]);
@@ -74,7 +76,7 @@ class LYB_Panel {
         for ($h = 0; $h < 24; $h++) {
             $horas[$h] = sprintf('%02d:00', $h);
         }
-        echo '<div class="wrap"><h1>Bots y avisos</h1>';
+        echo '<div class="wrap"><h1>Ajustes y avisos</h1>';
         settings_errors(LYB_Ajustes::OPCION);
         if (isset($_GET['settings-updated']) && !get_settings_errors(LYB_Ajustes::OPCION)) {
             echo '<div class="notice notice-success"><p>Cambios guardados.</p></div>';

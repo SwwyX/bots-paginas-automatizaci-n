@@ -1,0 +1,13 @@
+.lyb-dueno{background:#fff;color:#1d2327;font-size:14px;line-height:1.5}
+.wrap .lyb-dueno{border:1px solid #dcdcde;border-radius:10px;padding:20px}
+.lyb-dueno .lyb-botones{display:flex;flex-wrap:wrap;gap:8px}
+.lyb-dueno button{min-height:40px;padding:8px 14px;border:1px solid #8c8f94;border-radius:8px;background:#fff;color:#1d2327;font:inherit;cursor:pointer}
+.lyb-dueno button:hover{border-color:var(--lyb)}
+.lyb-dueno button:focus-visible{outline:3px solid var(--lyb);outline-offset:2px}
+.lyb-dueno button[aria-pressed=true]{background:var(--lyb);border-color:var(--lyb);color:var(--lyb-t)}
+.lyb-dueno .lyb-resp{margin-top:20px;min-height:80px}
+.lyb-dueno .lyb-resp h3{margin:0 0 8px;font-size:18px}
+.lyb-dueno .lyb-resp p{margin:0 0 4px;font-size:14px}
+.lyb-dueno table{width:100%;margin-top:12px;border-collapse:collapse}
+.lyb-dueno td{padding:9px 0;border-top:1px solid #e5e5e5;overflow-wrap:anywhere}
+.lyb-dueno td+td{padding-left:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}

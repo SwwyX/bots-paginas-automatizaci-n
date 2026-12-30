@@ -37,7 +37,7 @@ foreach ($R as $funcion => $casos) {
     $f = count(array_filter($casos, function ($c) { return !$c['ok']; })); $mal += $f; $total += count($casos);
     printf("%s %-42s %d/%d\n", $f ? '✗' : '✓', $funcion, count($casos) - $f, count($casos));
 }
-file_put_contents(__DIR__ . "/resultados/$grupo.json", json_encode(['tipo' => 'simulado', 'fecha' => gmdate('c'), 'wordpress' => get_bloginfo('version'),
+if (!getenv("SUF")) file_put_contents(__DIR__ . "/resultados/$grupo.json", json_encode(['tipo' => 'simulado', 'fecha' => gmdate('c'), 'wordpress' => get_bloginfo('version'),
     'php' => PHP_VERSION, 'woocommerce' => defined('WC_VERSION') ? WC_VERSION : null, 'funciones' => $R], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 echo "$grupo: ", $total - $mal, "/$total\n";
 exit($mal ? 1 : 0);
