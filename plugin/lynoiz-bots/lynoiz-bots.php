@@ -1,0 +1,45 @@
+<?php
+/**
+ * Plugin Name:       Lynoiz Bots
+ * Description:       Avisos, bots y automatizaciones para el negocio, con su propio nombre y colores.
+ * Version:           0.1.0
+ * Requires at least: 6.4
+ * Requires PHP:      7.4
+ * Author:            Lynoiz
+ * License:           GPL-2.0-or-later
+ * Text Domain:       lynoiz-bots
+ * WC requires at least: 8.2
+ */
+defined('ABSPATH') || exit;
+
+define('LYB_VERSION', '0.1.0');
+define('LYB_ARCHIVO', __FILE__);
+define('LYB_DIR', __DIR__ . '/');
+
+foreach (['cripto', 'ajustes', 'bd', 'correo', 'telegram', 'avisos', 'panel', 'informes', 'pedidos', 'stock', 'resumen'] as $lyb_clase) {
+    require_once LYB_DIR . "includes/class-lyb-$lyb_clase.php";
+}
+
+register_activation_hook(__FILE__, ['LYB_BD', 'activar']);
+register_deactivation_hook(__FILE__, ['LYB_BD', 'desactivar']);
+
+// Compatible con el guardado rápido de pedidos (HPOS) y el checkout de bloques.
+add_action('before_woocommerce_init', function () {
+    if (class_exists('\Automattic\WooCommerce\Utilities\FeaturesUtil')) {
+        foreach (['custom_order_tables', 'cart_checkout_blocks'] as $lyb_funcion) {
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility($lyb_funcion, LYB_ARCHIVO, true);
+        }
+    }
+});
+
+add_action('plugins_loaded', function () {
+    LYB_BD::iniciar();
+    LYB_Correo::iniciar();
+    LYB_Avisos::iniciar();
+    LYB_Panel::iniciar();
+    if (class_exists('WooCommerce')) {
+        LYB_Pedidos::iniciar();
+        LYB_Stock::iniciar();
+        LYB_Resumen::iniciar();
+    }
+}, 20);

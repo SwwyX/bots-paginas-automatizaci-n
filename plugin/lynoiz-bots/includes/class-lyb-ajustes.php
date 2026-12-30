@@ -1,0 +1,136 @@
+<?php
+defined('ABSPATH') || exit;
+
+/** Todo lo que cambia de un negocio a otro. */
+class LYB_Ajustes {
+    const OPCION = 'lyb_ajustes';
+    const SECRETOS = ['smtp_clave', 'telegram_token'];
+
+    public static function base() {
+        return [
+            'nombre' => get_bloginfo('name'),
+            'color' => '#1f4d3a',
+            'color_texto' => '#ffffff',
+            'correo_dueno' => get_option('admin_email'),
+            'whatsapp' => '',
+            'aviso_pedido' => 1,
+            'aviso_stock_bajo' => 1,
+            'aviso_agotado' => 1,
+            'aviso_volvio' => 1,
+            'resumen' => 'diario',
+            'resumen_hora' => 20,
+            'correo_via' => 'wordpress',
+            'smtp_servidor' => '',
+            'smtp_puerto' => 587,
+            'smtp_usuario' => '',
+            'smtp_clave' => '',
+            'smtp_remitente' => '',
+            'telegram_token' => '',
+            'telegram_chat' => '',
+        ];
+    }
+
+    public static function todo() {
+        $guardado = get_option(self::OPCION, []);
+        return array_merge(self::base(), is_array($guardado) ? $guardado : []);
+    }
+
+    public static function ver($clave) {
+        $todo = self::todo();
+        $valor = $todo[$clave] ?? null;
+        return in_array($clave, self::SECRETOS, true) ? LYB_Cripto::abrir($valor) : $valor;
+    }
+
+    /** Limpia lo que llega del formulario. Lo inválido conserva el valor anterior. */
+    public static function limpiar($entra) {
+        $entra = is_array($entra) ? $entra : [];
+        $antes = self::todo();
+        $sale = $antes;
+        $texto = function ($k) use ($entra) {
+            return isset($entra[$k]) && is_scalar($entra[$k]) ? trim((string) $entra[$k]) : null;
+        };
+
+        foreach (['nombre', 'smtp_usuario'] as $k) {
+            if (($v = $texto($k)) !== null) {
+                $sale[$k] = sanitize_text_field($v);
+            }
+        }
+        if ($sale['nombre'] === '') {
+            $sale['nombre'] = get_bloginfo('name');
+        }
+        foreach (['color', 'color_texto'] as $k) {
+            if (($v = $texto($k)) !== null) {
+                $sale[$k] = sanitize_hex_color($v) ?: $antes[$k];
+            }
+        }
+        if (($v = $texto('correo_dueno')) !== null) {
+            $lista = array_values(array_unique(array_filter(array_map('trim', explode(',', $v)), 'is_email')));
+            if ($lista) {
+                $sale['correo_dueno'] = implode(', ', $lista);
+            } else {
+                self::error('correo_dueno', 'El correo del dueño no es válido. Se mantuvo el anterior.');
+            }
+        }
+        if (($v = $texto('smtp_remitente')) !== null) {
+            $sale['smtp_remitente'] = ($v === '' || is_email($v)) ? $v : $antes['smtp_remitente'];
+        }
+        if (($v = $texto('whatsapp')) !== null) {
+            $numero = self::whatsapp($v);
+            if ($numero === null) {
+                self::error('whatsapp', 'El WhatsApp no parece un número válido. Ejemplo: +56 9 1234 5678.');
+            } else {
+                $sale['whatsapp'] = $numero;
+            }
+        }
+        foreach (['aviso_pedido', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio'] as $k) {
+            if (array_key_exists($k, $entra)) {
+                $sale[$k] = empty($entra[$k]) ? 0 : 1;
+            }
+        }
+        if (in_array($texto('resumen'), ['no', 'diario', 'semanal'], true)) {
+            $sale['resumen'] = $texto('resumen');
+        }
+        if (in_array($texto('correo_via'), ['wordpress', 'smtp'], true)) {
+            $sale['correo_via'] = $texto('correo_via');
+        }
+        if (($v = $texto('resumen_hora')) !== null && ctype_digit($v) && (int) $v <= 23) {
+            $sale['resumen_hora'] = (int) $v;
+        }
+        if (($v = $texto('smtp_puerto')) !== null && in_array((int) $v, [25, 465, 587, 2525], true)) {
+            $sale['smtp_puerto'] = (int) $v;
+        }
+        if (($v = $texto('smtp_servidor')) !== null) {
+            $sale['smtp_servidor'] = preg_match('/^[a-z0-9.-]{0,253}$/i', $v) ? strtolower($v) : $antes['smtp_servidor'];
+        }
+        if (($v = $texto('telegram_chat')) !== null) {
+            $sale['telegram_chat'] = preg_match('/^(-?\d{1,20})?$/', $v) ? $v : $antes['telegram_chat'];
+        }
+        // Una clave vacía significa "no la cambié". Para quitarla hay una casilla aparte.
+        foreach (self::SECRETOS as $k) {
+            if (!empty($entra[$k . '_borrar'])) {
+                $sale[$k] = '';
+            } elseif (($v = $texto($k)) !== null && $v !== '' && strpos($v, 'c1:') !== 0) {
+                $sale[$k] = LYB_Cripto::cifrar($v);
+            }
+        }
+        return array_intersect_key($sale, self::base());
+    }
+
+    /** Solo dígitos con código de país. Un celular chileno sin código (9 dígitos) recibe el 56. */
+    public static function whatsapp($v) {
+        $v = preg_replace('/\D/', '', $v);
+        if ($v === '') {
+            return '';
+        }
+        if (strlen($v) === 9 && $v[0] === '9') {
+            $v = '56' . $v;
+        }
+        return strlen($v) >= 10 && strlen($v) <= 15 ? $v : null;
+    }
+
+    private static function error($campo, $mensaje) {
+        if (function_exists('add_settings_error')) {
+            add_settings_error(self::OPCION, $campo, $mensaje);
+        }
+    }
+}

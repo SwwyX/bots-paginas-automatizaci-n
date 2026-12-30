@@ -1,0 +1,128 @@
+<?php
+defined('ABSPATH') || exit;
+
+/** Pantalla de ajustes y registro de avisos en el panel de WordPress. */
+class LYB_Panel {
+    public static function iniciar() {
+        if (!is_admin()) {
+            return;
+        }
+        add_action('admin_menu', function () {
+            add_menu_page('Bots y avisos', 'Bots y avisos', 'manage_options', 'lynoiz-bots', [__CLASS__, 'pantalla'], 'dashicons-bell', 56);
+        });
+        add_action('admin_init', function () {
+            register_setting('lyb', LYB_Ajustes::OPCION, ['type' => 'array', 'sanitize_callback' => ['LYB_Ajustes', 'limpiar'], 'autoload' => false]);
+        });
+        add_action('admin_post_lyb_accion', [__CLASS__, 'accion']);
+    }
+
+    public static function accion() {
+        if (!current_user_can('manage_options')) {
+            wp_die('No tienes permiso para esto.', '', ['response' => 403]);
+        }
+        check_admin_referer('lyb_accion');
+        $que = sanitize_key($_POST['que'] ?? '');
+        $res = 'nada';
+        if ($que === 'probar') {
+            LYB_Avisos::dueno('prueba', 'prueba-' . wp_generate_uuid4(), 'Aviso de prueba',
+                '<h2>Funciona</h2><p>Este es un aviso de prueba. Los avisos de tu negocio llegarán así.</p>', 'Aviso de prueba: funciona.');
+            LYB_Avisos::procesar();
+            $res = 'probado';
+        } elseif ($que === 'reintentar') {
+            LYB_Avisos::reintentar_fallidos();
+            LYB_Avisos::procesar();
+            $res = 'reintentado';
+        }
+        wp_safe_redirect(admin_url('admin.php?page=lynoiz-bots&res=' . $res . '#registro'));
+        exit;
+    }
+
+    private static function campo($k, $etiqueta, $tipo = 'text', $ayuda = '', $opciones = []) {
+        $v = LYB_Ajustes::todo()[$k];
+        $n = LYB_Ajustes::OPCION . "[$k]";
+        $id = "lyb_$k";
+        echo '<tr><th scope="row"><label for="' . esc_attr($id) . '">' . esc_html($etiqueta) . '</label></th><td>';
+        if ($tipo === 'si') {
+            echo '<input type="hidden" name="' . esc_attr($n) . '" value="0"><input type="checkbox" id="' . esc_attr($id) . '" name="' . esc_attr($n) . '" value="1" ' . checked($v, 1, false) . '>';
+        } elseif ($tipo === 'lista') {
+            echo '<select id="' . esc_attr($id) . '" name="' . esc_attr($n) . '">';
+            foreach ($opciones as $o => $t) {
+                echo '<option value="' . esc_attr($o) . '" ' . selected((string) $v, (string) $o, false) . '>' . esc_html($t) . '</option>';
+            }
+            echo '</select>';
+        } elseif ($tipo === 'secreto') {
+            $hay = LYB_Ajustes::ver($k) !== '';
+            echo '<input type="password" class="regular-text" autocomplete="new-password" id="' . esc_attr($id) . '" name="' . esc_attr($n) . '" value="" placeholder="' . ($hay ? 'Guardada. Escribe aquí solo para cambiarla' : '') . '">';
+            if ($hay) {
+                echo ' <label><input type="checkbox" name="' . esc_attr(LYB_Ajustes::OPCION . "[{$k}_borrar]") . '" value="1"> Quitar</label>';
+            }
+        } else {
+            echo '<input type="' . esc_attr($tipo) . '" class="' . ($tipo === 'color' ? '' : 'regular-text') . '" id="' . esc_attr($id) . '" name="' . esc_attr($n) . '" value="' . esc_attr($v) . '">';
+        }
+        echo ($ayuda ? '<p class="description">' . esc_html($ayuda) . '</p>' : '') . '</td></tr>';
+    }
+
+    private static function boton($que, $texto) {
+        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="display:inline-block;margin-right:8px"><input type="hidden" name="action" value="lyb_accion"><input type="hidden" name="que" value="' . esc_attr($que) . '">';
+        wp_nonce_field('lyb_accion');
+        echo '<button class="button">' . esc_html($texto) . '</button></form>';
+    }
+
+    public static function pantalla() {
+        global $wpdb;
+        $horas = [];
+        for ($h = 0; $h < 24; $h++) {
+            $horas[$h] = sprintf('%02d:00', $h);
+        }
+        echo '<div class="wrap"><h1>Bots y avisos</h1>';
+        settings_errors(LYB_Ajustes::OPCION);
+        if (isset($_GET['settings-updated']) && !get_settings_errors(LYB_Ajustes::OPCION)) {
+            echo '<div class="notice notice-success"><p>Cambios guardados.</p></div>';
+        }
+        echo '<form method="post" action="options.php">';
+        settings_fields('lyb');
+        echo '<h2>Tu negocio</h2><table class="form-table" role="presentation">';
+        self::campo('nombre', 'Nombre');
+        self::campo('color', 'Color principal', 'color');
+        self::campo('color_texto', 'Color del texto sobre el principal', 'color');
+        self::campo('whatsapp', 'WhatsApp', 'text', 'Con código de país. Ejemplo: +56 9 1234 5678.');
+        self::campo('correo_dueno', 'Correo donde llegan los avisos', 'text', 'Puedes poner más de uno, separados por coma.');
+        echo '</table><h2>Avisos</h2>';
+        if (!class_exists('WooCommerce')) {
+            echo '<p>Los avisos de pedidos, stock y ventas necesitan WooCommerce, que no está activo en este sitio.</p>';
+        } else {
+            echo '<table class="form-table" role="presentation">';
+            self::campo('aviso_pedido', 'Pedido nuevo', 'si');
+            self::campo('aviso_stock_bajo', 'Producto que se está acabando', 'si', 'El mínimo se define en WooCommerce, general o por producto.');
+            self::campo('aviso_agotado', 'Producto agotado', 'si');
+            self::campo('aviso_volvio', 'Producto que volvió a tener stock', 'si');
+            self::campo('resumen', 'Resumen de ventas', 'lista', '', ['no' => 'No enviar', 'diario' => 'Todos los días', 'semanal' => 'Los lunes']);
+            self::campo('resumen_hora', 'Hora del resumen', 'lista', 'Hora del sitio: ' . wp_timezone_string() . '.', $horas);
+            echo '</table>';
+        }
+        echo '<h2>Cómo salen los correos</h2><table class="form-table" role="presentation">';
+        self::campo('correo_via', 'Envío', 'lista', 'Con el envío del hosting los correos suelen caer en spam. Es mejor conectar una cuenta.', ['wordpress' => 'El del hosting', 'smtp' => 'Cuenta propia (Brevo, Gmail u otra)']);
+        self::campo('smtp_servidor', 'Servidor', 'text', 'Brevo: smtp-relay.brevo.com. Gmail: smtp.gmail.com.');
+        self::campo('smtp_puerto', 'Puerto', 'lista', '', [587 => '587 (recomendado)', 465 => '465', 2525 => '2525', 25 => '25']);
+        self::campo('smtp_usuario', 'Usuario');
+        self::campo('smtp_clave', 'Clave', 'secreto', 'Se guarda cifrada.');
+        self::campo('smtp_remitente', 'Correo que aparece como remitente', 'email');
+        echo '</table><h2>Telegram (opcional)</h2><table class="form-table" role="presentation">';
+        self::campo('telegram_token', 'Clave del bot', 'secreto', 'Te la entrega @BotFather al crear el bot. Se guarda cifrada.');
+        self::campo('telegram_chat', 'Número de tu chat');
+        echo '</table>';
+        submit_button('Guardar cambios');
+        echo '</form><h2 id="registro">Últimos avisos</h2><p>';
+        self::boton('probar', 'Enviar aviso de prueba');
+        self::boton('reintentar', 'Reintentar los que fallaron');
+        echo '</p><table class="widefat striped"><thead><tr><th>Fecha</th><th>Aviso</th><th>Por</th><th>Estado</th></tr></thead><tbody>';
+        $filas = $wpdb->get_results('SELECT asunto,canal,estado,error,creado FROM ' . LYB_BD::tabla('avisos') . ' ORDER BY id DESC LIMIT 30');
+        $estados = ['espera' => 'En espera', 'enviando' => 'Enviando', 'enviado' => 'Enviado', 'fallo' => 'Falló'];
+        foreach ($filas as $f) {
+            echo '<tr><td>' . esc_html(wp_date('d/m/Y H:i', $f->creado)) . '</td><td>' . esc_html($f->asunto) . '</td><td>' . esc_html($f->canal) . '</td><td>'
+                . esc_html(($estados[$f->estado] ?? $f->estado) . ($f->error ? ': ' . $f->error : '')) . '</td></tr>';
+        }
+        echo $filas ? '' : '<tr><td colspan="4">Todavía no hay avisos.</td></tr>';
+        echo '</tbody></table></div>';
+    }
+}

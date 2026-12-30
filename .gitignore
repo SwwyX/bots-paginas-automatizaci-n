@@ -1,0 +1,8 @@
+# Nada privado ni pesado entra al repositorio
+.env
+*.sql
+*.log
+/.lab/
+/dist/
+/privado/
+node_modules/

@@ -1,0 +1,78 @@
+<?php
+defined('ABSPATH') || exit;
+
+/** Avisa los pedidos nuevos, sin importar por dónde entraron (tienda, caja o panel). */
+class LYB_Pedidos {
+    private static $vistos = [];
+
+    public static function iniciar() {
+        foreach (['processing', 'completed', 'on-hold'] as $estado) {
+            add_action("woocommerce_order_status_$estado", function ($id) use ($estado) {
+                if (!self::$vistos) {
+                    add_action('shutdown', [__CLASS__, 'despachar'], 5);
+                }
+                self::$vistos[(int) $id][] = $estado;
+            });
+        }
+    }
+
+    /** Se arma al terminar la visita, cuando el pedido ya está completo. */
+    public static function despachar() {
+        $vistos = self::$vistos;
+        self::$vistos = [];
+        foreach ($vistos as $id => $estados) {
+            try {
+                self::avisar(wc_get_order($id), $estados);
+            } catch (\Throwable $e) {
+                wc_get_logger()->error('Aviso de pedido ' . $id . ': ' . $e->getMessage(), ['source' => 'lynoiz-bots']);
+            }
+        }
+    }
+
+    private static function avisar($pedido, $estados) {
+        if (!$pedido || !LYB_Ajustes::ver('aviso_pedido')) {
+            return;
+        }
+        $id = $pedido->get_id();
+        $pagado = $pedido->has_status(['processing', 'completed']);
+        $espero = $pedido->get_meta('_lyb_espera_pago') === '1';
+        if ($pagado && $espero) {
+            $pedido->delete_meta_data('_lyb_espera_pago');
+            $pedido->save_meta_data();
+            self::poner($pedido, 'pago', "pedido-$id-pago", "Pago confirmado del pedido #{$pedido->get_order_number()}");
+            return;
+        }
+        // Un pedido ya avisado que se completa después no vuelve a avisar: el evento es el mismo.
+        self::poner($pedido, 'pedido', "pedido-$id", "Pedido nuevo #{$pedido->get_order_number()}" . ($pagado ? '' : ' (falta confirmar el pago)'));
+        if (!$pagado && in_array('on-hold', $estados, true) && !$pedido->get_date_paid()) {
+            $pedido->update_meta_data('_lyb_espera_pago', '1');
+            $pedido->save_meta_data();
+        }
+    }
+
+    private static function poner($p, $tipo, $evento, $titulo) {
+        $total = html_entity_decode(wp_strip_all_tags(wc_price($p->get_total(), ['currency' => $p->get_currency()])), ENT_QUOTES, 'UTF-8');
+        $filas = '';
+        $lineas = [];
+        foreach ($p->get_items() as $i) {
+            $filas .= '<li>' . esc_html($i->get_quantity() . ' × ' . $i->get_name()) . '</li>';
+            $lineas[] = $i->get_quantity() . ' × ' . $i->get_name();
+        }
+        $datos = array_filter([
+            'Cliente' => trim($p->get_formatted_billing_full_name()),
+            'Teléfono' => $p->get_billing_phone(),
+            'Correo' => $p->get_billing_email(),
+            'Pago' => $p->get_payment_method_title(),
+            'Envío' => $p->get_shipping_method(),
+            'Dirección' => $p->get_shipping_method() ? wp_strip_all_tags(str_replace('<br/>', ', ', $p->get_formatted_shipping_address() ?: $p->get_formatted_billing_address())) : '',
+            'Nota' => $p->get_customer_note(),
+        ]);
+        $html = '<h2 style="margin:0 0 12px">' . esc_html($titulo) . '</h2><ul>' . $filas . '</ul><p><strong>Total: ' . esc_html($total) . '</strong></p><p>';
+        foreach ($datos as $k => $v) {
+            $html .= esc_html($k) . ': ' . esc_html(html_entity_decode($v, ENT_QUOTES, 'UTF-8')) . '<br>';
+        }
+        $url = $p->get_edit_order_url();
+        LYB_Avisos::dueno($tipo, $evento, "$titulo · $total", $html . '</p>' . LYB_Correo::boton($url, 'Ver el pedido'),
+            "$titulo\n" . implode("\n", $lineas) . "\nTotal: $total\n$url");
+    }
+}
