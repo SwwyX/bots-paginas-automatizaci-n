@@ -33,3 +33,7 @@ respaldo|class-lyb-respaldo.php|WHERE estado IN ('espera','enviando')|WHERE 0
 caja|class-lyb-pedidos.php|=== 'woocommerce-pos'|=== 'x'
 caja|class-lyb-caja.php|'prevent_overselling' => true|'prevent_overselling' => false
 caja|class-lyb-informes.php|$r['caja'] += LYB_Pedidos::de_caja($p) ? $neto : 0;|
+caja|class-lyb-caja.php|if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK|if (false && $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK
+escala|class-lyb-buscador.php|elseif ($raras = self::sin_calce($palabras, $filas))|elseif ($raras = [])
+escala|class-lyb-informes.php|wp_cache_flush_runtime();|
+privacidad|class-lyb-privacidad.php|if (is_email($correo)) {|if (true) {

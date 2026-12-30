@@ -32,12 +32,14 @@ function ajustar(array $a) { update_option('lyb_ajustes', array_merge(get_option
 function avisos($donde = '1=1') { global $wpdb; return $wpdb->get_results('SELECT * FROM ' . LYB_BD::tabla('avisos') . " WHERE $donde ORDER BY id"); }
 function vaciar_avisos() { global $wpdb; $wpdb->query('DELETE FROM ' . LYB_BD::tabla('avisos')); wp_clear_scheduled_hook('lyb_cola', ['ya']); }
 require __DIR__ . "/casos/$grupo.php";
+if (class_exists('WooCommerce')) { $hpos = \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled(); if ($hpos === (getenv('HPOS') === 'no')) { echo "FALLA: el taller no quedó con el guardado de pedidos pedido\n"; exit(1); }
+    if (!$hpos) { $n = []; foreach ($R as $k => $v) $n["$k (guardado antiguo)"] = $v; $R = $n; } }
 $mal = 0; $total = 0;
 foreach ($R as $funcion => $casos) {
     $f = count(array_filter($casos, function ($c) { return !$c['ok']; })); $mal += $f; $total += count($casos);
     printf("%s %-42s %d/%d\n", $f ? '✗' : '✓', $funcion, count($casos) - $f, count($casos));
 }
-if (!getenv("SUF")) file_put_contents(__DIR__ . "/resultados/$grupo.json", json_encode(['tipo' => 'simulado', 'fecha' => gmdate('c'), 'wordpress' => get_bloginfo('version'),
+if (!getenv("SUF")) file_put_contents(__DIR__ . "/resultados/$grupo" . (getenv('HPOS') === 'no' ? '-antiguo' : '') . ".json", json_encode(['tipo' => 'simulado', 'fecha' => gmdate('c'), 'wordpress' => get_bloginfo('version'),
     'php' => PHP_VERSION, 'woocommerce' => defined('WC_VERSION') ? WC_VERSION : null, 'funciones' => $R], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 echo "$grupo: ", $total - $mal, "/$total\n";
 exit($mal ? 1 : 0);

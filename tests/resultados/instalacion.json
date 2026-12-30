@@ -1,0 +1,447 @@
+{
+ "tipo": "simulado",
+ "fecha": "2026-12-30T23:14:30.747684+00:00",
+ "funciones": {
+  "Instalación desde cero: express": [
+   {
+    "caso": "sube el zip desde Plugins",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se activa sin errores ni texto suelto",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "recién instalado la página ya responde",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "guarda los ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "los ajustes quedaron y la clave no se muestra",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "aviso de prueba sale y llega",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 320 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 390 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 768 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 1200 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "el bot lleva nombre y color del negocio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "responde la dirección de este negocio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "responde la pregunta frecuente",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "informa el servicio y su precio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no inventa lo que no sabe",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "alguien quiere contratar: avisa al dueño",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "sin WooCommerce lo dice claro",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: respaldo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no se mezcla con los otros negocios",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "sin errores de JavaScript",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "desactivar: la página sigue y el bot desaparece",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "reactivar: conserva ajustes y datos",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "subir el zip otra vez (actualizar) conserva todo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "borrar el plugin no deja rastros",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "el registro de errores de PHP quedó limpio",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Instalación desde cero: pyme": [
+   {
+    "caso": "sube el zip desde Plugins",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se activa sin errores ni texto suelto",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "recién instalado la página ya responde",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "guarda los ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "los ajustes quedaron y la clave no se muestra",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "aviso de prueba sale y llega",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 320 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 390 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 768 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 1200 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "el bot lleva nombre y color del negocio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "responde la dirección de este negocio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "responde la pregunta frecuente",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "informa el servicio y su precio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no inventa lo que no sabe",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "alguien quiere contratar: avisa al dueño",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "agenda: reserva una hora desde el teléfono",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "agenda: la hora tomada ya no se ofrece",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "agenda: correo al dueño y al cliente",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "agenda: no se desborda en 320 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "agenda: el dueño la ve en su panel",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "sin WooCommerce lo dice claro",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: respaldo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no se mezcla con los otros negocios",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "sin errores de JavaScript",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "desactivar: la página sigue y el bot desaparece",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "reactivar: conserva ajustes y datos",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "subir el zip otra vez (actualizar) conserva todo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "borrar el plugin no deja rastros",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "el registro de errores de PHP quedó limpio",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Instalación desde cero: tienda": [
+   {
+    "caso": "sube el zip desde Plugins",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se activa sin errores ni texto suelto",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "recién instalado la página ya responde",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "guarda los ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "los ajustes quedaron y la clave no se muestra",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "aviso de prueba sale y llega",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 320 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 390 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 768 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "se ve bien en 1200 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "el bot lleva nombre y color del negocio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "responde la dirección de este negocio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "responde la pregunta frecuente",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dice precio y stock reales",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no inventa lo que no sabe",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "alguien quiere contratar: avisa al dueño",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "compra completa y aviso de pedido",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "aviso de poco stock tras la compra",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no avisa lo que ya estaba agotado antes de instalar",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: ¿Qué falta?",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: ¿Qué se está acabando?",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: Ventas de hoy",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: Lo más vendido (7 días)",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: Pedidos por atender",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: respaldo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no se mezcla con los otros negocios",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "sin errores de JavaScript",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "desactivar: la página sigue y el bot desaparece",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "reactivar: conserva ajustes y datos",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "subir el zip otra vez (actualizar) conserva todo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "borrar el plugin no deja rastros",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "el registro de errores de PHP quedó limpio",
+    "ok": true,
+    "error": ""
+   }
+  ]
+ }
+}

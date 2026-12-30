@@ -1,0 +1,362 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T23:13:35+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Carro abandonado: a quién se guarda (guardado antiguo)": [
+            {
+                "caso": "con permiso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin permiso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo vacío",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo con +",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "carro vacío",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quita el permiso: se borra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambia el correo: queda el último",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambia el carro: queda lo último",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos personas, dos carros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no guarda la sesión en claro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borra lo viejo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto con variación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cantidad grande",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "comprar no crea carro guardado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "limpiar dos veces no falla",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Carro abandonado: cuándo se escribe (guardado antiguo)": [
+            {
+                "caso": "hace 1 h",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hace 1 h 59",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hace 2 h",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hace 1 día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hace 4 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una sola vez aunque corra 20 veces",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con un pedido «processing»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con un pedido «completed»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con un pedido «on-hold»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con un pedido «pending»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con un pedido «failed»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "compró otra persona: igual se escribe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no más de uno por semana a la misma persona",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "se agotó todo: no se escribe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "se agotó uno: ofrece solo el otro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "compró un rato antes de marcar la casilla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "marcado agotado sin contar unidades",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quedan menos: ajusta la cantidad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio de hoy, enlace y baja",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "4 procesos a la vez: un correo por carro",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Carro abandonado: retomar, baja y recuperados (guardado antiguo)": [
+            {
+                "caso": "retomar llena el carro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "retomar dos veces no duplica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el enlace del correo lleva al pago con el carro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "todo agotado: manda a la tienda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace inventado 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace inventado 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace inventado 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace inventado 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "abrir el enlace de baja no da de baja",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "confirmar la baja: nunca más",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "baja no guarda el correo legible",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "compra después del correo cuenta como recuperada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "compra antes del correo no cuenta como recuperada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un pedido viejo que hoy se completa no cierra el carro nuevo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "retomar respeta lo que ya había en el carro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "confirmar una baja inventada no hace nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot dueño sin datos",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Carro abandonado: página de pago (guardado antiguo)": [
+            {
+                "caso": "bloques: aparece la casilla, sin marcar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloques: escribir el correo sin permiso no envía nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloques: al marcar se guarda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloques: al desmarcar se borra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloques: marcar otra vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloques: la compra termina bien con la casilla puesta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloques: sin errores de JavaScript",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloques: al final compró: no se le escribe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: aparece la casilla, sin marcar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: escribir el correo sin permiso no envía nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: al marcar se guarda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: al desmarcar se borra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: marcar otra vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: la compra termina bien con la casilla puesta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: sin errores de JavaScript",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clásico: al final compró: no se le escribe",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

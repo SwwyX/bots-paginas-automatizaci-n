@@ -107,7 +107,7 @@ class LYB_Bot_Cliente {
         if ($extra !== null) {
             return $extra;
         }
-        if ($es('whatsapp|wsp|wasap|persona|humano|ejecutiv|vendedor|alguien|telefono|llamar|contacto')) {
+        if ($es('whatsapp|wsp|wasap|persona|humano|ejecutiv|vendedor|alguien|telefono|llamar|llamen|contacto|contacten|contactar')) {
             return self::persona('Claro, te comunico con una persona.', $mensaje);
         }
 

@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-30T23:01:28+00:00",
+    "fecha": "2026-12-30T23:12:50+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -92,7 +92,102 @@
                 "error": ""
             },
             {
-                "caso": "cuatro cajas a la vez por las últimas 2 unidades",
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 8",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 9",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 11",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 12",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 13",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 14",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 15",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 16",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 17",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 18",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 19",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro cajas a la vez por las últimas 2 unidades, vuelta 20",
                 "ok": true,
                 "error": ""
             }

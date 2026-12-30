@@ -16,6 +16,8 @@ foreach (['blogname' => 'Café Cordillera', 'woocommerce_currency' => 'CLP', 'wo
     'woocommerce_coming_soon' => 'no', 'woocommerce_enable_guest_checkout' => 'yes', 'woocommerce_calc_taxes' => 'no',
     'woocommerce_bacs_settings' => ['enabled' => 'yes', 'title' => 'Transferencia'], 'woocommerce_cod_settings' => ['enabled' => 'yes', 'title' => 'Pago al recibir', 'enable_for_virtual' => 'yes']] as $k => $v) update_option($k, $v);
 WC_Install::create_pages();
+// Las tiendas nuevas guardan los pedidos en tablas propias (HPOS); con HPOS=no se prueba el guardado antiguo.
+update_option('woocommerce_custom_orders_table_enabled', getenv('HPOS') === 'no' ? 'no' : 'yes');
 $zona = new WC_Shipping_Zone(0); if (!$zona->get_shipping_methods()) $zona->add_shipping_method('free_shipping');
 $cat = []; foreach (['Café en grano', 'Café molido', 'Accesorios'] as $n) { $t = term_exists($n, 'product_cat') ?: wp_insert_term($n, 'product_cat'); $cat[$n] = (int) $t['term_id']; }
 $poner = function ($sku, $nombre, $precio, $stock, $c, $desc) use ($cat) {
@@ -33,6 +35,6 @@ if (!wc_get_product_id_by_sku('BLEND')) {
     foreach ([['250 g', 8990, 10], ['1 kg', 29990, 5]] as [$t, $pr, $st]) { $x = new WC_Product_Variation(); $x->set_props(['parent_id' => $id, 'attributes' => ['tamano' => $t], 'regular_price' => $pr, 'manage_stock' => true, 'stock_quantity' => $st, 'status' => 'publish']); $x->save(); }
     WC_Product_Variable::sync($id);
 }
-$r = activate_plugin('lynoiz-bots/lynoiz-bots.php'); if (is_wp_error($r)) { fwrite(STDERR, $r->get_error_message()); exit(1); }
+$r = getenv('SIN_BOTS') ? null : activate_plugin('lynoiz-bots/lynoiz-bots.php'); if (is_wp_error($r)) { fwrite(STDERR, $r->get_error_message()); exit(1); }
 flush_rewrite_rules();
 echo 'Tienda lista: ', count(wc_get_products(['limit' => -1])), " productos, WooCommerce ", WC_VERSION, "\n";

@@ -10,7 +10,7 @@ uno(){ local g=$1 p=$2 n="t${1//_/}${SUF:-}"; local d="$LAB/sitios/$n" woo=woo; 
   [ -z "$extra" ] || unzip -q "$LAB/zips/$extra.zip" -d "$d/wp-content/plugins"
   python3 tests/lab/correo_falso.py $PUERTO_SMTP "$BUZON" & local s=$!; $L servir "$n" "$p"
   { [ -z "$woo" ] || php tests/lab/tienda.php "$d"; [ -z "$extra" ] || php tests/lab/activar.php "$d" "$extra/$extra.php"; } >>"$LAB/$n.log" 2>&1; timeout 280 php tests/correr.php "$d" "$g" >>"$LAB/$n.log" 2>&1; local r=$?
-  kill $s; pkill -P "$(cat "$LAB/web-$n.pid")"; kill "$(cat "$LAB/web-$n.pid")"; grep -E 'FALLA|✓|✗|^[a-z_]+: |Fatal|rror' "$LAB/$n.log"
+  kill $s; pkill -P "$(cat "$LAB/web-$n.pid")"; kill "$(cat "$LAB/web-$n.pid")"; grep -E 'FALLA|✓|✗|^segundos|^[a-z_]+: |Fatal|rror' "$LAB/$n.log"
   if grep lynoiz-bots "$d/debug.log" 2>/dev/null | head -3; then echo "  FALLA: errores de PHP en $g"; r=1; fi; return $r; }
 P=${PUERTO:-8300}; IDS=(); for g in "${GRUPOS[@]}"; do uno "$g" $P 2>/dev/null & IDS+=($!); P=$((P+1)); done
 MAL=0; for i in "${IDS[@]}"; do wait "$i" || MAL=1; done; [ $MAL = 0 ] && echo "TODO PASÓ" || echo "HAY FALLAS"; exit $MAL

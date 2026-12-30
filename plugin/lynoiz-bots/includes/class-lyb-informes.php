@@ -34,6 +34,9 @@ class LYB_Informes {
                     $r['productos'][$k]['total'] += (float) $p->get_line_total($item, true) - (float) $p->get_total_refunded_for_item($id);
                 }
             }
+            if (count($pedidos) === 200) {
+                wp_cache_flush_runtime(); // con miles de pedidos la memoria del hosting no alcanza
+            }
         } while (count($pedidos) === 200);
         $r['por_pagar'] = count(wc_get_orders([
             'type' => 'shop_order', 'status' => ['wc-on-hold'], 'limit' => -1, 'return' => 'ids',

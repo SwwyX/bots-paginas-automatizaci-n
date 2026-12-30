@@ -1,0 +1,96 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T23:10:14+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Privacidad: ver y borrar datos": [
+            {
+                "caso": "aparece en las herramientas de WordPress",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "exporta interesados",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borra interesados solo de esa persona",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "exporta carros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borra carros solo de esa persona",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "exporta reservas pasadas y futuras",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borra la reserva pasada y conserva la que viene",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borra la futura si está cancelada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "aviso «enviado» con sus datos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "aviso «fallo» con sus datos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "aviso «espera» con sus datos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no borra avisos de otros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «» no borra nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «%» no borra nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «no-es-correo» no borra nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «' OR 1=1 --» no borra nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "persona sin datos",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

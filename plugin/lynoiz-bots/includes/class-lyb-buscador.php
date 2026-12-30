@@ -109,8 +109,28 @@ class LYB_Buscador {
             if ($corregidas && $corregidas !== $palabras) {
                 $r = self::puntuar(self::candidatos($corregidas), $corregidas, 0.5);
             }
+        } elseif ($raras = self::sin_calce($palabras, $filas)) {
+            // «cafetra verde»: el color calza, pero falta corregir la otra palabra.
+            $corregidas = array_replace($palabras, self::corregir($raras));
+            $r = ($corregidas !== $palabras ? self::puntuar(self::candidatos($corregidas), $corregidas, 1.0) : []) ?: $r;
         }
         return array_slice($r, 0, $limite);
+    }
+
+    /** Palabras que no aparecen en ninguno de los productos encontrados, con su posición. */
+    private static function sin_calce($palabras, $filas) {
+        $todas = [];
+        foreach ($filas as $f) {
+            $todas += array_flip(explode(' ', trim("$f->nombre $f->resto")));
+        }
+        return array_filter($palabras, function ($p) use ($todas) {
+            foreach ($todas as $q => $_) {
+                if (self::calza($p, (string) $q)) {
+                    return false;
+                }
+            }
+            return !ctype_digit($p) && strlen($p) >= 5;
+        });
     }
 
     private static function candidatos($palabras) {
@@ -166,7 +186,7 @@ class LYB_Buscador {
             }
         }
         $sale = [];
-        foreach ($palabras as $p) {
+        foreach ($palabras as $i => $p) {
             $mejor = null;
             $dist = strlen($p) >= 8 ? 3 : (strlen($p) >= 5 ? 2 : 0); // se acepta algo menor a esto
             if (!ctype_digit($p)) {
@@ -178,7 +198,7 @@ class LYB_Buscador {
                     }
                 }
             }
-            $sale[] = $mejor ?? $p;
+            $sale[$i] = $mejor ?? $p;
         }
         return $sale;
     }

@@ -1,0 +1,91 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T23:13:23+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Compra por la web de punta a punta (guardado antiguo)": [
+            {
+                "caso": "cod: hay 10, lleva 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cod: hay 10, lleva 8",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cod: hay 5, lleva 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs: hay 10, lleva 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs: hay 2, lleva 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cod: hay 4, lleva 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cod: hay 100, lleva 99",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs: hay 5, lleva 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no deja llevar más de lo que hay",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado no se compra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo inválido no crea aviso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "medio de pago inventado no crea aviso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "carro vacío no crea aviso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo caído: la compra igual pasa y el aviso sale después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "4 compran a la vez la última unidad: solo una pasa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la página de la tienda abre sin errores",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

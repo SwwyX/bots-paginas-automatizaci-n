@@ -1,0 +1,106 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T23:04:47+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Aviso: pedido nuevo (guardado antiguo)": [
+            {
+                "caso": "estado processing",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado completed",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado on-hold",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado pending",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado failed",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado cancelled",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "contenido completo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pasar a completado no repite",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "transferencia: avisa y luego confirma pago",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pendiente que después se paga",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta de estados no repite",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "HTML malicioso del cliente queda inofensivo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto borrado después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido sin datos ni productos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagado no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "30 productos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "Telegram no lleva datos del cliente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "gratis (total 0)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "20 pedidos, 20 avisos",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

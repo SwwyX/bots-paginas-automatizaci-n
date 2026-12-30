@@ -1,2 +1,15 @@
-- Con cuentas reales: correo al dueño, Telegram, Google Calendar, compra final, carro abandonado y respaldo. **Nada de esto se ha probado aún con una cuenta real.**
-- Por construir: bot del dueño, bot de clientes, agenda, carro abandonado, respaldo, caja y prueba de tres sitios a la vez.
+**Con cuentas reales no se ha probado nada todavía:**
+
+- Correo por Brevo a una bandeja verdadera.
+- Google Calendar con un calendario verdadero.
+- Telegram.
+- Copia guardada en Google Drive. Sí se probó respaldar, dañar y restaurar en el taller, con la copia guardada en el mismo servidor.
+- Compra final, poco stock y carro abandonado, con los correos del dueño y del comprador.
+- Instalación en un hosting de verdad.
+
+**No se pudo revisar en el taller:**
+
+- La pantalla de la caja WCPOS, porque carga desde internet y el taller no tiene acceso. Se probaron las ventas por su conexión versión 1. Su aplicación nueva usa también la versión 2, que falta probar.
+- PHP 7.4 a 8.2. Todo corrió en PHP 8.3.
+- Una venta en la web y otra en la caja por la última unidad en el mismo instante. Entre cajas sí se probó.
+- Restaurar en un hosting nuevo y vacío.

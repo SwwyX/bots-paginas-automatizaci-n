@@ -1,0 +1,146 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T23:10:43+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Tienda grande: 5.000 productos y 10.000 pedidos": [
+            {
+                "caso": "los datos entraron",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cada tanda de stock es corta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cada tanda del buscador es corta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "termina de revisar el stock sin mandar 500 avisos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "termina de armar el buscador",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «tetera negra modelo 4124»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «cafetera»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «cafetra verde»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «tetra negra modelo 4124»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «cafetera roja»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «molinillo SKU1231»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «¿tienen termos?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «cuánto cuesta la taza azul modelo 1000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «paraguas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta «aaaa bbbb cccc dddd»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: falta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: por-atender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: ventas-hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: vendido-7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: sin-venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: ventas-mes-pasado (miles de pedidos)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: vendido-30 (miles de pedidos)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: ventas-mes (miles de pedidos)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "suma exacta con miles de pedidos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un cambio de stock no se nota al comprar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la memoria no se dispara",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

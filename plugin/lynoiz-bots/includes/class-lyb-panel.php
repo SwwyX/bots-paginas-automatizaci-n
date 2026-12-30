@@ -137,9 +137,9 @@ class LYB_Panel {
             self::campo('aviso_agotado', 'Producto agotado', 'si');
             self::campo('aviso_volvio', 'Producto que volvió a tener stock', 'si');
             self::campo('resumen', 'Resumen de ventas', 'lista', '', ['no' => 'No enviar', 'diario' => 'Todos los días', 'semanal' => 'Los lunes']);
+            self::campo('resumen_hora', 'Hora del resumen', 'lista', 'Hora del sitio: ' . wp_timezone_string() . '.', $horas);
             self::campo('carro', 'Recordar carros abandonados', 'si', 'Agrega una casilla en el pago. Solo le escribe, una vez, a quien la marque.');
             self::campo('carro_horas', 'Enviar el recordatorio después de (horas)', 'number');
-            self::campo('resumen_hora', 'Hora del resumen', 'lista', 'Hora del sitio: ' . wp_timezone_string() . '.', $horas);
             echo '</table>';
         }
         echo '<h2>Agenda de horas</h2><table class="form-table" role="presentation">';
