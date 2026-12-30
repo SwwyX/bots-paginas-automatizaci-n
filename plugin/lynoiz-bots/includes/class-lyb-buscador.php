@@ -111,8 +111,20 @@ class LYB_Buscador {
             }
         } elseif ($raras = self::sin_calce($palabras, $filas)) {
             // «cafetra verde»: el color calza, pero falta corregir la otra palabra.
-            $corregidas = array_replace($palabras, self::corregir($raras));
-            $r = ($corregidas !== $palabras ? self::puntuar(self::candidatos($corregidas), $corregidas, 1.0) : []) ?: $r;
+            // Si hay varias palabras parecidas («blanza»: blanca o balanza), sirve la que calza con el resto.
+            $base = array_replace($palabras, self::corregir($raras, $opciones));
+            $pruebas = [$base];
+            foreach ($opciones as $i => $lista) {
+                foreach (array_slice($lista, 0, 5) as $v) {
+                    $pruebas[] = array_replace($base, [$i => $v]);
+                }
+            }
+            foreach (array_slice(array_unique($pruebas, SORT_REGULAR), 0, 8) as $corregidas) {
+                if ($corregidas !== $palabras && ($mejor = self::puntuar(self::candidatos($corregidas), $corregidas, 1.0))) {
+                    $r = $mejor;
+                    break;
+                }
+            }
         }
         return array_slice($r, 0, $limite);
     }
@@ -177,7 +189,9 @@ class LYB_Buscador {
         return array_keys(array_filter($pts, function ($x) use ($mejor) { return $x >= $mejor * 0.6; }));
     }
 
-    private static function corregir($palabras) {
+    /** @param array $opciones Queda con todas las palabras igual de parecidas, por posición. */
+    private static function corregir($palabras, &$opciones = null) {
+        $opciones = [];
         global $wpdb;
         $vocabulario = [];
         foreach ($wpdb->get_col('SELECT nombre FROM ' . LYB_BD::tabla('indice') . ' LIMIT 20000') as $n) {
@@ -192,9 +206,15 @@ class LYB_Buscador {
             if (!ctype_digit($p)) {
                 foreach ($vocabulario as $v => $_) {
                     $v = (string) $v;
-                    if (strlen($v) >= 4 && abs(strlen($v) - strlen($p)) < $dist && ($d = levenshtein($p, $v)) < $dist) {
-                        $dist = $d;
-                        $mejor = $v;
+                    if (strlen($v) >= 4 && abs(strlen($v) - strlen($p)) <= $dist && ($d = levenshtein($p, $v)) <= $dist) {
+                        if ($d < $dist) {
+                            $dist = $d;
+                            $mejor = $v;
+                            $opciones[$i] = [];
+                        }
+                        if ($mejor !== null) {
+                            $opciones[$i][] = $v;
+                        }
                     }
                 }
             }

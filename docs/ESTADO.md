@@ -48,7 +48,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Carro abandonado: página de pago | simulado | 16 de 16 | 0 |
 | Compra por la web de punta a punta (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Compra por la web de punta a punta | simulado | 16 de 16 | 0 |
-| Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 27 de 28 | 1 |
+| Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 28 de 28 | 0 |
 | Instalación desde cero: express | simulado | 25 de 25 | 0 |
 | Instalación desde cero: pyme | simulado | 30 de 30 | 0 |
 | Instalación desde cero: tienda | simulado | 32 de 32 | 0 |
@@ -64,11 +64,11 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Recuperación completa | simulado | 19 de 19 | 0 |
 | Widget en navegador real | simulado | 21 de 21 | 0 |
 
-Total: 1123 de 1124.
+Total: 1124 de 1124.
 
 ## Fallas abiertas
 
-- Tienda grande: 5.000 productos y 10.000 pedidos, «tipeo en una palabra y la otra bien: «blanza verde»»: Cafetera verde modelo 2
+Ninguna.
 
 ## Lo que falta
 
