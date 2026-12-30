@@ -31,6 +31,7 @@ class LYB_Ajustes {
             'agenda_dias' => 30,
             'google_calendario' => '',
             'google_clave' => '',
+            'planilla' => '',
             'aviso_pedido' => 1,
             'aviso_caja' => 0,
             'aviso_stock_bajo' => 1,
@@ -155,6 +156,14 @@ class LYB_Ajustes {
         if (($v = $texto('google_calendario')) !== null) {
             $sale['google_calendario'] = $v === '' || is_email($v) ? $v : $antes['google_calendario'];
             delete_transient('lyb_google_token');
+        }
+        if (($v = $texto('planilla')) !== null) {
+            $id = LYB_Planilla::leer_id($v);
+            if ($id === null) {
+                self::error('planilla', 'Esa dirección de planilla no sirve. Cópiala completa desde Google Sheets.');
+            } else {
+                $sale['planilla'] = $id;
+            }
         }
         if (($v = $texto('google_clave')) !== null && $v !== '' && strpos($v, 'c1:') !== 0) {
             if ($c = LYB_Google::leer_clave($v)) {

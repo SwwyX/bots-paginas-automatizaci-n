@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-30T23:04:47+00:00",
+    "fecha": "2026-12-30T23:26:34+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -98,6 +98,21 @@
             },
             {
                 "caso": "20 pedidos, 20 avisos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido anterior al plugin pasa de processing a completed: no es nuevo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido anterior al plugin pasa de on-hold a processing: no es nuevo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido anterior al plugin pasa de completed a processing: no es nuevo",
                 "ok": true,
                 "error": ""
             }

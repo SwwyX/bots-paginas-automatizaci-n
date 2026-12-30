@@ -11,7 +11,7 @@ class LYB_Privacidad {
             return $x + ['lynoiz-bots' => ['eraser_friendly_name' => 'Asistente del negocio', 'callback' => [__CLASS__, 'borrar']]];
         });
         add_action('admin_init', function () {
-            wp_add_privacy_policy_content('Asistente del negocio', '<p>Si dejas tus datos en el chat, los usamos solo para contactarte. Si reservas una hora, guardamos tu nombre, correo, teléfono y la hora, y la hora puede anotarse en el Google Calendar del negocio. Si marcas la casilla al pagar, guardamos tu correo y tu carro para enviarte un único recordatorio, y puedes darte de baja desde ese correo. Las preguntas del chat no se guardan ni se envían a servicios de inteligencia artificial.</p>');
+            wp_add_privacy_policy_content('Asistente del negocio', '<p>Si dejas tus datos en el chat, los usamos solo para contactarte. Si reservas una hora, guardamos tu nombre, correo, teléfono y la hora, y la hora puede anotarse en el Google Calendar del negocio. Si compras, el pedido puede anotarse en una planilla de Google del negocio. Si marcas la casilla al pagar, guardamos tu correo y tu carro para enviarte un único recordatorio, y puedes darte de baja desde ese correo. Las preguntas del chat no se guardan ni se envían a servicios de inteligencia artificial.</p>');
         });
     }
 
@@ -55,6 +55,7 @@ class LYB_Privacidad {
             $wpdb->query($wpdb->prepare('DELETE FROM ' . LYB_BD::tabla('avisos') . " WHERE estado IN ('enviado','fallo') AND (destino=%s OR cuerpo LIKE %s)", $correo, '%' . $wpdb->esc_like($correo) . '%'));
         }
         return ['items_removed' => $n > 0, 'items_retained' => $queda > 0, 'done' => true,
-            'messages' => $queda ? ['Tiene horas reservadas que aún no pasan. Cancélalas en Asistente, Agenda, y vuelve a borrar.'] : []];
+            'messages' => array_merge($queda ? ['Tiene horas reservadas que aún no pasan. Cancélalas en Asistente, Agenda, y vuelve a borrar.'] : [],
+                LYB_Planilla::conectada() ? ['Si compró, borra también sus filas en tu planilla de Google.'] : [])];
     }
 }

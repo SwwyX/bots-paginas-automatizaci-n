@@ -65,9 +65,13 @@ class LYB_Avisos {
                 continue;
             }
             $a = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE id=%d", $id));
-            $r = $a->canal === 'telegram'
-                ? LYB_Telegram::enviar($a->destino, $a->cuerpo)
-                : LYB_Correo::enviar($a->destino, $a->asunto, $a->cuerpo);
+            if ($a->canal === 'telegram') {
+                $r = LYB_Telegram::enviar($a->destino, $a->cuerpo);
+            } elseif ($a->canal === 'planilla') {
+                $r = LYB_Planilla::enviar($a->destino, $a->cuerpo);
+            } else {
+                $r = LYB_Correo::enviar($a->destino, $a->asunto, $a->cuerpo);
+            }
             if ($r === true) {
                 $wpdb->update($t, ['estado' => 'enviado', 'error' => ''], ['id' => $id]);
                 $enviados++;

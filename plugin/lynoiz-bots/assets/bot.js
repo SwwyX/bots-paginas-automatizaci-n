@@ -51,7 +51,7 @@
       bs.forEach(function (b) {
         var x;
         if (b.tipo === 'enlace') { x = el('a', 'b', b.texto); x.href = b.url; if (/^https:\/\/wa\.me\//.test(b.url)) { x.target = '_blank'; x.rel = 'noopener'; } }
-        else { x = el('button', '', b.texto); x.type = 'button'; x.onclick = function () { b.tipo === 'enviar' ? preguntar(b.texto) : b.tipo === 'interesado' ? formulario(b.sobre) : C.acciones && C.acciones[b.tipo] && C.acciones[b.tipo](b); }; }
+        else { x = el('button', '', b.texto); x.type = 'button'; x.onclick = function () { b.tipo === 'enviar' ? preguntar(b.texto) : b.tipo === 'interesado' ? formulario(b.sobre) : b.tipo === 'pedido' ? verPedido() : C.acciones && C.acciones[b.tipo] && C.acciones[b.tipo](b); }; }
         if (b.tipo === 'agenda') { x.onclick = function () { location.href = b.url; }; }
         caja.appendChild(x);
       });
@@ -77,6 +77,19 @@
         if (d.producto) producto = d.producto;
         botones(d.botones);
       }).catch(function (e) { espera.textContent = falla(e); botones(C.whatsapp ? [{ tipo: 'enlace', texto: 'Hablar por WhatsApp', url: C.whatsapp }] : []); }).then(function () { ocupado = false; });
+    }
+    function verPedido() {
+      var f = el('form', 'f'), err = el('p', 'err'), ok = el('button', 'ok', 'Ver estado'), campos = {};
+      f.noValidate = true; err.setAttribute('role', 'alert');
+      [['numero', 'Número de pedido', 'off', 40], ['correo', 'Correo de la compra', 'email', 120]].forEach(function (c) {
+        var l = el('label', '', c[1]), i = el('input'); i.name = c[0]; i.autocomplete = c[2]; i.maxLength = c[3]; i.inputMode = c[0] === 'correo' ? 'email' : 'text'; l.appendChild(i); f.appendChild(l); campos[c[0]] = i;
+      });
+      f.append(err, ok); poner(f); campos.numero.focus();
+      f.onsubmit = function (ev) {
+        ev.preventDefault(); ok.disabled = true; err.textContent = '';
+        pedir('pedido', { numero: campos.numero.value, correo: campos.correo.value })
+          .then(function (d) { f.remove(); decir(d.texto); campo.focus(); }).catch(function (e) { ok.disabled = false; err.textContent = falla(e); });
+      };
     }
     function formulario(sobre) {
       var f = el('form', 'f'), err = el('p', 'err'), ok = el('button', 'ok', 'Enviar mis datos'), nota = el('p', 'nota', 'Usaremos estos datos solo para contactarte.'), campos = {};

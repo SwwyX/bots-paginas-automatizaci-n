@@ -40,6 +40,10 @@ class LYB_Panel {
             $res = LYB_Caja::poner_tope() ? 'caja' : 'nada';
         } elseif ($que === 'respaldo') {
             $res = LYB_Respaldo::programar() ? 'respaldo' : 'respaldo-no';
+        } elseif ($que === 'planilla') {
+            delete_transient('lyb_google_token');
+            $g = LYB_Planilla::anotados(LYB_Ajustes::ver('planilla'));
+            set_transient('lyb_prueba_planilla', is_wp_error($g) ? $g->get_error_message() : 'ok', 60);
         } elseif ($que === 'reintentar') {
             LYB_Avisos::reintentar_fallidos();
             LYB_Avisos::procesar();
@@ -108,6 +112,10 @@ class LYB_Panel {
             delete_transient('lyb_prueba_google');
             echo '<div class="notice notice-' . ($g === 'ok' ? 'success' : 'error') . '"><p>' . esc_html($g === 'ok' ? 'Google Calendar está conectado y puedo ver tus horas ocupadas.' : "Google Calendar: $g") . '</p></div>';
         }
+        if ($g = get_transient('lyb_prueba_planilla')) {
+            delete_transient('lyb_prueba_planilla');
+            echo '<div class="notice notice-' . ($g === 'ok' ? 'success' : 'error') . '"><p>' . esc_html($g === 'ok' ? 'Puedo abrir la planilla. El próximo pedido se anotará ahí.' : "Planilla: $g") . '</p></div>';
+        }
         echo '<form method="post" action="options.php">';
         settings_fields('lyb');
         echo '<h2>Tu negocio</h2><table class="form-table" role="presentation">';
@@ -150,8 +158,12 @@ class LYB_Panel {
         self::campo('agenda_pausa', 'Descanso entre horas (minutos)', 'number');
         self::campo('agenda_anticipo', 'Anticipación mínima (horas)', 'number');
         self::campo('agenda_dias', 'Hasta cuántos días adelante', 'number');
-        self::campo('google_clave', 'Clave de Google', 'secreto', 'El contenido completo del archivo .json. Se guarda cifrada.' . (LYB_Google::correo_servicio() ? ' Comparte tu calendario con: ' . LYB_Google::correo_servicio() : ''));
+        echo '</table><h2>Google</h2><table class="form-table" role="presentation">';
+        self::campo('google_clave', 'Clave de Google', 'secreto', 'El contenido completo del archivo .json. Se guarda cifrada.' . (LYB_Google::correo_servicio() ? ' Comparte tu calendario y tu planilla con: ' . LYB_Google::correo_servicio() : ''));
         self::campo('google_calendario', 'ID del calendario de Google', 'text', 'Normalmente es tu correo de Gmail. Está en la configuración del calendario.');
+        if (class_exists('WooCommerce')) {
+            self::campo('planilla', 'Planilla de pedidos', 'text', 'Pega la dirección de tu planilla de Google Sheets. Cada pedido nuevo se anota ahí.');
+        }
         echo '</table>';
         if ($e = get_option('lyb_google_error')) {
             echo '<div class="notice notice-error inline"><p>Google Calendar: ' . esc_html($e) . '</p></div>';
@@ -175,6 +187,9 @@ class LYB_Panel {
         self::boton('probar', 'Enviar aviso de prueba');
         if (LYB_Google::conectado()) {
             self::boton('google', 'Probar Google Calendar');
+        }
+        if (class_exists('WooCommerce') && LYB_Planilla::conectada()) {
+            self::boton('planilla', 'Probar planilla');
         }
         if (LYB_Respaldo::activo() && LYB_Ajustes::ver('respaldo') !== 'no') {
             self::boton('respaldo', 'Programar copias');

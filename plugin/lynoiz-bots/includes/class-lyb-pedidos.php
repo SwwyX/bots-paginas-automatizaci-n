@@ -4,25 +4,34 @@ defined('ABSPATH') || exit;
 /** Avisa los pedidos nuevos, sin importar por dónde entraron (tienda, caja o panel). */
 class LYB_Pedidos {
     private static $vistos = [];
+    private static $venia = []; // estado anterior a la primera novedad de esta visita
 
     public static function iniciar() {
         foreach (['processing', 'completed', 'on-hold'] as $estado) {
-            add_action("woocommerce_order_status_$estado", function ($id) use ($estado) {
+            add_action("woocommerce_order_status_$estado", function ($id, $pedido = null, $paso = []) use ($estado) {
                 if (!self::$vistos) {
                     add_action('shutdown', [__CLASS__, 'despachar'], 5);
                 }
                 self::$vistos[(int) $id][] = $estado;
-            });
+                self::$venia[(int) $id] = self::$venia[(int) $id] ?? (string) ($paso['from'] ?? '');
+            }, 10, 3);
         }
     }
 
     /** Se arma al terminar la visita, cuando el pedido ya está completo. */
     public static function despachar() {
         $vistos = self::$vistos;
-        self::$vistos = [];
+        $venia = self::$venia;
+        self::$vistos = self::$venia = [];
         foreach ($vistos as $id => $estados) {
             try {
-                self::avisar(wc_get_order($id), $estados);
+                // Un pedido que ya estaba en curso no es nuevo, aunque el plugin se haya instalado después.
+                $nuevo = !in_array($venia[$id] ?? '', ['processing', 'completed', 'on-hold'], true);
+                $pedido = wc_get_order($id);
+                if ($pedido && $nuevo) {
+                    LYB_Planilla::anotar($pedido);
+                }
+                self::avisar($pedido, $estados, $nuevo);
             } catch (\Throwable $e) {
                 wc_get_logger()->error('Aviso de pedido ' . $id . ': ' . $e->getMessage(), ['source' => 'lynoiz-bots']);
             }
@@ -33,7 +42,7 @@ class LYB_Pedidos {
         return $pedido->get_created_via() === 'woocommerce-pos';
     }
 
-    private static function avisar($pedido, $estados) {
+    private static function avisar($pedido, $estados, $nuevo) {
         if (!$pedido || !LYB_Ajustes::ver('aviso_pedido')) {
             return;
         }
@@ -47,6 +56,9 @@ class LYB_Pedidos {
             $pedido->delete_meta_data('_lyb_espera_pago');
             $pedido->save_meta_data();
             self::poner($pedido, 'pago', "pedido-$id-pago", "Pago confirmado del pedido #{$pedido->get_order_number()}");
+            return;
+        }
+        if (!$nuevo) {
             return;
         }
         // Un pedido ya avisado que se completa después no vuelve a avisar: el evento es el mismo.

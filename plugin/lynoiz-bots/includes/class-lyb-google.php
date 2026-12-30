@@ -33,7 +33,7 @@ class LYB_Google {
         }
         $b = function ($x) { return rtrim(strtr(base64_encode($x), '+/', '-_'), '='); };
         $ahora = time();
-        $carta = $b('{"alg":"RS256","typ":"JWT"}') . '.' . $b(wp_json_encode(['iss' => $c['client_email'], 'scope' => 'https://www.googleapis.com/auth/calendar',
+        $carta = $b('{"alg":"RS256","typ":"JWT"}') . '.' . $b(wp_json_encode(['iss' => $c['client_email'], 'scope' => 'https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/spreadsheets',
             'aud' => 'https://oauth2.googleapis.com/token', 'iat' => $ahora - 30, 'exp' => $ahora + 3500]));
         $llave = openssl_pkey_get_private($c['private_key']);
         if (!$llave || !openssl_sign($carta, $firma, $llave, OPENSSL_ALGO_SHA256)) {
@@ -48,7 +48,8 @@ class LYB_Google {
         return $d['access_token'];
     }
 
-    private static function pedir($metodo, $ruta, $cuerpo = null, $repite = true) {
+    /** @param string $que calendario (ruta corta) o planilla (dirección completa) */
+    public static function pedir($metodo, $ruta, $cuerpo = null, $que = 'calendario', $repite = true) {
         $t = self::token();
         if (is_wp_error($t)) {
             return $t;
@@ -57,17 +58,20 @@ class LYB_Google {
         if ($cuerpo !== null) {
             $a['body'] = wp_json_encode($cuerpo);
         }
-        $r = wp_remote_request(self::API . $ruta, $a);
+        $r = wp_remote_request($que === 'planilla' ? $ruta : self::API . $ruta, $a);
         if (is_wp_error($r)) {
             return new WP_Error('lyb_google', 'Google no respondió.', ['codigo' => 0]);
         }
         $c = (int) wp_remote_retrieve_response_code($r);
         if ($c === 401 && $repite) {
             delete_transient('lyb_google_token');
-            return self::pedir($metodo, $ruta, $cuerpo, false);
+            return self::pedir($metodo, $ruta, $cuerpo, $que, false);
         }
         $d = json_decode(wp_remote_retrieve_body($r), true);
         if ($c >= 300) {
+            if ($que === 'planilla' && in_array($c, [403, 404], true)) {
+                return new WP_Error('lyb_google', $c === 404 ? 'No encuentro esa planilla. Revisa la dirección.' : 'Falta permiso: comparte la planilla con ' . self::correo_servicio() . ' como Editor, y habilita Google Sheets API en tu proyecto. Detalle: ' . sanitize_text_field($d['error']['message'] ?? ''), ['codigo' => $c]);
+            }
             $msj = $c === 404 ? 'No encuentro ese calendario. Revisa el ID y que esté compartido con ' . self::correo_servicio() . '.'
                 : ($c === 403 ? 'Falta permiso: comparte el calendario con ' . self::correo_servicio() . ' y elige "Hacer cambios en eventos". Detalle: ' : "Google respondió $c: ") . sanitize_text_field($d['error']['message'] ?? '');
             return new WP_Error('lyb_google', $c === 404 ? $msj : trim($msj), ['codigo' => $c]);

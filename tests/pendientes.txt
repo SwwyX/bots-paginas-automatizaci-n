@@ -2,6 +2,7 @@
 
 - Correo por Brevo a una bandeja verdadera.
 - Google Calendar con un calendario verdadero.
+- Planilla de pedidos en Google Sheets.
 - Telegram.
 - Copia guardada en Google Drive. Sí se probó respaldar, dañar y restaurar en el taller, con la copia guardada en el mismo servidor.
 - Compra final, poco stock y carro abandonado, con los correos del dueño y del comprador.
@@ -13,3 +14,4 @@
 - PHP 7.4 a 8.2. Todo corrió en PHP 8.3.
 - Una venta en la web y otra en la caja por la última unidad en el mismo instante. Entre cajas sí se probó.
 - Restaurar en un hosting nuevo y vacío.
+- Muchas compras a la vez (10, 50 y 100). Hay que hacerlo en el hosting definitivo: en el taller el número no serviría como promesa.

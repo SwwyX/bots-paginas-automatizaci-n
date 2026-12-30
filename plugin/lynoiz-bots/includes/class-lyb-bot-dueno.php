@@ -46,6 +46,7 @@ class LYB_Bot_Dueno {
         $p = class_exists('WooCommerce') ? [
             'falta' => '¿Qué falta?',
             'poco' => '¿Qué se está acabando?',
+            'dias' => '¿Para cuántos días me queda?',
             'por-atender' => 'Pedidos por atender',
             'vendido-7' => 'Lo más vendido (7 días)',
             'vendido-30' => 'Lo más vendido (30 días)',
@@ -81,6 +82,12 @@ class LYB_Bot_Dueno {
                 $r['lineas'][] = !$lista
                     ? ($q === 'falta' ? 'No tienes productos agotados.' : 'Ningún producto está por acabarse.')
                     : ($q === 'falta' ? "$n sin stock." : "$n por acabarse.");
+                return $r;
+            case 'dias':
+                foreach (array_slice(LYB_Informes::dias_que_quedan(), 0, 20) as $p) {
+                    $r['filas'][] = self::fila($p['nombre'], ($p['dias'] < 1 ? 'Menos de 1 día' : 'Cerca de ' . $p['dias'] . ($p['dias'] === 1 ? ' día' : ' días')) . " · quedan {$p['quedan']}", self::editar($p['id']));
+                }
+                $r['lineas'][] = $r['filas'] ? 'Según lo que vendiste en los últimos 30 días. Es una cuenta, no una predicción.' : 'Aún no hay ventas suficientes de productos con stock contado.';
                 return $r;
             case 'por-atender':
                 $o = ['type' => 'shop_order', 'orderby' => 'date', 'order' => 'ASC', 'return' => 'ids', 'limit' => -1];

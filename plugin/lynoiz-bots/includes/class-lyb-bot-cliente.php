@@ -68,6 +68,16 @@ class LYB_Bot_Cliente {
                 return self::responder(is_scalar($m) ? (string) $m : '', absint(is_scalar($q['producto']) ? $q['producto'] : 0));
             }],
         ]);
+        if (class_exists('WooCommerce')) {
+            register_rest_route('lyb/v1', '/pedido', [
+                'methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($q) {
+                    $t = function ($k) use ($q) { return is_scalar($q[$k]) ? trim((string) $q[$k]) : ''; };
+                    $r = rest_ensure_response(self::pedido($t('numero'), $t('correo')));
+                    is_wp_error($r) || $r->header('Cache-Control', 'no-store, private');
+                    return $r;
+                },
+            ]);
+        }
         register_rest_route('lyb/v1', '/interesado', [
             'methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($q) {
                 return self::interesado($q->get_params());
@@ -97,7 +107,11 @@ class LYB_Bot_Cliente {
         $precio = $es('precio|valor|cuanto (?:cuesta|vale|sale|es|esta)|cuesta|vale |valen |a como');
         $stock = $es('stock|qued|disponib|agotad|hay |tienen |tienes |tendran|tenis ');
 
-        if ($es('mi pedido|mi compra|mi orden|numero de seguimiento|seguimiento|reclamo|devolu|garantia|cambiar un producto') && !($f = self::frecuente($mensaje))) {
+        $caso = $es('reclamo|reclamar|devolu|devolv|reembols|garantia|cambiar un producto|cancelar|anular');
+        if (!$caso && class_exists('WooCommerce') && $es('mi pedido|mi compra|mi orden|(?:numero de )?seguimiento|estado (?:de|del) (?:mi |un |el )?(?:pedido|compra|orden)|(?:donde (?:esta|viene|va)|cuando llega) (?:el|mi) (?:pedido|paquete|compra)|mi paquete') && !($f = self::frecuente($mensaje))) {
+            return self::armar('Para verlo necesito el número de pedido y el correo que usaste al comprar.', [], array_merge([['tipo' => 'pedido', 'texto' => 'Ver mi pedido']], self::contacto($mensaje, false)));
+        }
+        if (($caso || $es('mi pedido|mi compra|mi orden|seguimiento')) && !($f = $f ?? self::frecuente($mensaje))) {
             return self::persona('Eso lo ve directamente el equipo, porque depende de tu caso.', $mensaje);
         }
         if ($f = $f ?? self::frecuente($mensaje)) {
@@ -314,6 +328,33 @@ class LYB_Bot_Cliente {
             $b[] = ['tipo' => 'enlace', 'texto' => 'Hablar por WhatsApp', 'url' => $w];
         }
         return self::armar($texto, $lista, $b, $uno ? $lista[0]['id'] : 0);
+    }
+
+    /** Estado de un pedido. Exige número y correo, y no dice cuál de los dos falló, para no revelar pedidos ajenos. */
+    public static function pedido($numero, $correo) {
+        $numero = ltrim(mb_substr(sanitize_text_field($numero), 0, 40), '# ');
+        if ($numero === '' || !is_email($correo)) {
+            return new WP_Error('lyb_pedido', 'Escribe el número de pedido y el correo con que compraste.', ['status' => 400]);
+        }
+        if (!LYB_Limite::pasa('pedido', 10, HOUR_IN_SECONDS) || !LYB_Limite::pasa("pedido-$numero", 20, HOUR_IN_SECONDS, false)) {
+            return new WP_Error('lyb_limite', 'Son muchos intentos. Espera un rato o escríbenos por WhatsApp.', ['status' => 429]);
+        }
+        // El filtro es el de WooCommerce: lo usan los plugins que cambian la numeración.
+        $p = wc_get_order(absint(apply_filters('woocommerce_shortcode_order_tracking_order_id', $numero)));
+        $suyo = $p && $p->get_type() === 'shop_order' && (string) $p->get_order_number() === $numero && $p->get_billing_email() !== ''
+            && !in_array($p->get_status(), ['checkout-draft', 'trash', 'auto-draft'], true) && hash_equals(strtolower($p->get_billing_email()), strtolower($correo));
+        if (!$suyo) {
+            return new WP_Error('lyb_pedido', 'No encontré un pedido con ese número y ese correo. Revisa el correo de confirmación.', ['status' => 404]);
+        }
+        $estados = ['pending' => 'Falta el pago.', 'on-hold' => 'Lo recibimos y falta confirmar el pago.', 'processing' => 'Pago recibido. El negocio lo está preparando.',
+            'completed' => 'Está completado.', 'cancelled' => 'Está cancelado.', 'refunded' => 'Fue devuelto el pago.', 'failed' => 'El pago no resultó.'];
+        $texto = "Pedido #$numero" . ($p->get_date_created() ? ' del ' . wp_date('d/m/Y', $p->get_date_created()->getTimestamp()) : '') . "\n"
+            . ($estados[$p->get_status()] ?? 'Estado: ' . wc_get_order_status_name($p->get_status()) . '.');
+        $notas = $p->get_customer_order_notes();
+        if ($notas) {
+            $texto .= "\nÚltimo mensaje del negocio: " . mb_substr(trim(html_entity_decode(wp_strip_all_tags($notas[0]->comment_content), ENT_QUOTES, 'UTF-8')), 0, 500);
+        }
+        return ['texto' => $texto];
     }
 
     /** Alguien quiere comprar o contratar: se guarda y se avisa al dueño al tiro. */

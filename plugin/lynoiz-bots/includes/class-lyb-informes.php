@@ -53,6 +53,34 @@ class LYB_Informes {
         return $v['caja'] ? 'En caja: ' . self::plata($v['caja']) . '. En la web: ' . self::plata($v['total'] - $v['caja']) . '.' : '';
     }
 
+    /** Stock dividido por la venta diaria promedio. Primero lo que se acaba antes. */
+    public static function dias_que_quedan() {
+        $ahora = time();
+        $grupos = [];
+        foreach (self::ventas($ahora - 30 * DAY_IN_SECONDS, $ahora + 1)['productos'] as $id => $v) {
+            $p = is_int($id) ? wc_get_product($id) : null;
+            if ($p && $p->managing_stock()) {
+                $dueno = $p->get_stock_managed_by_id(); // las variaciones pueden compartir el stock del producto
+                $grupos[$dueno] = ($grupos[$dueno] ?? 0) + $v['cantidad'];
+            }
+        }
+        $sale = [];
+        foreach ($grupos as $id => $vendido) {
+            $p = wc_get_product($id);
+            $quedan = $p ? (int) $p->get_stock_quantity() : 0;
+            if ($quedan <= 0) {
+                continue; // eso ya lo responde "¿Qué falta?"
+            }
+            $creado = $p->get_date_created() ? $p->get_date_created()->getTimestamp() : 0;
+            $dias = max(1, min(30, ($ahora - $creado) / DAY_IN_SECONDS)); // un producto nuevo no lleva 30 días vendiendo
+            $sale[] = ['id' => $id, 'nombre' => LYB_Stock::nombre($p), 'quedan' => $quedan, 'dias' => (int) floor($quedan * $dias / $vendido)];
+        }
+        usort($sale, function ($a, $b) {
+            return [$a['dias'], $a['quedan'], $a['id']] <=> [$b['dias'], $b['quedan'], $b['id']];
+        });
+        return $sale;
+    }
+
     /** Productos en un estado: 'poco' o 'agotado'. */
     public static function stock($estado, $limite = 20) {
         global $wpdb;

@@ -37,3 +37,9 @@ caja|class-lyb-caja.php|if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK|if (f
 escala|class-lyb-buscador.php|elseif ($raras = self::sin_calce($palabras, $filas))|elseif ($raras = [])
 escala|class-lyb-informes.php|wp_cache_flush_runtime();|
 privacidad|class-lyb-privacidad.php|if (is_email($correo)) {|if (true) {
+planilla|class-lyb-planilla.php|if (in_array((string) $fila[0], $hay, true)) {|if (false) {
+planilla|class-lyb-planilla.php|valueInputOption=RAW|valueInputOption=USER_ENTERED
+planilla|class-lyb-bot-cliente.php|&& hash_equals(strtolower($p->get_billing_email()), strtolower($correo))|
+planilla|class-lyb-bot-cliente.php|$p->get_type() === 'shop_order' &&|
+planilla|class-lyb-informes.php|$p->get_stock_managed_by_id()|$id
+avisos_pedidos|class-lyb-pedidos.php|if (!$nuevo) {|if (false) {

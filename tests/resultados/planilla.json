@@ -1,0 +1,422 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-30T23:26:23+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Planilla: anota los pedidos": [
+            {
+                "caso": "primer pedido: títulos y fila completa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "segundo pedido no repite títulos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "20 pedidos, 20 filas y ninguna repetida",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "completar después no anota de nuevo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "transferencia: una fila aunque se pague después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado pending no se anota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado failed no se anota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado cancelled no se anota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin conexión: no se pierde y entra después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "error 500: no se pierde y entra después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "demasiadas consultas: no se pierde y entra después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin permiso: no se pierde y entra después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "Google anota pero se corta la respuesta: no duplica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "permiso vencido se renueva solo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una fórmula del comprador entra como texto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta de caja dice Caja",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin planilla no llama a Google",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con los avisos de pedido apagados igual anota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "planilla mal compartida lo explica",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Planilla: dirección pegada": [
+            {
+                "caso": "https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz_-01",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz_-01",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "https://docs.google.com/spreadsheets/u/1/d/1AbCdEfGhIjKlMnOpQrStUvWxYz",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz_-01",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1AbCdEfGhIjKlMnOpQrStUvWxYz_-012345",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1AbCdEfGhIjKlMnOpQrStUvWxYz_-012345",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "https://docs.google.com/document/d/1AbCdEfGhIjKlMnOpQrStUvWxYz_-012345",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "https://malo.test/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz_-012345",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hola",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1AbCdEfGhIjKlMnOpQrStUvWxYz_-012345/../../otra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "https://docs.google.com/spreadsheets/d/corto/edit",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "javascript:alert('1AbCdEfGhIjKlMnOpQrStUvWxYz_-012345')",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una mala conserva la anterior",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borrar el campo la desconecta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guardar otra cosa no la toca",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Estado del pedido para el cliente": [
+            {
+                "caso": "estado pending",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado on-hold",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado processing",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado completed",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado cancelled",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado refunded",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado failed",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no muestra datos personales",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo con mayúsculas y número con #",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo ajeno y número inexistente dicen lo mismo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "falta un dato (ana@ejemplo.test)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "falta un dato (no-es-correo)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "número raro: 66 OR 1=1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "número raro: 66 abc",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "número raro: -1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "número raro: 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "número raro: <b>66x",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido sin correo no se puede ver",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una devolución no es un pedido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "muestra el mensaje al cliente y no las notas internas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "freno a quien prueba números",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dónde está mi pedido» ofrece verlo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero ver el estado de mi pedido» ofrece verlo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«número de seguimiento» ofrece verlo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuándo llega mi compra» ofrece verlo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dónde viene mi paquete» ofrece verlo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero devolver mi compra, hacen devoluciones» va con una persona",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tengo un reclamo por mi pedido» va con una persona",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero cancelar mi pedido» va con una persona",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot dueño: para cuántos días queda": [
+            {
+                "caso": "quedan 30 y vendió 30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quedan 10 y vendió 30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quedan 1 y vendió 30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quedan 1 y vendió 60",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quedan 100 y vendió 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quedan 7 y vendió 14",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quedan 5 y vendió 100",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto nuevo cuenta solo sus días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin ventas no aparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado no aparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin stock contado no aparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas de hace más de 30 días no cuentan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido cancelado no cuenta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "primero lo que se acaba antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto borrado no molesta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "variaciones que comparten stock se suman",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin ventas lo dice",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

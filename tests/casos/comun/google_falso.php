@@ -1,7 +1,7 @@
 <?php
 // Google Calendar simulado: revisa la firma de la clave, guarda eventos y puede fallar a pedido.
 class GoogleFalso {
-    public static $eventos = [], $ocupado = [], $falla = null, $pedidos = 0, $tokens = 0, $sirve = null, $pub, $json, $cal = 'dueno@ejemplo.test';
+    public static $eventos = [], $ocupado = [], $falla = null, $pedidos = 0, $tokens = 0, $sirve = null, $pub, $json, $cal = 'dueno@ejemplo.test', $hoja = [], $pierde = 0, $idhoja = '1AbCdEfGhIjKlMnOpQrStUvWxYz_-012345';
     public static function armar() {
         $k = openssl_pkey_new(['private_key_bits' => 2048]); openssl_pkey_export($k, $pem); self::$pub = openssl_pkey_get_details($k)['key'];
         self::$json = json_encode(['type' => 'service_account', 'client_email' => 'bot@proyecto.iam.gserviceaccount.com', 'private_key' => $pem], JSON_PRETTY_PRINT);
@@ -21,6 +21,13 @@ class GoogleFalso {
         if (($a['headers']['Authorization'] ?? '') !== 'Bearer ' . self::$sirve) return self::r(401, ['error' => ['message' => 'Invalid Credentials']]);
         if (is_int(self::$falla)) return self::r(self::$falla, ['error' => ['message' => 'falla de prueba']]);
         $b = json_decode($a['body'] ?? '', true); $m = $a['method'];
+        if (strpos($u, 'https://sheets.googleapis.com/v4/spreadsheets/') === 0) {
+            if (strpos($u, '/' . self::$idhoja . '/values/') === false) return self::r(404, ['error' => ['message' => 'Requested entity was not found.']]);
+            if ($m === 'GET') return self::r(200, ['range' => 'A:A', 'majorDimension' => 'COLUMNS'] + (self::$hoja ? ['values' => [array_map(function ($f) { return (string) $f[0]; }, self::$hoja)]] : []));
+            if (strpos($u, 'valueInputOption=RAW') === false || !strpos($u, ':append')) return self::r(400, ['error' => ['message' => 'mal pedido']]);
+            foreach ($b['values'] as $f) self::$hoja[] = $f;
+            return self::$pierde-- > 0 ? new WP_Error('http', 'timeout') : self::r(200, ['updates' => ['updatedRows' => count($b['values'])]]);
+        }
         if (strpos($u, 'freeBusy')) {
             if ($b['items'][0]['id'] !== self::$cal) return self::r(200, ['calendars' => [$b['items'][0]['id'] => ['errors' => [['reason' => 'notFound']], 'busy' => []]]]);
             $o = self::$ocupado; foreach (self::$eventos as $e) if ($e['status'] !== 'cancelled') $o[] = [strtotime($e['start']['dateTime']), strtotime($e['end']['dateTime'])];

@@ -11,8 +11,8 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Agenda: cancelar y recordar | simulado | 19 de 19 | 0 |
 | Google Calendar (simulado) | simulado | 20 de 20 | 0 |
 | Agenda: página, bot y panel | simulado | 17 de 17 | 0 |
-| Aviso: pedido nuevo (guardado antiguo) | simulado | 19 de 19 | 0 |
-| Aviso: pedido nuevo | simulado | 19 de 19 | 0 |
+| Aviso: pedido nuevo (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Aviso: pedido nuevo | simulado | 22 de 22 | 0 |
 | Resumen de ventas (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Resumen de ventas | simulado | 19 de 19 | 0 |
 | Aviso: se está acabando (guardado antiguo) | simulado | 19 de 19 | 0 |
@@ -27,11 +27,11 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot clientes: dudas y derivación | simulado | 27 de 27 | 0 |
 | Bot clientes: aviso de interesado al dueño | simulado | 19 de 19 | 0 |
 | Bot dueño: quién puede ver (guardado antiguo) | simulado | 17 de 17 | 0 |
-| Bot dueño: no modifica nada (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Bot dueño: no modifica nada (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Bot dueño: qué falta y qué se acaba (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Bot dueño: ventas y más vendido (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Bot dueño: quién puede ver | simulado | 17 de 17 | 0 |
-| Bot dueño: no modifica nada | simulado | 18 de 18 | 0 |
+| Bot dueño: no modifica nada | simulado | 19 de 19 | 0 |
 | Bot dueño: qué falta y qué se acaba | simulado | 16 de 16 | 0 |
 | Bot dueño: ventas y más vendido | simulado | 19 de 19 | 0 |
 | Caja: el mismo stock que la web (guardado antiguo) | simulado | 37 de 37 | 0 |
@@ -51,20 +51,28 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 28 de 28 | 0 |
 | Instalación desde cero: express | simulado | 25 de 25 | 0 |
 | Instalación desde cero: pyme | simulado | 30 de 30 | 0 |
-| Instalación desde cero: tienda | simulado | 32 de 32 | 0 |
+| Instalación desde cero: tienda | simulado | 35 de 35 | 0 |
 | WhatsApp válido | simulado | 16 de 16 | 0 |
 | Ajustes por negocio | simulado | 22 de 22 | 0 |
 | Claves cifradas | simulado | 20 de 20 | 0 |
 | Cola de avisos sin duplicados | simulado | 18 de 18 | 0 |
 | Correo por SMTP (servidor local) | simulado | 17 de 17 | 0 |
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
+| Planilla: anota los pedidos (guardado antiguo) | simulado | 19 de 19 | 0 |
+| Planilla: dirección pegada (guardado antiguo) | simulado | 16 de 16 | 0 |
+| Estado del pedido para el cliente (guardado antiguo) | simulado | 29 de 29 | 0 |
+| Bot dueño: para cuántos días queda (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Planilla: anota los pedidos | simulado | 19 de 19 | 0 |
+| Planilla: dirección pegada | simulado | 16 de 16 | 0 |
+| Estado del pedido para el cliente | simulado | 29 de 29 | 0 |
+| Bot dueño: para cuántos días queda | simulado | 17 de 17 | 0 |
 | Privacidad: ver y borrar datos | simulado | 17 de 17 | 0 |
 | Respaldo: detecta si hay problema | simulado | 17 de 17 | 0 |
 | Respaldo: avisos al dueño | simulado | 17 de 17 | 0 |
 | Recuperación completa | simulado | 19 de 19 | 0 |
 | Widget en navegador real | simulado | 21 de 21 | 0 |
 
-Total: 1124 de 1124.
+Total: 1297 de 1297.
 
 ## Fallas abiertas
 
@@ -76,6 +84,7 @@ Ninguna.
 
 - Correo por Brevo a una bandeja verdadera.
 - Google Calendar con un calendario verdadero.
+- Planilla de pedidos en Google Sheets.
 - Telegram.
 - Copia guardada en Google Drive. Sí se probó respaldar, dañar y restaurar en el taller, con la copia guardada en el mismo servidor.
 - Compra final, poco stock y carro abandonado, con los correos del dueño y del comprador.
@@ -87,3 +96,4 @@ Ninguna.
 - PHP 7.4 a 8.2. Todo corrió en PHP 8.3.
 - Una venta en la web y otra en la caja por la última unidad en el mismo instante. Entre cajas sí se probó.
 - Restaurar en un hosting nuevo y vacío.
+- Muchas compras a la vez (10, 50 y 100). Hay que hacerlo en el hosting definitivo: en el taller el número no serviría como promesa.

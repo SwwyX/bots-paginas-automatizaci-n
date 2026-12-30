@@ -29,6 +29,14 @@ Sin esto los correos salen por el hosting y suelen caer en spam.
 6. La página te mostrará un correo que termina en `iam.gserviceaccount.com`. En calendar.google.com, abre **Configuración** de tu calendario, **Compartir con determinadas personas**, agrega ese correo con permiso para **hacer cambios en eventos**.
 7. En **ID del calendario** va normalmente el mismo Gmail. Guarda y aprieta **Probar Google Calendar**.
 
+### Planilla de pedidos (solo tiendas, misma cuenta de Google)
+
+1. En el mismo proyecto de Google Cloud, busca **Google Sheets API** y aprieta **Habilitar**.
+2. En sheets.google.com crea una planilla vacía. Aprieta **Compartir** y agrega el correo que termina en `iam.gserviceaccount.com`, como **Editor**.
+3. Copia la dirección de la planilla y pégala en **Planilla de pedidos**. Guarda y aprieta **Probar planilla**.
+
+Cada pedido nuevo se anota en una fila. Si después cambia de estado, la fila no se actualiza: el estado al día está en WooCommerce. La planilla lleva datos de tus clientes, así que compártela solo con quien corresponda.
+
 ## 4. Telegram (opcional, gratis)
 
 1. En Telegram, busca **@BotFather**, escribe `/newbot` y sigue los pasos. Te da una clave: pégala en **Clave del bot**.

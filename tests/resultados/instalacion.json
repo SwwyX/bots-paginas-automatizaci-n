@@ -1,6 +1,6 @@
 {
  "tipo": "simulado",
- "fecha": "2026-12-30T23:22:20.078340+00:00",
+ "fecha": "2026-12-30T23:27:23.026149+00:00",
  "funciones": {
   "Instalación desde cero: express": [
    {
@@ -368,6 +368,16 @@
     "error": ""
    },
    {
+    "caso": "el cliente ve el estado de su pedido en el chat",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "la planilla se conecta desde los ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
     "caso": "aviso de poco stock tras la compra",
     "ok": true,
     "error": ""
@@ -384,6 +394,11 @@
    },
    {
     "caso": "bot del dueño: ¿Qué se está acabando?",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: ¿Para cuántos días me queda?",
     "ok": true,
     "error": ""
    },

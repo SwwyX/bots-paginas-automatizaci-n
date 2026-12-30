@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-30T23:20:38+00:00",
+    "fecha": "2026-12-30T23:26:16+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -301,7 +301,7 @@
                 "error": ""
             },
             {
-                "caso": "«dónde está mi pedido 123»",
+                "caso": "«mi pedido llegó roto, quiero reclamar»",
                 "ok": true,
                 "error": ""
             },

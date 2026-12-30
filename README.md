@@ -14,6 +14,8 @@ Un solo plugin de WordPress para las páginas y tiendas de los clientes de Lynoi
 | Avisar al dueño que alguien quiere contratar | Sí | Sí | Sí, con ese WordPress |
 | Agenda de horas y Google Calendar | Sí | Sí | Con un enlace a la agenda de ese WordPress |
 | Avisos de pedido, stock y resumen de ventas | No, no hay tienda | Sí | **No se puede** |
+| Anotar pedidos en Google Sheets | No | Sí | **No se puede** |
+| Estado del pedido en el chat | No | Sí | **No se puede** |
 | Informes de venta para el dueño | No | Sí | **No se puede** |
 | Carro abandonado | No | Sí | **No se puede** |
 | Caja con el mismo stock | No | Sí, con WCPOS | **No se puede** |
