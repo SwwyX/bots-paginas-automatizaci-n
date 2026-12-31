@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 8;
+    const VERSION = 9;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -187,6 +187,9 @@ class LYB_BD {
   KEY huella (huella)
 ) $juego;");
         delete_option('lyb_indice_listo'); // el índice se rehace si cambió la forma de buscar
+        if (function_exists('wp_set_option_autoload')) {
+            wp_set_option_autoload('lyb_stock_base', true); // se mira en cada visita: que venga con las demás opciones y no cueste una consulta
+        }
         update_option('lyb_bd', self::VERSION);
     }
 

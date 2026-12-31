@@ -101,7 +101,7 @@ class LYB_Panel {
 
     /** Las secciones de la pantalla, en orden: ancla => [título, ícono, para qué sirve]. */
     const SECCIONES = [
-        'negocio' => ['Tu negocio', 'store', 'Lo que el bot dice de tu negocio y los colores que usa.'],
+        'negocio' => ['Tu negocio', 'store', 'Lo que el bot dice de tu negocio y el color del chat.'],
         'bot' => ['Bot para clientes', 'format-chat', 'El chat que ven tus clientes en la página.'],
         'avisos' => ['Avisos', 'bell', 'Qué te avisamos a ti y qué le llega a tus clientes.'],
         'agenda' => ['Agenda de horas', 'calendar-alt', 'Para que tus clientes reserven solos.'],
@@ -124,9 +124,8 @@ class LYB_Panel {
         for ($h = 0; $h < 24; $h++) {
             $horas[$h] = sprintf('%02d:00', $h);
         }
-        echo '<div class="wrap lyb-pagina lyb-ajustes" style="' . esc_attr(LYB_Tema_Panel::colores()) . '"><header class="lyb-cabeza"><p>' . esc_html(LYB_Ajustes::ver('nombre')) . '</p><h1>Ajustes y avisos</h1>';
-        LYB_Tema_Panel::elegir();
-        echo '</header><hr class="wp-header-end">';
+        echo '<div class="wrap lyb-pagina lyb-ajustes">';
+        LYB_Tema_Panel::cabeza('lynoiz-bots', 'Ajustes y', 'avisos', 'Los datos del negocio y lo que hace cada bot.');
         settings_errors(LYB_Ajustes::OPCION);
         if (isset($_GET['settings-updated']) && get_settings_errors(LYB_Ajustes::OPCION)) {
             echo '<div class="notice notice-info"><p>Lo demás quedó guardado.</p></div>';

@@ -129,10 +129,8 @@ class LYB_Agenda_Web {
 
     public static function panel() {
         global $wpdb;
-        $a = LYB_Ajustes::todo();
-        echo '<div class="wrap lyb-pagina" style="' . esc_attr(LYB_Tema_Panel::colores()) . '"><header class="lyb-cabeza"><p>' . esc_html($a['nombre']) . '</p><h1>Agenda</h1>';
-        LYB_Tema_Panel::elegir();
-        echo '</header><hr class="wp-header-end">';
+        echo '<div class="wrap lyb-pagina">';
+        LYB_Tema_Panel::cabeza('lyb-agenda', 'Agenda de', 'horas', 'Quién viene y cuándo.');
         echo '<section class="lyb-tarjeta"><h2>Enlace para tus clientes</h2><p class="lyb-enlace"><a href="' . esc_url(LYB_Agenda::url()) . '">' . esc_html(LYB_Agenda::url()) . '</a> <button type="button" class="button" data-copiar="' . esc_attr(LYB_Agenda::url()) . '" hidden>Copiar enlace</button></p><p class="lyb-para">Mándalo por WhatsApp o ponlo en tu Instagram. También puedes escribir [lynoiz_agenda] en cualquier página.</p></section>';
         $filas = $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . LYB_BD::tabla('reservas') . " WHERE estado='confirmada' AND fin > %d ORDER BY inicio LIMIT 200", time()));
         echo '<section class="lyb-tarjeta"><h2>Próximas horas</h2>' . ($filas ? '<ul class="lyb-citas">' : '<p class="lyb-vacio"><span class="dashicons dashicons-calendar-alt" aria-hidden="true"></span>No hay horas agendadas.</p>');

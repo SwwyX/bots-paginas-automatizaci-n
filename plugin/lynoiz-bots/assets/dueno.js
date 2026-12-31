@@ -10,33 +10,67 @@
     function despues(b) { b.disabled = true; setTimeout(function () { b.disabled = false; }, 900); return b; }
     // Los números de arriba llegan después de abrir la página y se ponen al día cuando algo cambia.
     function ruta(u, r) { if (u.searchParams.has('rest_route')) u.searchParams.set('rest_route', u.searchParams.get('rest_route') + r); else u.pathname += r; return u; } // con enlaces simples va en ?rest_route=
+    // La página ya trae los últimos números de la tienda: se muestran al tiro y se corrigen apenas responde.
+    var ultima = {}, visto = {};
+    Object.keys(lybDueno.antes || {}).forEach(function (r) { visto[r] = JSON.stringify(lybDueno.antes[r]); });
+    function traer(r, pinta, falla) {
+      var mio = ultima[r] = (ultima[r] || 0) + 1;
+      if (mio === 1 && visto[r]) pinta(JSON.parse(visto[r]));
+      fetch(ruta(new URL(lybDueno.url), r), { headers: { 'X-WP-Nonce': lybDueno.nonce } }).then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (d) { if (mio !== ultima[r]) return; var t = JSON.stringify(d); if (t !== visto[r]) pinta(d); visto[r] = t; }).catch(falla);
+    }
     function numeros() {
       var ns = caja.querySelectorAll('[data-n]'); if (!ns.length) return;
-      fetch(ruta(new URL(lybDueno.url), '/ahora'), { headers: { 'X-WP-Nonce': lybDueno.nonce } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return {}; }).then(function (d) {
-        ns.forEach(function (b) { var x = d[b.dataset.q] || { dato: 'Ver', nota: '', tono: '' }; b.querySelector('strong').textContent = x.dato; b.querySelector('small').textContent = x.nota || '\u00a0'; b.className = x.tono ? 'lyb-' + x.tono : ''; });
-      });
+      function pinta(d) {
+        ns.forEach(function (b) { var x = d[b.dataset.q] || { dato: 'Ver', nota: '', tono: '' }; sube(b.querySelector('strong'), x.dato); b.querySelector('small').textContent = x.nota || '\u00a0'; b.className = x.tono ? 'lyb-' + x.tono : ''; });
+      }
+      traer('/ahora', pinta, function () { pinta({}); });
     }
-    // Barras de 14 días: una sola serie, así que va sin leyenda. Cada barra dice su día y monto al apuntarla, tocarla o llegar con el teclado.
+    function svg(tag, a) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    function corto(n) { return n >= 1e6 ? (n / 1e6).toLocaleString('es-CL', { maximumFractionDigits: 1 }) + ' M' : n >= 1e4 ? Math.round(n / 1e3) + ' mil' : n.toLocaleString('es-CL', { maximumFractionDigits: 1 }); }
+    // El tope del gráfico es un número redondo: 1, 2, 3, 4, 5, 6, 8 o 10 por su potencia.
+    function tope(n) { var p = Math.pow(10, Math.floor(Math.log(n) / Math.LN10)); return [1, 2, 3, 4, 5, 6, 8, 10].filter(function (x) { return x * p >= n; })[0] * p; }
+    // El número entra subiendo un poco. Solo en nuestras pantallas y si la persona no pidió menos movimiento.
+    function sube(e, t) {
+      if (e.textContent === t) return;
+      e.textContent = t; if (!e.animate || !document.body.classList.contains('lyb-app') || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      e.animate([{ opacity: 0, transform: 'translateY(.45em)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    // Ventas de 14 días contra los 14 anteriores. Cada día dice su monto al apuntarlo, tocarlo o llegar con el teclado.
     function tablero() {
       var t = caja.querySelector('[data-tablero]'); if (!t) return;
-      fetch(ruta(new URL(lybDueno.url), '/tablero'), { headers: { 'X-WP-Nonce': lybDueno.nonce } }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-        var b = t.querySelector('.lyb-barras'), g = t.querySelector('.lyb-ganas'), max = Math.max.apply(null, d.dias.map(function (x) { return x.monto; }).concat(1)), lista = el('ul'), dice = el('p');
-        t.querySelector('.lyb-total').textContent = d.dias.length ? d.total : 'Ahora no pude sumar bien las ventas';
+      traer('/tablero', function (d) {
+        var v = t.querySelector('.lyb-ventas'), b = t.querySelector('.lyb-barras'), g = t.querySelector('.lyb-ganas'), max = tope(Math.max.apply(null, d.dias.map(function (x) { return Math.max(x.monto, x.previo); }).concat(1))), lista = el('ul'), dice = el('p'), eje = el('div'), n = d.dias.length;
+        sube(v.querySelector('.lyb-total'), n ? d.total : 'Ahora no pude sumar bien las ventas');
+        var antes = v.querySelector('.lyb-antes'); antes.textContent = d.antes || '';
+        if (d.cambio !== null && d.cambio !== undefined) { var c = el('b', (d.cambio > 0 ? '+' : '') + d.cambio.toLocaleString('es-CL') + '%'); c.className = d.cambio < 0 ? 'lyb-baja' : 'lyb-alza'; antes.prepend(c, ' '); }
         d.dias.forEach(function (x, i) {
-          var li = lista.appendChild(el('li')), z = li.appendChild(el('button')), s = z.appendChild(el('span'));
-          z.type = 'button'; z.setAttribute('aria-label', x.nombre + ': ' + x.dato + ', ' + x.nota); s.style.height = (x.monto ? Math.max(3, x.monto / max * 100) : 0) + '%';
-          if (i % 2) li.appendChild(el('small', x.dia)); else li.appendChild(el('small', '\u00a0'));
+          var li = lista.appendChild(el('li')), z = li.appendChild(el('button')), s = z.appendChild(el('span')), p = z.appendChild(el('i'));
+          z.type = 'button'; z.setAttribute('aria-label', x.nombre + ': ' + x.dato + ', ' + x.nota); s.style.height = (x.monto ? Math.max(3, x.monto / max * 100) : 0) + '%'; p.style.bottom = x.monto / max * 100 + '%';
+          li.style.setProperty('--i', i); li.appendChild(el('small', i % 2 ? x.dia : '\u00a0'));
           function ver() { dice.textContent = x.nombre + ': ' + x.dato + ' · ' + x.nota; }
-          z.onmouseenter = z.onfocus = z.onclick = ver; if (i === d.dias.length - 1) ver();
+          z.onmouseenter = z.onfocus = z.onclick = ver; if (i === n - 1) ver();
         });
-        dice.className = 'lyb-dice'; b.replaceChildren(dice, lista);
-        t.querySelector('.lyb-antes').textContent = d.antes || '';
-        d = d.ganancia || { titulo: 'Ganancia de este mes', dato: '', filas: [], falta: 'Ahora no pude sumar bien las ventas.' };
-        g.querySelector('h2').textContent = d.titulo; g.querySelector('.lyb-total').textContent = d.dato || 'Sin calcular'; g.classList.toggle('lyb-pierde', !!d.mal);
+        eje.className = 'lyb-eje'; eje.setAttribute('aria-hidden', 'true'); [1, .5, 0].forEach(function (x) { eje.appendChild(el('span', corto(max * x))); });
+        if (n) {
+          var dibujo = svg('svg', { viewBox: '0 0 ' + n + ' 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }), linea = function (k) { return d.dias.map(function (x, i) { return (i ? 'L' : 'M') + (i + .5) + ' ' + (100 - x[k] / max * 100).toFixed(2); }).join(''); };
+          dibujo.append(svg('path', { 'class': 'lyb-area', d: linea('monto') + 'L' + (n - .5) + ' 100L.5 100Z' }), svg('path', { 'class': 'lyb-previa', d: linea('previo') }), svg('path', { 'class': 'lyb-linea', d: linea('monto') }));
+          eje.appendChild(dibujo);
+        }
+        dice.className = 'lyb-dice'; if (n && !d.dias.some(function (x) { return x.monto || x.previo; })) { dice.className = 'lyb-nada'; dice.textContent = 'Aquí vas a ver tus ventas día por día. Todavía no hay ninguna en las últimas 4 semanas.'; b.replaceChildren(dice); } else b.replaceChildren(dice, eje, lista); v.querySelector('.lyb-leyenda').hidden = dice.className === 'lyb-nada';
+        d.top = d.top || []; var top = t.querySelector('.lyb-top'); top.hidden = !d.top.length;
+        top.querySelector('ol').replaceChildren.apply(top.querySelector('ol'), d.top.map(function (x) { var li = el('li'), r = el('i'); r.style.setProperty('--v', x.parte / 100); li.append(el('span', x.nombre), el('b', x.parte + '%'), r, el('small', x.cantidad.toLocaleString('es-CL') + (x.cantidad === 1 ? ' unidad' : ' unidades'))); return li; }));
+        d = d.ganancia || { titulo: 'Ganancia de este mes', dato: '', filas: [], falta: 'Ahora no pude sumar bien las ventas.', parte: 0 };
+        g.querySelector('h2').textContent = d.titulo; sube(g.querySelector('.lyb-total'), d.dato || 'Sin calcular'); g.classList.toggle('lyb-pierde', !!d.mal);
+        // Medidor: 48 rayas alrededor; se pinta la parte de cada venta que queda como ganancia.
+        var m = g.querySelector('.lyb-medidor'), r = svg('svg', { viewBox: '-100 -100 200 200', 'aria-hidden': 'true' }), van = Math.round(Math.abs(d.parte) * 48), q;
+        for (q = 0; q < 48; q++) r.appendChild(svg('path', { d: 'M0-76V-96', transform: 'rotate(' + q * 7.5 + ')', 'class': q < van ? 'lyb-va' : '' }));
+        if (m.querySelector('svg')) m.querySelector('svg').remove(); m.prepend(r);
+        g.querySelector('.lyb-margen').textContent = d.dato ? (d.mal ? 'bajo el costo' : 'te queda ' + Math.round(d.parte * 100) + '%') : '';
         g.querySelector('dl').replaceChildren.apply(g.querySelector('dl'), d.filas.map(function (f) { var x = el('div'); x.append(el('dt', f[0]), el('dd', f[1])); return x; }));
-        if (d.falta && d.dato) { g.querySelector('.button').textContent = 'Anotar los que faltan'; g.querySelector('.button').href += '&faltan=1'; }
+        if (d.falta && d.dato) { g.querySelector('.button').textContent = 'Anotar los que faltan'; g.querySelector('.button').href = g.querySelector('.button').href.replace(/&faltan=1|$/, '&faltan=1'); }
         g.querySelector('.lyb-falta').textContent = d.falta;
-      }).catch(function () { t.hidden = true; });
+        setTimeout(function () { t.classList.add('lyb-ya'); }, 1300);
+      }, function () { t.hidden = true; });
     }
     function linea(l) { var p = el('p', l); if (/^Contado desde el /.test(l)) p.className = 'lyb-nota'; return p; }
     function mostrar(d) {

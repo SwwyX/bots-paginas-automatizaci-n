@@ -61,7 +61,7 @@ Cada pedido nuevo se anota en una fila. Si después cambia de estado, la fila no
 
 **Vender en el local.** Se tocan los productos, se elige cómo pagó y se confirma. Aparecen los 9 más vendidos con stock. El resto se escribe: «vendí 2 filtros».
 
-**Aspecto.** Claro, oscuro o neón, arriba a la derecha. Los colores salen del color del negocio, en Ajustes → Tu negocio.
+**Aspecto.** Arriba a la derecha se elige el color (morado, azul, celeste, rosado, naranjo o verde) y si va claro, oscuro o neón. Cada persona del equipo tiene el suyo. El color del chat que ven los clientes es aparte: está en Ajustes → Tu negocio.
 
 ### Qué no hace, y hay que decírselo al cliente
 

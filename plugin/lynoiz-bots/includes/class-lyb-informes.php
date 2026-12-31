@@ -270,6 +270,7 @@ class LYB_Informes {
         if (count($vendidos) > min(300, self::$muchos)) {
             $vendidos = self::los_que_se_acaban($vendidos, $ahora);
         }
+        self::juntar(array_filter(array_keys($vendidos), 'is_int'));
         foreach ($vendidos as $id => $v) {
             $p = is_int($id) ? wc_get_product($id) : null;
             if ($p && $p->managing_stock()) {
@@ -315,6 +316,15 @@ class LYB_Informes {
         return array_filter($vendidos, function ($id) use ($quien, $primeros) { return isset($quien[$id], $primeros[$quien[$id]]); }, ARRAY_FILTER_USE_KEY);
     }
 
+    /** Trae de una sola vez los productos que se van a mirar uno por uno: unas pocas consultas en vez de cuatro por producto. */
+    public static function juntar($ids) {
+        $ids = array_filter(array_map('intval', $ids));
+        if (count($ids) > 1 && function_exists('_prime_post_caches')) {
+            _prime_post_caches($ids, true, true);
+            _prime_post_caches(array_unique(array_filter(array_map('wp_get_post_parent_id', $ids))), true, true); // de una variación también se mira su producto
+        }
+    }
+
     /** Productos en un estado: 'poco' o 'agotado'. */
     public static function stock($estado, $limite = 20) {
         global $wpdb;
@@ -331,9 +341,13 @@ class LYB_Informes {
             ? $wpdb->prepare("SELECT product_id FROM $w WHERE stock_status='outofstock' OR stock_quantity<=%d ORDER BY product_id LIMIT 2000", $cero)
             : $wpdb->prepare("SELECT w.product_id FROM $w w LEFT JOIN $wpdb->postmeta m ON m.post_id=w.product_id AND m.meta_key='_low_stock_amount' AND m.meta_value<>'' WHERE w.stock_quantity>%d AND w.stock_quantity<=COALESCE(m.meta_value+0,%d) ORDER BY w.product_id LIMIT 2000", $cero, (int) get_option('woocommerce_notify_low_stock_amount', 2));
         $ids = array_merge($wpdb->get_col($wpdb->prepare("SELECT producto FROM $t WHERE estado=%s ORDER BY cambio DESC, producto LIMIT %d", $estado, $limite * 3)), $wpdb->get_col($ahora));
-        foreach (array_unique(array_map('intval', $ids)) as $id) {
+        $ids = array_values(array_unique(array_map('intval', $ids)));
+        foreach ($ids as $i => $id) {
             if (count($sale) >= $limite) {
                 break;
+            }
+            if ($i % 60 === 0) {
+                self::juntar(array_slice($ids, $i, 60));
             }
             $p = wc_get_product($id);
             if ($p && LYB_Stock::estado($p) === $estado && count($sale) < $limite) {

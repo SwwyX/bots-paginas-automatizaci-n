@@ -19,7 +19,7 @@ class LYB_Bot_Dueno {
                 'args' => ['pregunta' => ['required' => true, 'type' => 'string']],
             ]);
             register_rest_route('lyb/v1', '/dueno/ahora', ['methods' => 'GET', 'permission_callback' => [__CLASS__, 'puede'], 'callback' => function () {
-                $r = rest_ensure_response(self::ahora());
+                $r = rest_ensure_response(self::recordar('ahora', self::ahora()));
                 $r->header('Cache-Control', 'no-store, private');
                 return $r;
             }]);
@@ -31,7 +31,7 @@ class LYB_Bot_Dueno {
             }
             if (self::puede() && in_array($pagina, ['toplevel_page_lyb-asistente', 'index.php'], true)) {
                 wp_enqueue_script('lyb-dueno', plugins_url('assets/dueno.js', LYB_ARCHIVO), [], LYB_VERSION, true);
-                wp_localize_script('lyb-dueno', 'lybDueno', ['url' => rest_url('lyb/v1/dueno'), 'nonce' => wp_create_nonce('wp_rest')]);
+                wp_localize_script('lyb-dueno', 'lybDueno', ['url' => rest_url('lyb/v1/dueno'), 'nonce' => wp_create_nonce('wp_rest'), 'antes' => $pagina === 'index.php' ? [] : self::recuerdo()]);
             }
         });
         add_action('wp_dashboard_setup', function () {
@@ -39,6 +39,27 @@ class LYB_Bot_Dueno {
                 wp_add_dashboard_widget('lyb_dueno', 'Asistente de ' . LYB_Ajustes::ver('nombre'), [__CLASS__, 'caja']);
             }
         });
+    }
+
+    /** Guarda los últimos números del panel, para que la próxima vez abra con ellos puestos y no en blanco. */
+    public static function recordar($que, $datos) {
+        $x = ['dia' => wp_date('Y-m-d'), 'datos' => $datos];
+        if (get_transient("lyb_panel_$que") !== $x) {
+            set_transient("lyb_panel_$que", $x, DAY_IN_SECONDS);
+        }
+        return $datos;
+    }
+
+    /** Solo los de hoy: las ventas de ayer no pueden aparecer como de hoy. */
+    private static function recuerdo() {
+        $r = [];
+        foreach (['ahora', 'tablero'] as $que) {
+            $x = get_transient("lyb_panel_$que");
+            if (is_array($x) && ($x['dia'] ?? '') === wp_date('Y-m-d') && !empty($x['datos'])) {
+                $r["/$que"] = $x['datos'];
+            }
+        }
+        return $r;
     }
 
     /** En una tienda también entra el encargado (shop_manager), no solo el administrador. */
@@ -318,7 +339,7 @@ class LYB_Bot_Dueno {
     }
 
     private static function abre($clase) {
-        echo '<div class="lyb-dueno ' . esc_attr($clase) . '" style="' . esc_attr(LYB_Tema_Panel::colores()) . '">';
+        echo '<div class="lyb-dueno ' . esc_attr($clase) . '">';
     }
 
     private static function boton($k, $corto, $largo) {
@@ -342,6 +363,7 @@ class LYB_Bot_Dueno {
         global $wpdb;
         // La tabla de búsqueda de WooCommerce evita cargar todo el catálogo.
         $ids = $wpdb->get_col("SELECT l.product_id FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN {$wpdb->posts} p ON p.ID=l.product_id AND p.post_type='product' AND p.post_status='publish' WHERE l.stock_status='instock' ORDER BY l.total_sales DESC, l.product_id LIMIT 30");
+        LYB_Informes::juntar($ids);
         $h = '';
         $n = 0;
         foreach ($ids as $id) {
@@ -355,37 +377,37 @@ class LYB_Bot_Dueno {
         if (!$n) {
             return;
         }
-        echo '<section class="lyb-tarjeta lyb-rapida"><h2>Vender en el local</h2><p>Toca lo que vendiste. Dos toques son dos unidades. Si no está aquí, escríbelo arriba.</p><ul>' . $h . '</ul><div class="lyb-cobrar" hidden><label>Pago <select><option value="">Sin anotar</option><option value="efectivo">Efectivo</option><option value="debito">Débito</option><option value="credito">Crédito</option><option value="transferencia">Transferencia</option></select></label><button type="button" class="lyb-si">Revisar venta</button><button type="button" class="lyb-vaciar">Borrar</button></div></section>';
+        echo '<section class="lyb-tarjeta lyb-rapida"><h2>Vender en el local</h2><p>Toca lo que vendiste. Dos toques son dos unidades. Si no está aquí, escríbeselo al asistente.</p><ul>' . $h . '</ul><div class="lyb-cobrar" hidden><label>Pago <select><option value="">Sin anotar</option><option value="efectivo">Efectivo</option><option value="debito">Débito</option><option value="credito">Crédito</option><option value="transferencia">Transferencia</option></select></label><button type="button" class="lyb-si">Revisar venta</button><button type="button" class="lyb-vaciar">Borrar</button></div></section>';
     }
 
     public static function pantalla() {
         $tienda = class_exists('WooCommerce');
         echo '<div class="wrap lyb-pagina">';
         self::abre('lyb-completo');
-        echo '<header class="lyb-cabeza"><p>' . esc_html(ucfirst(preg_replace('/ a las .*$/', '', LYB_Agenda::fecha(time())))) . '</p><h1>' . esc_html(LYB_Ajustes::ver('nombre')) . '</h1>';
-        LYB_Tema_Panel::elegir();
+        LYB_Tema_Panel::cabeza('lyb-asistente', 'Hola de nuevo,', 'yo', 'Así va ' . LYB_Ajustes::ver('nombre') . ' hoy.');
+        echo '<div class="lyb-cuerpo"><div class="lyb-izq">';
+        if ($tienda) {
+            echo '<div class="lyb-numeros">';
+            foreach (['ventas-hoy' => ['Ventas de hoy', 'chart-line'], 'por-atender' => ['Por atender', 'cart'], 'poco' => ['Se acaban', 'warning'], 'falta' => ['Agotados', 'dismiss']] as $k => [$t, $icono]) {
+                echo '<button type="button" data-q="' . esc_attr($k) . '" data-n><span class="lyb-et"><i class="dashicons dashicons-' . esc_attr($icono) . '" aria-hidden="true"></i>' . esc_html($t) . '</span><strong>…</strong><small>&nbsp;</small></button>';
+            }
+            echo '</div><div class="lyb-tablero" data-tablero><section class="lyb-tarjeta lyb-ventas"><h2>Ventas de 14 días</h2><p class="lyb-total">…</p><p class="lyb-antes"></p><p class="lyb-leyenda" aria-hidden="true"><span>Estos 14 días</span><span>Los 14 anteriores</span></p><div class="lyb-barras"></div></section>'
+                . '<section class="lyb-tarjeta lyb-ganas"><h2>Ganancia de este mes</h2><div class="lyb-medidor"><p class="lyb-total">…</p><p class="lyb-margen"></p></div><dl></dl><p class="lyb-falta"></p><p class="lyb-antes">Antes de arriendo, sueldos y comisiones.</p><a class="button" href="' . esc_url(admin_url('admin.php?page=lyb-costos')) . '">Anotar costos</a></section>'
+                . '<section class="lyb-tarjeta lyb-top" hidden><h2>Lo más vendido en 28 días</h2><ol></ol></section></div>';
+            self::caja_rapida();
+            echo '<div class="lyb-tarjeta lyb-bajar">';
+            LYB_Exportar::formulario();
+            echo '</div>';
+        }
+        echo '</div><div class="lyb-der"><section class="lyb-tarjeta lyb-respuesta"><p class="lyb-vivo">Tu asistente</p>';
         $tienda && self::escribir();
-        echo '</header><hr class="wp-header-end">';
-        // En el teléfono la respuesta queda justo debajo de donde se escribe; en el computador, al lado de las preguntas.
-        echo '<div class="lyb-cuerpo"><section class="lyb-tarjeta lyb-respuesta"><div class="lyb-resp" aria-live="polite"><h3>¿Qué necesitas?</h3>';
+        echo '<div class="lyb-resp" aria-live="polite"><h3>¿Qué necesitas?</h3>';
         if ($tienda) {
             echo '<ul class="lyb-guia"><li><button type="button" data-frase="vendí 2 filtros"><span class="dashicons dashicons-cart" aria-hidden="true"></span><span><strong>Anotar una venta del local</strong>vendí 2 filtros</span></button></li><li><button type="button" data-frase="colombia a 9.990"><span class="dashicons dashicons-edit" aria-hidden="true"></span><span><strong>Cambiar un precio o el stock</strong>colombia a 9.990</span></button></li><li><button type="button" data-frase="cuánto vendí ayer"><span class="dashicons dashicons-search" aria-hidden="true"></span><span><strong>Preguntar por tu negocio</strong>cuánto vendí ayer</span></button></li></ul><p>Escríbelo arriba con tus palabras. Antes de cambiar algo, siempre te pido confirmar.</p>';
         } else {
             echo '<p>Elige una pregunta de la lista.</p>';
         }
         echo '</div></section>';
-        if ($tienda) {
-            echo '<div class="lyb-numeros">';
-            foreach (['ventas-hoy' => 'Ventas de hoy', 'por-atender' => 'Pedidos por atender', 'poco' => 'Se están acabando', 'falta' => 'Agotados'] as $k => $t) {
-                echo '<button type="button" data-q="' . esc_attr($k) . '" data-n><span class="lyb-et">' . esc_html($t) . '</span><strong>…</strong><small>&nbsp;</small></button>';
-            }
-            echo '</div>';
-        }
-        $tienda && self::caja_rapida();
-        if ($tienda) {
-            echo '<div class="lyb-tablero" data-tablero><section class="lyb-tarjeta"><h2>Ventas de los últimos 14 días</h2><p class="lyb-total">…</p><p class="lyb-antes"></p><div class="lyb-barras"></div></section>'
-                . '<section class="lyb-tarjeta lyb-ganas"><h2>Ganancia de este mes</h2><p class="lyb-total">…</p><dl></dl><p class="lyb-falta"></p><p class="lyb-antes">Antes de arriendo, sueldos y comisiones.</p><a class="button" href="' . esc_url(admin_url('admin.php?page=lyb-costos')) . '">Anotar costos</a></section></div>';
-        }
         echo '<nav class="lyb-tarjeta lyb-grupos" aria-label="Preguntas">';
         $primero = true;
         foreach (self::grupos() as $g => [$icono, $qs]) {
@@ -398,11 +420,6 @@ class LYB_Bot_Dueno {
             $primero = false;
         }
         echo '</nav>';
-        if ($tienda) {
-            echo '<div class="lyb-tarjeta lyb-bajar">';
-            LYB_Exportar::formulario();
-            echo '</div>';
-        }
-        echo '</div></div></div>';
+        echo '</div></div></div></div>';
     }
 }

@@ -21,7 +21,7 @@ class LYB_Stock {
         add_action('lyb_cola', function () { LYB_BD::de_corrido([__CLASS__, 'tanda'], 'lyb_stock_listo'); });
         // Al instalar: anota cómo está todo, sin llenar de avisos al dueño.
         add_action('init', function () {
-            if (!get_option('lyb_stock_base') && add_option('lyb_stock_base', time(), '', false)) {
+            if (!get_option('lyb_stock_base') && add_option('lyb_stock_base', time(), '', true)) {
                 wp_schedule_single_event(time(), 'lyb_cola', ['inicio']);
             }
         }, 99);

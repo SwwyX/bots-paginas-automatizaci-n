@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T08:31:40+00:00",
+    "fecha": "2026-12-31T15:41:02+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -83,8 +83,8 @@
             },
             {
                 "caso": "cabe en pantalla de 390",
-                "ok": true,
-                "error": ""
+                "ok": false,
+                "error": "0,0.04968792945146561,390,844.0496879294515,390"
             },
             {
                 "caso": "cabe en pantalla de 768",

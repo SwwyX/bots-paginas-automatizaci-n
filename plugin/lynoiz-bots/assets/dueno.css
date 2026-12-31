@@ -1,22 +1,51 @@
-/* Pantallas del plugin en el panel. Colores: --lyb y --lyb-t son los del negocio; el resto, los grises de WordPress.
-   --lyb-b es el del negocio para bordes, íconos y foco: igual si es oscuro y oscurecido si es claro, porque un amarillo no se distingue sobre blanco. */
-body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2327;--tx2:#50575e;--tx3:#757575;--mal:#b32d2e;--mal-f:#fbe3e3;--ojo:#8a4b00;--bien:#0a5c28;--bien-f:#dcf3e3}
-.lyb-dueno,.lyb-pagina{--lyb-b:#1d2327}
-@supports(color:oklch(from red min(l,.5) c h)){.lyb-dueno,.lyb-pagina{--lyb-b:oklch(from var(--lyb) min(l,.55) c h)}}
+/* Pantallas del plugin en el panel. Tres aspectos: claro, oscuro y neón. Las animaciones usan solo movimiento y transparencia, y corren una vez. */
+@font-face{font-family:"Lyb Inter";src:url(letra/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Lyb Serif";src:url(letra/instrument-serif.woff2) format("woff2");font-style:italic;font-display:swap}
+body{--claro:#a9bcff;--luz1:#c3d2ff;--luz2:#dfd2ff;--riel1:#26367f;--riel2:#0b1238;--n1:#1a2768;--n2:#0b1238;--g1:#1746ff;--g2:#45c8ff;--g3:#7ee0ff;--brillo:#2f8dff;--lyb:#2348d6;--lyb-t:#fff;--lyb-b:#2f55e0;--sup:#fff;--sua:#eef1fa;--ln:#e3e7f2;--ln2:#d9deec;--bor:#7f88a3;--tx:#0e1530;--tx2:#4d5672;--tx3:#6b7390;--mal:#b3203a;--mal-f:#fde4e8;--ojo:#8a4b00;--ojo-f:#fdeccd;--bien:#0b6636;--bien-f:#d9f5e5;--previa:#8d7bea;--sombra:0 1px 2px #1b2a6b0f,0 10px 28px -14px #1b2a6b33}
 .lyb-dueno,.lyb-pagina{color:var(--tx);font-size:14px;line-height:1.5}
-.lyb-pagina{max-width:1160px}
 .lyb-pagina *,.lyb-dueno *{box-sizing:border-box}
 .lyb-pagina .dashicons{flex:none}
-.lyb-tarjeta{margin:0;padding:24px;border:1px solid var(--ln2);border-radius:12px;background:var(--sup)}
-.lyb-tarjeta>h2,.lyb-tarjeta form>h2{margin:0 0 4px;padding:0;font-size:18px;line-height:1.3}
+.lyb-tarjeta{margin:0;padding:24px;border:1px solid var(--ln);border-radius:20px;background:var(--sup);box-shadow:var(--sombra)}
+.lyb-tarjeta>h2,.lyb-tarjeta form>h2{margin:0 0 4px;padding:0;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
 .lyb-para{margin:0 0 16px;color:var(--tx2);font-size:14px}
 .lyb-pagina>.lyb-tarjeta{margin-top:20px}
 .lyb-pagina .lyb-tarjeta>:last-child{margin-bottom:0}
 
-/* Cabecera con el color del negocio */
-.lyb-cabeza{margin-top:16px;padding:24px 28px;border-radius:12px;background:var(--lyb);color:var(--lyb-t)}
-.lyb-cabeza p{margin:0;font-size:14px}
-.lyb-cabeza h1{margin:0;padding:0;color:inherit;font-size:28px;font-weight:600;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+/* Pantalla completa: el menú de WordPress se esconde solo aquí */
+html:has(.lyb-app){padding-top:0!important}
+.lyb-app{background:#eef1f7 radial-gradient(60vw 620px at 12% -80px,var(--luz1),transparent) no-repeat;min-height:100vh}
+.lyb-app #wpwrap{background:radial-gradient(46vw 700px at 100% 560px,var(--luz2),transparent) no-repeat}
+.lyb-app :is(#wpadminbar,#adminmenumain,#wpfooter,#screen-meta-links,.update-nag){display:none}
+.lyb-app #wpbody{padding-top:0}.lyb-app .lyb-tarjeta:not(.lyb-indice) a:not([class]){color:var(--lyb-b)}
+.lyb-app #wpcontent{margin-left:0;padding-left:0}
+.lyb-app #wpbody-content{padding-bottom:40px}
+.lyb-app .lyb-pagina,.lyb-app .lyb-pagina :is(button,input,select,textarea,.button){font-family:"Lyb Inter",system-ui,sans-serif}
+.lyb-app .lyb-pagina{max-width:1360px;margin:0 auto;padding:20px 28px 0 112px}
+.lyb-riel{position:fixed;z-index:20;top:20px;bottom:20px;left:24px;display:flex;flex-direction:column;align-items:center;gap:6px;width:60px;padding:14px 0;border-radius:30px;background:linear-gradient(var(--riel1),var(--riel2) 45%);box-shadow:0 18px 40px -18px #0b1238b3;view-transition-name:lyb-riel}
+.lyb-marca{display:grid;place-items:center;width:36px;height:36px;margin-bottom:12px;color:#fff;font:italic 28px/1 "Lyb Serif",Georgia,serif}
+.lyb-riel hr{width:24px;margin:auto 0 6px;border:0;border-top:1px solid #ffffff2e}
+.lyb-riel a{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:22px;color:#c3cbee;text-decoration:none}
+.lyb-riel a:hover{background:#ffffff1a;color:#fff}
+.lyb-riel a[aria-current]{background:#fff;color:var(--riel1)}
+.lyb-riel a:focus-visible{outline:3px solid #8ea6ff;outline-offset:2px;box-shadow:none}
+.lyb-riel span{position:absolute;left:54px;padding:5px 10px;border-radius:8px;background:#0b1238;color:#fff;font-size:12px;white-space:nowrap;opacity:0;transform:translateX(-4px);pointer-events:none;transition:opacity .15s,transform .15s}
+.lyb-riel a:is(:hover,:focus-visible) span{opacity:1;transform:none}
+.lyb-barra{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;min-height:44px}
+.lyb-barra p{margin:0;font-size:13px}
+.lyb-miga{display:flex;gap:8px;align-items:center;min-height:38px;padding:0 16px;border-radius:19px;background:var(--sup);box-shadow:var(--sombra)}
+.lyb-miga b{color:var(--lyb-b);font-weight:600}.lyb-miga span::before{content:"›";margin-right:8px;color:var(--tx3)}
+.lyb-hoy{color:var(--tx2)}.lyb-hoy::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#17a05a}
+.lyb-aspecto{display:inline-flex;gap:2px;margin-left:auto;padding:3px;border-radius:19px;background:var(--sup);box-shadow:var(--sombra)}
+.lyb-pagina .lyb-aspecto button{min-height:32px;padding:2px 14px;border:0;border-radius:16px;background:none;color:var(--tx2);font-size:13px;line-height:1.4;cursor:pointer}
+.lyb-pagina .lyb-aspecto button:hover{background:var(--sua);color:var(--tx)}
+.lyb-pagina .lyb-aspecto button[aria-pressed=true]{background:var(--lyb);color:var(--lyb-t);font-weight:600}
+.lyb-pagina .lyb-aspecto button:focus-visible{outline:3px solid var(--lyb-b);outline-offset:2px;box-shadow:none}
+.lyb-yo{display:flex;gap:8px;align-items:center;font-weight:600}
+.lyb-yo b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--lyb);color:#fff}
+.lyb-cabeza{margin:26px 0 20px}
+.lyb-pagina .lyb-cabeza h1{margin:0;padding:0;color:var(--tx);font-size:clamp(30px,3.4vw,44px);font-weight:600;line-height:1.08;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:anywhere}
+.lyb-cabeza em{color:var(--lyb-b);font-family:"Lyb Serif",Georgia,serif;font-size:1.12em;font-weight:400;letter-spacing:-.01em}
+.lyb-cabeza p{margin:8px 0 0;color:var(--tx2);font-size:15px}
 
 /* Botones y campo para escribir */
 .lyb-dueno button{min-height:44px;padding:8px 14px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx);font:inherit;cursor:pointer}
@@ -30,25 +59,27 @@ body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2
 .lyb-dueno .lyb-escribir input{display:block;width:100%;min-height:44px;margin:4px 0 0;padding:8px 12px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx);font-size:16px;font-weight:400}
 .lyb-dueno .lyb-escribir button,.lyb-dueno .lyb-si{min-height:44px;background:var(--lyb);border-color:var(--lyb);color:var(--lyb-t);font-weight:600}
 .lyb-dueno .lyb-escribir button:hover,.lyb-dueno .lyb-si:hover{background:var(--lyb);filter:brightness(.9)}
-.lyb-cabeza .lyb-escribir{max-width:720px;margin:20px 0 0}
-.lyb-cabeza .lyb-escribir input{min-height:52px;padding:8px 16px;border-color:var(--sup);margin-top:6px}
-.lyb-dueno .lyb-cabeza .lyb-escribir button{min-height:52px;padding:8px 24px;border-color:var(--lyb-t);background:var(--lyb-t);color:var(--lyb)}
-.lyb-cabeza .lyb-escribir input:focus-visible,.lyb-dueno .lyb-cabeza button:focus-visible{outline:3px solid var(--lyb-t);outline-offset:3px;box-shadow:none}
-
-/* Asistente: orden del teléfono; en el computador se acomoda en dos columnas */
-.lyb-cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
-.lyb-numeros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.lyb-dueno .lyb-numeros button{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:16px 18px;border-color:var(--ln2);border-radius:12px;text-align:left}
-.lyb-dueno .lyb-numeros button:hover{border-color:var(--lyb-b);background:var(--sup)}
-/* La flecha dice que el número se puede apretar */
-.lyb-numeros button::after{content:"";position:absolute;top:22px;right:18px;width:7px;height:7px;border:solid var(--tx3);border-width:2px 2px 0 0;transform:rotate(45deg)}
-.lyb-numeros button:hover::after{border-color:var(--lyb-b)}
-.lyb-numeros .lyb-et{color:var(--tx2);font-size:13px}
-.lyb-numeros strong{font-size:26px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.lyb-numeros small{color:var(--tx2);font-size:13px}
+/* Mi negocio: números y gráficos a la izquierda, asistente a la derecha */
+.lyb-cuerpo{display:flex;flex-direction:column;gap:20px}
+.lyb-izq,.lyb-der{display:contents}
+.lyb-numeros{order:-3;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lyb-respuesta{order:-2}.lyb-rapida{order:-1}
+.lyb-dueno .lyb-numeros button{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:16px 18px;border-color:var(--ln);border-radius:20px;box-shadow:var(--sombra);text-align:left;transition:transform .18s}
+.lyb-dueno .lyb-numeros button:hover{border-color:var(--lyb-b);background:var(--sup);transform:translateY(-3px)}
+.lyb-numeros .lyb-et{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:14px;font-weight:500}
+.lyb-et .dashicons{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sua);color:var(--lyb-b);font-size:18px}
+.lyb-numeros strong{max-width:100%;font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lyb-numeros small{margin-top:4px;color:var(--tx2);font-size:13px}
+.lyb-ojo .lyb-et .dashicons{background:var(--ojo-f);color:var(--ojo)}.lyb-mal .lyb-et .dashicons{background:var(--mal-f);color:var(--mal)}
 .lyb-numeros .lyb-ojo strong{color:var(--ojo)}
 .lyb-numeros .lyb-mal strong{color:var(--mal)}
 .lyb-dueno .lyb-numeros button[aria-pressed=true]{border-color:var(--lyb-b);background:var(--sup);color:var(--tx);box-shadow:inset 0 0 0 1px var(--lyb-b)}
+/* La tarjeta del asistente es azul noche también en el aspecto claro */
+.lyb-app .lyb-respuesta{--sup:#0f1a4d;--sua:#1c2968;--ln:#2a3879;--ln2:#33428a;--bor:#7d8cd0;--tx:#f3f5ff;--tx2:#bcc6ee;--tx3:#a3aedd;--lyb-b:var(--claro);border-color:var(--n1);background:var(--n2) linear-gradient(170deg,var(--n1),var(--n2) 60%);color:var(--tx);color-scheme:dark}
+.lyb-vivo{margin:0 0 14px;font-size:17px;font-weight:600}.lyb-vivo::before{content:"";display:inline-block;width:8px;height:8px;margin:0 10px 1px 0;border-radius:50%;background:#3ddc8b}
+.lyb-app .lyb-respuesta .lyb-escribir{flex-wrap:wrap}
+.lyb-app .lyb-respuesta .lyb-escribir label{flex:1 1 200px;font-size:13px;font-weight:500}
+.lyb-app .lyb-respuesta a{color:var(--lyb-b)}.lyb-app .lyb-respuesta h3{color:inherit}
 
 .lyb-grupos{padding:8px}
 .lyb-grupos details+details{border-top:1px solid var(--ln)}
@@ -157,26 +188,20 @@ body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2
 .lyb-dia b{display:block;font-size:22px;line-height:1.1}
 .lyb-vacio{display:flex;gap:10px;align-items:center;margin:16px 0 0;color:var(--tx2)}
 
-@media(min-width:600px){.lyb-numeros{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:760px){.lyb-numeros{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:600px) and (max-width:959px){.lyb-indice{flex-wrap:wrap}}
 @media(min-width:960px){
-.lyb-cuerpo{grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;align-items:start}
-.lyb-numeros{grid-area:1/1/2/3}
-.lyb-tablero{grid-area:2/1/3/3;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.lyb-grupos{grid-area:3/1/6/2}
-.lyb-respuesta{grid-area:3/2;min-height:300px}
-.lyb-rapida{grid-area:4/2}
-.lyb-bajar{grid-area:5/2}
 .lyb-dos{grid-template-columns:240px minmax(0,1fr);align-items:start}
-.lyb-indice{position:sticky;top:52px;flex-direction:column;overflow:visible}
+.lyb-indice{position:sticky;top:20px;flex-direction:column;overflow:visible}
 }
-@media(max-width:959px){
-/* Al entrar, primero los números; con una respuesta en pantalla, ella va primero. */
-.lyb-cuerpo:has(.lyb-guia) .lyb-numeros{order:-3}.lyb-cuerpo:has(.lyb-guia) .lyb-rapida{order:-2}.lyb-cuerpo:has(.lyb-guia) .lyb-tablero{order:-1}
+@media(min-width:1180px){
+.lyb-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 372px;align-items:start}
+.lyb-izq,.lyb-der{display:grid;gap:20px;min-width:0}
+.lyb-numeros,.lyb-respuesta,.lyb-rapida{order:0}
 }
 @media(max-width:782px){
 .lyb-guardar{padding:10px 18px}
-.lyb-cabeza{padding:20px}.lyb-cabeza h1{font-size:24px}.lyb-tarjeta{padding:18px}.lyb-grupos,.lyb-indice{padding:8px}
+.lyb-tarjeta{padding:18px}.lyb-grupos,.lyb-indice{padding:8px}
 .lyb-ajustes .form-table th{width:auto;padding:16px 0 0}.lyb-ajustes .form-table td{padding:6px 0 16px}
 }
 @media(max-width:600px){
@@ -193,7 +218,7 @@ body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2
 #registro tbody td:nth-child(2){grid-row:1;grid-column:1/3;color:var(--tx);font-weight:600}
 #registro tbody td:nth-child(4){grid-column:1/3;margin-top:4px}
 }
-@media(max-width:400px){.lyb-dueno .lyb-cabeza .lyb-escribir button{padding:8px 16px}.lyb-numeros strong{font-size:22px}}
+@media(max-width:400px){.lyb-numeros strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.lyb-ajustes input[type=checkbox],.lyb-ajustes input[type=checkbox]::before{transition:none!important}}
 /* Servicios y preguntas en casillas */
 .lyb-filas [hidden],.lyb-ajustes textarea[hidden]{display:none!important}
@@ -218,27 +243,53 @@ body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2
 .lyb-cuenta{position:absolute;top:8px;right:8px;min-width:26px;box-sizing:border-box;padding:0 6px;border-radius:13px;background:var(--lyb);color:var(--lyb-t);font-size:14px;line-height:26px;text-align:center}.lyb-cuenta:empty{display:none}
 .lyb-cobrar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.lyb-cobrar[hidden]{display:none}
 .lyb-cobrar select{min-height:44px;margin-left:6px;border-radius:8px}
-/* Tablero: ventas por día y ganancia del mes */
-.lyb-tablero{display:grid;gap:20px}.lyb-tablero[hidden]{display:none}
-.lyb-tablero h2{margin:0;font-size:14px;font-weight:600;color:var(--tx2)}
-.lyb-tablero .lyb-total{margin:2px 0 0;font-size:28px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* Tablero: ventas por día, ganancia del mes y lo más vendido */
+.lyb-tablero{display:grid;gap:20px}.lyb-tablero[hidden],.lyb-top[hidden]{display:none}
+@media(min-width:760px){.lyb-tablero{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.lyb-top{grid-column:1/3}}
+.lyb-tablero h2{margin:0}
+.lyb-tablero .lyb-total{margin:8px 0 0;font-size:30px;font-weight:600;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .lyb-ganas{display:flex;flex-direction:column;align-items:flex-start}
-.lyb-ganas p{margin:6px 0 0}.lyb-ganas .lyb-falta{color:var(--ojo)}.lyb-ganas p:empty{display:none}
-.lyb-pagina .lyb-ganas .button{margin-top:auto;min-height:44px;padding:6px 16px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx)}
-.lyb-tablero .lyb-antes{margin:2px 0 8px;color:var(--tx2);font-size:13px}.lyb-tablero .lyb-antes:empty{display:none}
-.lyb-pierde .lyb-total{color:var(--mal)}
+.lyb-ganas>p{margin:8px 0 0}.lyb-ganas .lyb-falta{color:var(--ojo)}.lyb-ganas p:empty{display:none}
+.lyb-pagina .lyb-ganas .button{margin-top:auto;min-height:44px;padding:8px 18px;border:1px solid var(--bor);border-radius:22px;background:var(--sup);color:var(--tx);line-height:26px}
+.lyb-ganas .lyb-antes{margin-bottom:14px}
+.lyb-tablero .lyb-antes{color:var(--tx2);font-size:13px}.lyb-ventas .lyb-antes{margin:4px 0 0}.lyb-tablero .lyb-antes:empty{display:none}
+.lyb-antes b{display:inline-block;margin-right:4px;padding:1px 9px;border-radius:10px;font-weight:600}
+.lyb-alza{background:var(--bien-f);color:var(--bien)}.lyb-baja{background:var(--mal-f);color:var(--mal)}
+.lyb-medidor{position:relative;display:grid;align-content:center;justify-items:center;align-self:center;width:200px;max-width:100%;aspect-ratio:1;margin:12px 0 4px;text-align:center}
+.lyb-medidor svg{position:absolute;inset:0;width:100%;height:100%}
+.lyb-medidor path{stroke:var(--ln2);stroke-width:5;stroke-linecap:round}.lyb-medidor .lyb-va{stroke:var(--lyb-b)}
+.lyb-tablero .lyb-medidor .lyb-total{max-width:136px;margin:0;font-size:22px}
+.lyb-margen{margin:2px 0 0;color:var(--tx2);font-size:13px}
+.lyb-pierde .lyb-total{color:var(--mal)}.lyb-pierde .lyb-medidor .lyb-va{stroke:var(--mal)}
 .lyb-ganas dl{width:100%;margin:8px 0 0}.lyb-ganas dl:empty{display:none}
 .lyb-ganas dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--ln)}
 .lyb-ganas dt{color:var(--tx2)}.lyb-ganas dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.lyb-barras{min-height:176px}
-.lyb-barras .lyb-dice{margin:0 0 8px;color:var(--tx2);font-size:14px;font-variant-numeric:tabular-nums}
-.lyb-barras ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
+.lyb-leyenda{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;color:var(--tx2);font-size:13px}
+.lyb-leyenda span::before{content:"";display:inline-block;width:14px;height:3px;margin:0 7px 3px 0;border-radius:2px;background:var(--lyb-b)}.lyb-leyenda span+span::before{background:var(--previa)}
+.lyb-barras{--alto:200px;position:relative;display:flex;flex:1;flex-direction:column;min-height:calc(var(--alto) + 60px);margin-top:6px}.lyb-ventas{display:flex;flex-direction:column}
+@media(min-width:760px){.lyb-barras{--alto:290px}}
+.lyb-barras .lyb-dice{margin:0 0 14px;color:var(--tx);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.lyb-barras .lyb-nada{margin:auto;max-width:30ch;color:var(--tx2);text-align:center}.lyb-leyenda[hidden]{display:none}
+.lyb-eje{position:absolute;right:0;bottom:24px;left:0;display:flex;flex-direction:column;justify-content:space-between;height:var(--alto);color:var(--tx3);font-size:12px;line-height:0;pointer-events:none}
+.lyb-eje span{height:0;border-top:1px dashed var(--ln2);line-height:20px;font-variant-numeric:tabular-nums}
+.lyb-eje svg{position:absolute;top:0;right:0;left:58px;width:calc(100% - 58px);height:100%;overflow:visible}
+.lyb-eje path{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lyb-linea{stroke:var(--lyb-b)}.lyb-previa{stroke:var(--previa)}.lyb-eje .lyb-area{fill:var(--lyb-b);opacity:.1;stroke:none}
+.lyb-barras ul{display:flex;margin:auto 0 0 58px;padding:0;list-style:none}
 .lyb-barras li{flex:1;min-width:0;margin:0;text-align:center}
-/* Se toca toda la columna, no solo la barra */
-.lyb-dueno .lyb-barras button{display:flex;align-items:flex-end;justify-content:center;width:100%;height:120px;min-height:0;padding:0;border:0;border-bottom:1px solid var(--ln2);border-radius:4px 4px 0 0;background:none}
-.lyb-barras button span{display:block;width:min(100%,24px);border-radius:4px 4px 0 0;background:var(--lyb-b)}
-.lyb-dueno .lyb-barras button:hover,.lyb-dueno .lyb-barras button:focus{background:var(--sua)}
-.lyb-barras small{display:block;margin-top:4px;color:var(--tx2);font-size:12px;font-variant-numeric:tabular-nums}
+/* Se toca toda la columna, no solo el punto */
+.lyb-dueno .lyb-barras button{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:var(--alto);min-height:0;padding:0;border:0;border-radius:8px;background:none}
+.lyb-barras button span{display:none;width:min(72%,30px);border-radius:8px;background:var(--lyb-b)}
+.lyb-barras button i{position:absolute;left:50%;width:9px;height:9px;margin:0 0 -4.5px -4.5px;border:2px solid var(--lyb-b);border-radius:50%;background:var(--sup)}
+.lyb-dueno .lyb-barras button:is(:hover,:focus){background:color-mix(in srgb,var(--lyb-b) 9%,transparent)}.lyb-barras button:is(:hover,:focus) i{background:var(--lyb-b)}
+.lyb-barras small{display:block;height:24px;line-height:28px;overflow:hidden;color:var(--tx2);font-size:12px;font-variant-numeric:tabular-nums}
+.lyb-top ol{display:grid;gap:16px 32px;margin:16px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.lyb-top ol{grid-template-columns:1fr 1fr}}
+.lyb-top li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0}
+.lyb-top span{font-weight:500;overflow-wrap:anywhere}.lyb-top b{font-weight:600;font-variant-numeric:tabular-nums}
+.lyb-top i{grid-column:1/3;height:6px;margin:4px 0 2px;border-radius:3px;background:var(--sua);overflow:hidden}
+.lyb-top i::before{content:"";display:block;height:100%;border-radius:3px;background:var(--lyb-b);transform:scaleX(var(--v));transform-origin:0}
+.lyb-top small{color:var(--tx2);font-size:13px}
 /* Costos y ganancia */
 .lyb-filtro{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:0 0 16px}
 .lyb-filtro label{font-weight:600}.lyb-filtro label input[type=text]{display:block;width:260px;max-width:100%;margin-top:4px}
@@ -260,29 +311,29 @@ body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2
 .lyb-costos input{scroll-margin:70px 0 100px}
 .lyb-costos .lyb-paginas{margin:16px 0 0}
 @media(max-width:782px){.lyb-costos .lyb-guardar{margin:0 -18px}}
-/* Selector de aspecto */
-.lyb-cabeza{position:relative}
-.lyb-aspecto{display:inline-flex;gap:2px;margin:12px 0 0;padding:3px;border:1px solid;border-radius:10px}
-.lyb-pagina .lyb-aspecto button{min-height:36px;padding:4px 14px;border:0;border-radius:7px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
-.lyb-pagina .lyb-aspecto button:hover{background:none;text-decoration:underline}
-.lyb-pagina .lyb-aspecto button[aria-pressed=true]{background:var(--lyb-t);color:var(--lyb);font-weight:600}
-.lyb-pagina .lyb-aspecto button:focus-visible{outline:3px solid var(--lyb-t);outline-offset:2px;box-shadow:none}
-@media(min-width:783px){.lyb-aspecto{position:absolute;top:24px;right:28px;margin:0}.lyb-cabeza h1{padding-right:260px}}
-@media(max-width:782px){.lyb-pagina .lyb-aspecto button{min-height:44px}}
 /* Oscuro y neón: los mismos dibujos con otros colores. Solo en nuestras pantallas. */
-.lyb-noche{--sup:#1b1f24;--sua:#262b32;--ln:#2f353d;--ln2:#3a424c;--bor:#77818d;--tx:#eef1f4;--tx2:#b3bcc6;--tx3:#98a2ad;--mal:#ff9a94;--mal-f:#4a1f20;--ojo:#ffc46b;--bien:#7fe0a0;--bien-f:#17402a;background:#121519}
-.lyb-neon{--sup:#0d1014;--sua:#181d24;--ln:#232a33;--ln2:#303944;--tx:#f4f7fa;background:#050608}
-.lyb-noche .lyb-pagina,.lyb-noche .lyb-dueno{--lyb-b:#eef1f4;color-scheme:dark}
-@supports(color:oklch(from red max(l,.5) c h)){
-.lyb-noche .lyb-pagina,.lyb-noche .lyb-dueno{--lyb-b:oklch(from var(--lyb) max(l,.76) c h)}
-.lyb-neon .lyb-pagina,.lyb-neon .lyb-dueno{--lyb-b:oklch(from var(--lyb-tono) .86 .2 h)}
-/* En neón los botones y lo elegido usan el tono encendido, con letra negra. La cabecera queda negra con su línea de color. */
-.lyb-neon .lyb-pagina .lyb-cabeza{border:1px solid var(--lyb-b);background:#0d1014;color:#f4f7fa}
-.lyb-neon .lyb-cabeza h1{color:var(--lyb-b)}
-.lyb-neon .lyb-pagina>*,.lyb-neon .lyb-dueno>*{--lyb:var(--lyb-b);--lyb-t:#06080a}
-.lyb-neon .lyb-pagina .lyb-cabeza .lyb-escribir button,.lyb-neon .lyb-pagina .lyb-aspecto button[aria-pressed=true]{border-color:var(--lyb-b);background:var(--lyb-b);color:#06080a}
-.lyb-neon .lyb-pagina .lyb-cabeza :focus-visible{outline-color:#f4f7fa}
-}
+.lyb-noche{--sup:#16181d;--sua:#22252c;--ln:#292d35;--ln2:#353a44;--bor:#737b89;--tx:#f2f4f7;--tx2:#b4bac5;--tx3:#979eab;--mal:#ff9a94;--mal-f:#46191c;--ojo:#ffbe6b;--ojo-f:#43290c;--bien:#6fe39f;--bien-f:#0f3a22;--lyb:#3c5bff;--lyb-b:#9db0ff;--previa:#ff8492;--sombra:none;color-scheme:dark}
+.lyb-app.lyb-noche,.lyb-app.lyb-noche #wpwrap{background:#0b0c0f}
+.lyb-neon{--b1:#8a2be8;--sup:#0e0f12;--sua:#1b1d22;--ln:#24272e;--ln2:#30343d;--lyb:#2f4bff;--lyb-b:#45c8ff}
+.lyb-app.lyb-neon,.lyb-app.lyb-neon #wpwrap{background:#050506}
+.lyb-app.lyb-noche .lyb-respuesta{--sup:#101216;--sua:#262a32;--ln:#2d323b;--ln2:#3a404b;--bor:#737b89;--tx:#f2f4f7;--tx2:#b4bac5;--tx3:#979eab;--lyb-b:var(--claro);border-color:var(--ln2);background:#191c22}
+.lyb-app.lyb-neon .lyb-respuesta{background:#121419}
+.lyb-noche .lyb-riel{border:1px solid var(--ln);background:#101115;box-shadow:none}
+.lyb-noche .lyb-riel a{color:var(--tx2)}.lyb-noche .lyb-riel a:hover{color:var(--tx)}
+.lyb-noche .lyb-riel a[aria-current]{background:#2a2d35;color:#fff}.lyb-noche .lyb-riel a[aria-current] .dashicons{color:var(--lyb-b)}
+.lyb-noche :is(.lyb-miga,.lyb-aspecto){border:1px solid var(--ln)}
+/* Barras en vez de línea, con los 14 días anteriores en rojo encima */
+.lyb-noche .lyb-barras button span{display:block}.lyb-noche .lyb-barras button i,.lyb-noche :is(.lyb-linea,.lyb-area){display:none}
+.lyb-noche .lyb-eje svg{z-index:1}
+/* Neón: la luz asoma entre las tarjetas de números, y el botón principal lleva degradado */
+.lyb-neon .lyb-numeros{padding:14px;border-radius:28px;background:linear-gradient(90deg,var(--g1),var(--g2) 38%,var(--g3) 52%,var(--g2) 68%,var(--g1));box-shadow:0 0 44px -6px var(--brillo)}
+.lyb-dueno.lyb-completo .lyb-numeros button{border-color:transparent}
+.lyb-neon .lyb-dueno .lyb-numeros button{background:#0e0f12f5}
+.lyb-neon .lyb-barras button span{background:linear-gradient(var(--g3),var(--g1));box-shadow:0 0 16px -3px var(--brillo)}
+.lyb-neon .lyb-medidor svg{filter:drop-shadow(0 0 3px var(--brillo))}.lyb-neon .lyb-top i::before{box-shadow:0 0 8px var(--brillo)}
+.lyb-neon .lyb-top i{overflow:visible}
+.lyb-neon .lyb-pagina :is(.lyb-escribir button,.lyb-si,.lyb-guardar .button){border-color:transparent;background:linear-gradient(100deg,var(--b1),var(--lyb) 60%);color:#fff;box-shadow:0 0 26px -6px var(--brillo)}
+.lyb-neon .lyb-cabeza em{text-shadow:0 0 26px var(--brillo)}
 .lyb-noche #wpfooter,.lyb-noche .lyb-pagina>h2{color:var(--tx2)}
 .lyb-noche .lyb-pagina :is(h1,h2,h3,h4,label,th){color:inherit}
 .lyb-noche .lyb-tablero h2,.lyb-noche .lyb-corte h3{color:var(--tx2)!important}
@@ -295,3 +346,63 @@ body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2
 .lyb-noche .lyb-pagina .widefat>tbody>:nth-child(odd){background:var(--sua)}
 .lyb-noche .lyb-pagina :is(.description,.form-table td p,code){color:var(--tx2)}.lyb-noche .lyb-pagina code{background:var(--sua)}
 .lyb-noche .lyb-costos input[type=checkbox]{border-color:var(--bor);background:var(--sua)}
+
+/* Color elegido: --h es el tono y de ahí sale todo lo demás, con la misma claridad para que siempre se lea. Sin oklch queda el azul. */
+.lyb-c-azul{--h:266;--h2:300}.lyb-c-celeste{--h:232;--h2:266}.lyb-c-morado{--h:298;--h2:340}.lyb-c-rosado{--h:358;--h2:310}.lyb-c-naranjo{--h:48;--h2:15}.lyb-c-verde{--h:156;--h2:200}
+@supports(color:oklch(.5 .1 200)){
+.lyb-app{--luz1:oklch(.88 .075 var(--h));--luz2:oklch(.9 .06 var(--h2));--riel1:oklch(.37 .13 var(--h));--riel2:oklch(.2 .07 var(--h));--n1:oklch(.32 .11 var(--h));--n2:oklch(.2 .07 var(--h));--lyb:oklch(.48 .2 var(--h));--lyb-b:oklch(.52 .2 var(--h));--previa:oklch(.66 .13 var(--h2));--claro:oklch(.82 .1 var(--h));--sua:oklch(.957 .013 var(--h));--ln:oklch(.925 .014 var(--h));--ln2:oklch(.89 .02 var(--h));--g1:oklch(.55 .23 var(--h));--g2:oklch(.76 .16 var(--h));--g3:oklch(.87 .11 var(--h));--brillo:oklch(.66 .2 var(--h)/.65)}
+.lyb-app:not(.lyb-noche) .lyb-respuesta{--sup:oklch(.27 .09 var(--h));--sua:oklch(.34 .09 var(--h));--ln:oklch(.38 .08 var(--h));--ln2:oklch(.42 .09 var(--h));--bor:oklch(.67 .08 var(--h));--tx2:oklch(.85 .04 var(--h));--tx3:oklch(.78 .05 var(--h))}
+.lyb-app.lyb-noche{--sua:#22252c;--ln:#292d35;--ln2:#353a44;--lyb:oklch(.52 .19 var(--h));--lyb-b:oklch(.79 .11 var(--h));--previa:#ff8492}
+.lyb-app.lyb-neon{--sua:#1b1d22;--ln:#24272e;--ln2:#30343d;--lyb:oklch(.5 .22 var(--h));--b1:oklch(.47 .22 var(--h2));--lyb-b:oklch(.82 .15 var(--h))}
+/* Con el panel rosado o naranjo, la línea de los días anteriores se ve celeste para no confundirse */
+.lyb-noche:is(.lyb-c-rosado,.lyb-c-naranjo){--previa:oklch(.8 .12 230)!important}.lyb-neon:is(.lyb-c-rosado,.lyb-c-naranjo){--linea:oklch(.8 .14 230)}
+}
+.lyb-neon .lyb-previa{stroke:var(--linea,#ff6b7f)}.lyb-neon .lyb-leyenda span+span::before{background:var(--linea,#ff6b7f)}
+.lyb-colores{display:inline-flex;margin-left:auto;padding:0 6px;border-radius:19px;background:var(--sup);box-shadow:var(--sombra)}.lyb-colores+.lyb-aspecto{margin-left:0}
+.lyb-pagina .lyb-colores button{display:grid;place-items:center;width:28px;min-height:38px;padding:0;border:0;border-radius:14px;background:none;cursor:pointer}
+.lyb-colores button::before{content:"";width:16px;height:16px;border-radius:50%;background:#2f55e0;background:oklch(.62 .2 var(--h));transition:transform .15s}
+.lyb-colores button:hover::before{transform:scale(1.2)}
+.lyb-pagina .lyb-colores button[aria-pressed=true]{background:none}.lyb-colores button[aria-pressed=true]::before{box-shadow:0 0 0 2px var(--sup),0 0 0 4px var(--tx)}
+.lyb-pagina .lyb-colores button:focus-visible{outline:3px solid var(--lyb-b);outline-offset:-2px;box-shadow:none}
+.lyb-noche .lyb-colores{border:1px solid var(--ln)}
+
+/* Entrada: una vez, solo transparencia y movimiento. Nada queda andando solo. */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.lyb-app :is(.lyb-cabeza h1,.lyb-cabeza p,.lyb-numeros button,.lyb-tarjeta){animation:lyb-entra .5s cubic-bezier(.2,.7,.2,1) backwards}
+.lyb-app .lyb-cabeza p,.lyb-app .lyb-numeros button:nth-child(1){animation-delay:.05s}
+.lyb-app .lyb-numeros button:nth-child(2){animation-delay:.1s}.lyb-app .lyb-numeros button:nth-child(3){animation-delay:.15s}.lyb-app .lyb-numeros button:nth-child(4){animation-delay:.2s}
+.lyb-app .lyb-respuesta{animation-delay:.12s}.lyb-app :is(.lyb-tablero,.lyb-rapida,.lyb-grupos,.lyb-bajar) .lyb-tarjeta,.lyb-app :is(.lyb-rapida,.lyb-grupos){animation-delay:.2s}
+.lyb-barras button span{transform-origin:bottom;animation:lyb-crece .5s calc(var(--i)*28ms) cubic-bezier(.2,.8,.2,1) backwards}
+.lyb-eje svg{transform-origin:bottom;animation:lyb-crece .6s cubic-bezier(.2,.8,.2,1) backwards}
+.lyb-barras button i{animation:lyb-asoma .25s calc(.35s + var(--i)*22ms) backwards}
+.lyb-medidor svg{animation:lyb-gira .8s cubic-bezier(.2,.8,.2,1) backwards}
+.lyb-top i::before{animation:lyb-llena .7s cubic-bezier(.2,.8,.2,1) backwards}
+.lyb-ya .lyb-top i::before,.lyb-ya :is(.lyb-barras *,.lyb-medidor svg){animation-duration:.01s;animation-delay:0s}
+.lyb-resp>*{animation:lyb-entra .25s backwards}
+}
+@keyframes lyb-entra{from{opacity:0;transform:translateY(12px)}}
+@keyframes lyb-crece{from{transform:scaleY(0)}}
+@keyframes lyb-gira{from{opacity:0;transform:rotate(-70deg) scale(.92)}}
+@keyframes lyb-asoma{from{opacity:0}}
+@keyframes lyb-llena{from{transform:scaleX(0)}}
+/* Teléfono: el menú baja y queda a mano del pulgar */
+@media(max-width:782px){
+.lyb-app .lyb-pagina{margin:0;padding:12px 14px 84px}
+.lyb-riel{top:auto;right:12px;bottom:12px;left:12px;flex-direction:row;justify-content:space-around;gap:0;width:auto;padding:6px 8px}
+.lyb-riel :is(.lyb-marca,hr),.lyb-marca,.lyb-riel hr{display:none}
+.lyb-riel a:is(:hover,:focus-visible) span,.lyb-riel span{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);opacity:1}
+.lyb-hoy,.lyb-yo{display:none}
+.lyb-pagina .lyb-aspecto button{min-height:44px;border-radius:22px;padding:2px 11px}.lyb-aspecto{border-radius:26px}
+.lyb-barra{justify-content:space-between}.lyb-colores{order:3;flex:1;justify-content:space-between}.lyb-pagina .lyb-colores button{width:44px;min-height:44px}.lyb-miga{padding:0 12px}.lyb-miga span{display:none}.lyb-cabeza{margin:18px 0 16px}
+.lyb-guardar{bottom:80px}
+.lyb-dueno .lyb-numeros button{padding:14px}
+}
+@media(min-width:1180px){
+/* En oscuro y neón el menú lleva los nombres a la vista */
+.lyb-app.lyb-noche .lyb-pagina{max-width:1500px;padding-left:244px}
+.lyb-noche .lyb-riel{align-items:stretch;width:200px;padding:16px 12px;border-radius:22px}
+.lyb-noche .lyb-riel a{display:flex;gap:12px;width:auto;padding:0 14px;border-radius:12px}
+.lyb-noche .lyb-riel span,.lyb-noche .lyb-riel a:hover span{position:static;padding:0;background:none;color:inherit;font-size:14px;font-weight:500;opacity:1;transform:none}
+.lyb-noche .lyb-riel hr{width:auto}
+}

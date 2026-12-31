@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T08:34:00+00:00",
+    "fecha": "2026-12-31T15:43:13+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -127,6 +127,21 @@
                 "error": ""
             },
             {
+                "caso": "celular: el menú lleva a cada pantalla y vuelve a WordPress",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: seis colores en tres aspectos, y todo se lee",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: nada queda animándose, y sin movimiento si la persona lo pidió",
+                "ok": true,
+                "error": ""
+            },
+            {
                 "caso": "computador: doble toque a 30 ms no anula la venta",
                 "ok": true,
                 "error": ""
@@ -243,6 +258,21 @@
             },
             {
                 "caso": "computador: lynoiz-bots cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: el menú lleva a cada pantalla y vuelve a WordPress",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: seis colores en tres aspectos, y todo se lee",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: nada queda animándose, y sin movimiento si la persona lo pidió",
                 "ok": true,
                 "error": ""
             },

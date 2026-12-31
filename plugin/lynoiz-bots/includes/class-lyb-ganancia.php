@@ -31,7 +31,7 @@ class LYB_Ganancia {
         add_action('admin_post_lyb_costos', [__CLASS__, 'guardar']);
         add_action('rest_api_init', function () {
             register_rest_route('lyb/v1', '/dueno/tablero', ['methods' => 'GET', 'permission_callback' => ['LYB_Bot_Dueno', 'puede'], 'callback' => function () {
-                $r = rest_ensure_response(self::tablero());
+                $r = rest_ensure_response(LYB_Bot_Dueno::recordar('tablero', self::tablero()));
                 $r->header('Cache-Control', 'no-store, private');
                 return $r;
             }]);
@@ -71,6 +71,7 @@ class LYB_Ganancia {
             return null;
         }
         $r = ['vendido' => 0.0, 'costo' => 0.0, 'faltan' => [], 'falta_monto' => 0.0, 'con_hoy' => false, 'productos' => [], 'v' => $v];
+        LYB_Informes::juntar(array_keys(array_filter($v['productos'], function ($x, $k) { return is_int($k) && $x['sin_costo'] > 0; }, ARRAY_FILTER_USE_BOTH)));
         foreach ($v['productos'] as $k => $x) {
             $costo = $x['costo'];
             $neto = $x['neto'];
@@ -152,15 +153,21 @@ class LYB_Ganancia {
             $d = $hoy->modify("-$i days");
             [$total, $n] = $v['dias'][$d->format('Y-m-d')] ?? [0, 0];
             $suma += $total;
-            $dias[] = ['dia' => $d->format('j'), 'nombre' => ucfirst(preg_replace('/ a las .*$/', '', LYB_Agenda::fecha($d->getTimestamp()))), 'monto' => max(0, (float) $total), 'dato' => LYB_Informes::plata($total), 'nota' => $n . ($n === 1 ? ' pedido' : ' pedidos')];
+            $dias[] = ['dia' => $d->format('j'), 'nombre' => ucfirst(preg_replace('/ a las .*$/', '', LYB_Agenda::fecha($d->getTimestamp()))), 'monto' => max(0, (float) $total), 'previo' => max(0, (float) ($v['dias'][$hoy->modify('-' . ($i + 14) . ' days')->format('Y-m-d')][0] ?? 0)), 'dato' => LYB_Informes::plata($total), 'nota' => $n . ($n === 1 ? ' pedido' : ' pedidos')];
         }
         $g = self::calcular($hoy->modify('first day of this month')->getTimestamp(), time() + 1);
         $n = $g ? count($g['faltan']) : 0;
-        return ['dias' => $dias, 'total' => LYB_Informes::plata($suma), 'antes' => $v['total'] - $suma > 0 ? 'Los 14 días anteriores: ' . LYB_Informes::plata($v['total'] - $suma) : '', 'ganancia' => $g ? [
+        $antes = $v['total'] - $suma;
+        $top = $v['cuadra'] ? array_filter($v['productos'], function ($p, $id) { return is_int($id) && $p['cantidad'] > 0; }, ARRAY_FILTER_USE_BOTH) : [];
+        $todas = array_sum(array_column($top, 'cantidad'));
+        uasort($top, function ($a, $b) { return $b['cantidad'] <=> $a['cantidad']; });
+        $top = array_map(function ($p) use ($todas) { return ['nombre' => $p['nombre'], 'cantidad' => $p['cantidad'], 'parte' => (int) round($p['cantidad'] / $todas * 100)]; }, array_values(array_slice($top, 0, 5, true)));
+        return ['top' => $top, 'cambio' => $v['cuadra'] && $antes > 0 ? (int) round(($suma - $antes) / $antes * 100) : null, 'dias' => $dias, 'total' => LYB_Informes::plata($suma), 'antes' => $v['total'] - $suma > 0 ? 'Los 14 días anteriores: ' . LYB_Informes::plata($v['total'] - $suma) : '', 'ganancia' => $g ? [
             'titulo' => $g['productos'] && $g['gana'] < 0 ? 'Pérdida de este mes' : 'Ganancia de este mes',
             'dato' => $g['productos'] ? LYB_Informes::plata(abs($g['gana'])) : '',
             'filas' => $g['productos'] ? [['Vendiste', LYB_Informes::plata($g['vendido'])], ['Te costó', LYB_Informes::plata($g['costo'])], ['Margen', self::margen($g['gana'], $g['vendido'])]] : [],
             'mal' => $g['productos'] && $g['gana'] < 0,
+            'parte' => $g['productos'] && $g['vendido'] > 0 ? max(-1, min(1, round($g['gana'] / $g['vendido'], 3))) : 0,
             'falta' => $n ? ($n === 1 ? 'No cuenta 1 producto vendido: falta su costo.' : "No cuenta $n productos vendidos: faltan sus costos.") : ($g['v']['productos'] ? '' : 'Este mes todavía no hay ventas.'),
         ] : null];
     }
@@ -202,10 +209,8 @@ class LYB_Ganancia {
         $solo = !empty($_GET['faltan']);
         $pagina = isset($_GET['p']) && is_scalar($_GET['p']) ? max(1, absint($_GET['p'])) : 1;
         [$ids, $paginas] = self::lista($busca, $pagina, $solo);
-        $a = LYB_Ajustes::todo();
-        echo '<div class="wrap lyb-pagina" style="' . esc_attr(LYB_Tema_Panel::colores()) . '"><header class="lyb-cabeza"><p>' . esc_html($a['nombre']) . '</p><h1>Costos y ganancia</h1>';
-        LYB_Tema_Panel::elegir();
-        echo '</header><hr class="wp-header-end">';
+        echo '<div class="wrap lyb-pagina">';
+        LYB_Tema_Panel::cabeza('lyb-costos', 'Costos y', 'ganancia', 'Con esto el bot sabe cuánto ganas, no solo cuánto vendes.');
         $malos = get_transient('lyb_costos_' . get_current_user_id());
         if (isset($_GET['listo'])) {
             delete_transient('lyb_costos_' . get_current_user_id());
@@ -223,6 +228,7 @@ class LYB_Ganancia {
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="lyb_costos"><input type="hidden" name="vuelve" value="' . esc_attr(http_build_query(array_filter(['s' => $busca, 'faltan' => $solo ? 1 : 0, 'p' => $pagina > 1 ? $pagina : 0]))) . '">';
         wp_nonce_field('lyb_costos');
         echo '<ul>';
+        LYB_Informes::juntar($ids);
         foreach ($ids as $id) {
             if (!($p = wc_get_product($id)) || !self::editable($p)) {
                 continue;
