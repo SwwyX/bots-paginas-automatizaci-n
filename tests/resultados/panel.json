@@ -1,0 +1,126 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T02:29:32+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Panel del dueño en navegador real": [
+            {
+                "caso": "celular: doble toque a 30 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: doble toque a 120 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: doble toque a 250 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: doble toque a 400 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: doble toque a 700 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: doble toque al cambiar un precio no lo deshace",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: Deshacer sigue funcionando con calma",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: los botones responden después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: lyb-asistente cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: lyb-agenda cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: lynoiz-bots cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: doble toque a 30 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: doble toque a 120 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: doble toque a 250 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: doble toque a 400 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: doble toque a 700 ms no anula la venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: doble toque al cambiar un precio no lo deshace",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: Deshacer sigue funcionando con calma",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: los botones responden después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: lyb-asistente cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: lyb-agenda cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: lynoiz-bots cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "las ventas quedaron anotadas, ni una más ni una menos",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

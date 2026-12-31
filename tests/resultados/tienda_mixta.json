@@ -1,0 +1,738 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T02:45:43+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Tienda mixta: el cliente pregunta por categoría": [
+            {
+                "caso": "«cafe» muestra cafés de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que cafe tienen» muestra cafés de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen café?» muestra cafés de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafes» muestra cafés de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que café me recomiendas» muestra cafés de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe descafeinado» muestra cafés de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«café en grano» muestra cafés de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe por menos de 10 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«café bajo $10.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe por menos de 9 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe hasta $11.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con tope y muchos: dice que hay más",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "muchos cafés: dice que hay más y da la tienda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el tamaño barato agotado no cuenta para el tope",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "descafeinado: dice que no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cata de café» es el servicio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero la cata de cafe» es el servicio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuando es la cata de café» es el servicio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«taller de barismo» es el servicio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«caja de regalo» por su nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«caja de regalo 6 cafes» por su nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«taza roja» por su nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe peru» por su nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«etiopia» por su nombre",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Tienda mixta: tamaños": [
+            {
+                "caso": "«blend 250»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el blend 250 porfa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«blend de 1 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "después del blend: «y el de 250?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "después del blend: «y el de 1 kilo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "después del blend: «y de 250 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "después del blend: «¿y el de 1kg cuánto vale?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no existe: «colombia de 1 kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no existe: «blend medio kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no existe: «colombia de 500 gramos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no existe: «blend de 1,5 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sí existe: «colombia de 250 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sí existe: «colombia de 250 gramos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sí existe: «brasil 500 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sí existe: «brasil medio kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sí existe: «prensa 600 ml»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Tienda mixta: despacho, horario y dudas": [
+            {
+                "caso": "«despachan a concepcion?» no promete",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«despachan a valdivia? cuanto sale» no promete",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«envian a regiones?» no promete",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto sale el envio a antofagasta» no promete",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho a punta arenas» no promete",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegan a viña del mar?» no promete",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«mandan a temuco» no promete",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«despachan a santiago?» responde lo escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen envios?» responde lo escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me lo mandan a la casa?» responde lo escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«envian a domicilio» responde lo escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto sale el envio» responde lo escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen delivery?» responde lo escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«envian a regalo un cafe» no inventa un lugar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero enviar un regalo a mi mama» no inventa un lugar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«abren los sabados?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿abren el domingo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«abren el 1 de enero?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«abren los feriados?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«abren los miercoles?» da el horario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«abren el viernes» da el horario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«a que hora abren» da el horario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«abren hoy?» da el horario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«es una estafa?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«esto es estafa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«son confiables?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«es confiable»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "compra grande con faltas llega al dueño",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Tienda mixta: mover la lista": [
+            {
+                "caso": "«saca 1 etiopia» saca solo esas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«saca un filtro» saca solo esas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita 2 colombia» saca solo esas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«saca uno de etiopia» saca solo esas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«saca el etiopia» lo saca entero",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«saca los filtros» lo saca entero",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita colombia» lo saca entero",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«borra todo» vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«elimina todo de la lista» vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vacía mi lista» vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«borra la lista» vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita todo» vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 1 blend de 250 g» y dice qué puso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 2 colombia de 250 g» y dice qué puso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 1 taza roja» y dice qué puso",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Tienda mixta: el dueño vende productos con números en el nombre": [
+            {
+                "caso": "«vendi 2 cajas de regalo 6 cafés»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 caja de regalo 6 cafes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi caja de regalo 6 cafes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 3 cajas de regalo 12 cafes en efectivo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 café Perú 100% arábica 250 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 peru»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 tazas rojas 2 en 1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi taza roja 2 en 1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 taza roja»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 prensas francesas 600 ml»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 brasil santos molido 500 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 brasil 500 g y 2 etiopia 250 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 polera talla m»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 polera talla l y 1 caja de regalo 6 cafes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi caja de regalo 6 cafes 2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi treintaicinco filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi treinticinco filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi ventidos filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi dies filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 pares de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi un par de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 3 medias docenas de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 colombia a las 5»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 etiopia mesa 4»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 etiopia al cliente 15»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 colombia boleta 123»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 colombia a las 17:30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi etiopia mesa 4»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 colonbia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 etiopea»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 colombia a la vecina»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Tienda mixta: el dueño escribe algo que no existe": [
+            {
+                "caso": "«vendi 1 taza azul» pregunta antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 tazas verdes» pregunta antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 etiopia descafeinado» pregunta antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 etiopia organico» pregunta antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube la taza azul a 9.990» pregunta antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de la taza azul en 5» pregunta antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi cuarentaypico filtros» pregunta antes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si la persona lo toca, sigue con esa venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi mil filtros» lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 colombia 1 brasil» lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 filtros 2 etiopia» lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 cajas de regalo 6 cafes con descuento» lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 café Perú 100% arábica 250 g con 10% de descuento» lo explica",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Tienda mixta: precio, stock y preguntas": [
+            {
+                "caso": "«taza roja 2 en 1 a 8.490»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio taza roja 2 en 1 8490»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio cafe peru 100% arabica 250 g 11990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube la caja de regalo 6 cafes a 47.990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el café perú 100% arábica 250 g un 10%»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 5 cajas de regalo 6 cafes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de taza roja 2 en 1 en 12»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de la caja de regalo 12 cafes en 9»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 2 pares de etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de la prensa 600 ml» lo muestra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de caja de regalo 6 cafes» lo muestra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock del brasil 500 g» lo muestra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock del colombia» lo muestra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de un día con barras» ventas del 29/12",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de un día con barras» cuanto vendi el 29/12/2026",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de un día con barras» ventas del 29-12-26",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

@@ -1,0 +1,830 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T02:32:03+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Uso real: cantidades de una venta (guardado antiguo)": [
+            {
+                "caso": "«vendi etiopia 3»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi filtros 4»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi x3 etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 3 × etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 3 - etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 3x etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi etiopia x3»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi doce filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí quince filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi dieciséis filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi veinte filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi veintidós filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi treinta y cinco filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi cien filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi ciento veinte filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi doscientos filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 docenas de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi una docena de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi media docena de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi docena y media de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi una docena y media de filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi etiopia 3 y filtros 2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi filtros 4, colombia 1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 blend 250»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi blend 250»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 blend de 1 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 blend de un kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia de 250 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia de 250 gramos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi un colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi dos colombia y un etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 filtros v60»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Uso real: lo que no se puede anotar así (guardado antiguo)": [
+            {
+                "caso": "«vendi 2 colombia de 1 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 etiopia de 500 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio colombia 1 kg 20000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de colombia de 1 kg en 50»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 5 colombia de 500 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 etiopia con 20% de descuento»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 etiopia con 50 % de descuento»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia a mitad de precio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi colombia 2x1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia me pagaron 10000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia de regalo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia fiado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia con 10 por ciento de descuento»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2+1 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2/3 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 packs de 3 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 caja de 6 etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 2 cajas de 12 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 3 cajas de 10 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron colombia a 8990»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Uso real: llegadas de stock (guardado antiguo)": [
+            {
+                "caso": "«llegaron colombia 20»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron etiopia 15»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llego colombia 50»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 2 docenas de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron dos colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron treinta colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«recibí 12 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron una docena de etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«repuse colombia 7»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se quebro colombia 2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 5 colombia de 250 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de etiopia en veinte»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si se movió antes de confirmar, lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si no se movió, no agrega nada",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Uso real: respuestas al dueño (guardado antiguo)": [
+            {
+                "caso": "por atender descuenta lo devuelto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantos pedidos hoy» son las ventas de hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuántos pedidos tuve hoy» son las ventas de hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«promedio por pedido hoy» son las ventas de hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantas ventas hoy» son las ventas de hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pedidos pendientes» son los por atender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantos pedidos por preparar tengo» son los por atender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tengo pedidos» son los por atender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha que no llega: no dice $0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "WhatsApp con letras no borra el número",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "WhatsApp vacío sí se puede dejar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto nuevo: avisa que hay pocos días de datos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "próximos 7 días dice hasta cuándo mira",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Uso real: estado del pedido (guardado antiguo)": [
+            {
+                "caso": "cod, processing, checkout",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs, processing, checkout",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs, processing, admin",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs, on-hold, checkout",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cod, completed, checkout",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Uso real: el cliente pide un tamaño (guardado antiguo)": [
+            {
+                "caso": "agotado: «quiero comprar el blend de 1 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado: «blend 1kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado: «tienen blend de un kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado: «precio del blend de 1 kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio exacto: «precio del blend de 1 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio exacto: «blend 250g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio exacto: «cuanto vale el blend de 250 gramos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio exacto: «blend de cuarto de kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio exacto: «blend 1000 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin tamaño claro da el rango: «blend»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin tamaño claro da el rango: «blend de 250 g o de 1 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin tamaño claro da el rango: «blend de 1,5 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin tamaño claro da el rango: «quiero 3 blend»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "¿alcanza? «quiero 500 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "¿alcanza? «tienen 91 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "¿alcanza? «quiero 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "¿alcanza? «quiero 90 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "¿alcanza? «quiero 250 g de colombia»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Uso real: lo que pregunta un cliente (guardado antiguo)": [
+            {
+                "caso": "muestra los dos: «cuanto cuestan los filtros y la prensa francesa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "muestra los dos: «precio del etiopia y la prensa francesa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con tope de plata: «cafe por menos de 12 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con tope de plata: «café bajo $12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con tope de plata: «algo hasta 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con tope de plata: «tengo 12 lucas para cafe»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con tope de plata: «que hay por menos de 12 mil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tope muy bajo: no inventa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no ofrece la cata: «cafe descafeinado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no ofrece la cata: «tienen molinillo de café»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no ofrece la cata: «que cafe me recomiendas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no ofrece la cata: «cuál es el café más caro»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no ofrece la cata: «cual es el mas caro»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el café más caro es el más caro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "habla del servicio: «cata de cafe»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "habla del servicio: «cuando es la cata»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "habla del servicio: «¿para cuántas personas es el taller?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "habla del servicio: «¿cuántas personas pueden ir al taller?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "habla del servicio: «¿para cuántas personas es la cata?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pide una persona: «quiero hablar con una persona»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pide una persona: «me atiende alguna persona»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pide una persona: «persona»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda: «¿tienen hora el 6 de enero a las 10?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda: «¿tienen hora para el jueves?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda: «hay horas libres el 7 de enero?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda: «quiero agendar una hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda: «queda hora para mañana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "horario no es agenda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar: «quiero cancelar mi hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar: «necesito cambiar la hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar: «anular mi reserva»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no se queda pegado: «despachan a valdivia? cuanto sale»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no se queda pegado: «despachan a concepcion? cuanto sale»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no se queda pegado: «te equivocaste de precio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no se queda pegado: «cuanto es el envio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sigue el hilo: «cuanto cuesta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sigue el hilo: «hay stock?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sigue el hilo: «y cuanto sale entonces»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sigue el hilo: «lo quiero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sigue el hilo: «tienen ese disponible?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "usa lo escrito por el negocio: «aer y el envio cuanto sale po»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "usa lo escrito por el negocio: «me lo mandan a la casa?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "descuento: «me haces una rebaja»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "descuento: «me lo dejai en 5 lucas?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "descuento: «descuento por llevar 3»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "descuento: «hacen descuento?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no suena a venta: «dame el correo del último cliente que compró»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no suena a venta: «quién compró ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pide ver su pedido: «pedido 28 correo x@ejemplo.test»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pide ver su pedido: «pedido 28»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Uso real: mover la lista escribiendo (guardado antiguo)": [
+            {
+                "caso": "«agrega 1 blend de 1 kg»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega el etiopia porfa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sumame tres colombia a mi lista»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "saca un producto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "saca solo ese tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "saca todos los tamaños",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vaciar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado no se agrega",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

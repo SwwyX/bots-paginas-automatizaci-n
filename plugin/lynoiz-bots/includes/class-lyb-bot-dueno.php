@@ -76,6 +76,7 @@ class LYB_Bot_Dueno {
         foreach ([
             'sin-venta' => 'no se (?:vend|mueve)|sin ventas?|no (?:he )?vend\w+ nada de|pegad[oa]s|menos vendid',
             'dias' => 'cuantos dias|para cuant|cuanto (?:me )?(?:dura|alcanza)|me alcanza',
+            '' => 'cuant[oa]s? (?:pedidos?|ventas?)|promedio|ticket',
             'por-atender' => 'por (?:atender|preparar|despachar|enviar|entregar)|pedidos? pendientes?|pedidos? (?:de |para )?hoy|pedidos $|pedidos? nuev|que pedidos|tengo pedidos|hay pedidos|pendientes',
             'interesados' => 'interesad|contactar|quien quiere|dejaron sus datos|clientes nuevos',
             'poco' => 'acab|qued\w* poco|poco stock|por agotar|bajo stock|stock bajo|se me esta',
@@ -86,6 +87,9 @@ class LYB_Bot_Dueno {
             'cambios' => 'cambios|deshacer|que cambie|historial',
             'respaldo' => 'respald|copia|backup',
         ] as $k => $patron) {
+            if ($k === '' && preg_match("/ (?:$patron)/", $n) && !preg_match('/ (?:pendient\w*|por (?:atender|preparar|despachar|enviar|entregar)|tengo) /', $n)) {
+                return isset($hay['ventas-hoy']) ? 'ventas-hoy' : null;
+            }
             if (isset($hay[$k]) && preg_match("/ (?:$patron)/", $n)) {
                 return $k;
             }
@@ -122,7 +126,7 @@ class LYB_Bot_Dueno {
                     return LYB_Preguntas::no_cuadra();
                 }
                 foreach (array_slice($dias, 0, 20) as $p) {
-                    $r['filas'][] = self::fila($p['nombre'], ($p['dias'] < 1 ? 'Menos de 1 día' : 'Cerca de ' . $p['dias'] . ($p['dias'] === 1 ? ' día' : ' días')) . " · quedan {$p['quedan']}", self::editar($p['id']));
+                    $r['filas'][] = self::fila($p['nombre'], ($p['dias'] < 1 ? 'Menos de 1 día' : 'Cerca de ' . $p['dias'] . ($p['dias'] === 1 ? ' día' : ' días')) . " · quedan {$p['quedan']}" . ($p['nuevo'] ? " · es nuevo: calculado con {$p['nuevo']}" : ''), self::editar($p['id']));
                 }
                 $r['lineas'][] = $r['filas'] ? 'Según lo que vendiste en los últimos 30 días. Es una cuenta, no una predicción.' : 'Aún no hay ventas suficientes de productos con stock contado.';
                 return $r;
@@ -134,7 +138,7 @@ class LYB_Bot_Dueno {
                 foreach (array_slice(array_merge($listos, $espera), 0, 30) as $id) {
                     if ($p = wc_get_order($id)) {
                         $r['filas'][] = self::fila('#' . $p->get_order_number() . ' ' . $p->get_formatted_billing_full_name() . ($p->has_status('on-hold') ? ' (falta pago)' : ''),
-                            LYB_Informes::plata($p->get_total()), $p->get_edit_order_url());
+                            LYB_Informes::plata($p->get_total() - $p->get_total_refunded()) . ($p->get_payment_method() === 'cod' ? ' · se cobra al entregar' : ''), $p->get_edit_order_url());
                     }
                 }
                 return $r;
@@ -146,9 +150,10 @@ class LYB_Bot_Dueno {
                 if (!$v['cuadra']) {
                     return LYB_Preguntas::no_cuadra();
                 }
-                $vendidos = [];
-                foreach (array_keys($v['productos']) as $id) {
-                    $vendidos[] = is_int($id) ? (wp_get_post_parent_id($id) ?: $id) : 0;
+                global $wpdb;
+                $vendidos = [0];
+                foreach (array_chunk(array_filter(array_keys($v['productos']), 'is_int'), 2000) as $ids) {
+                    $vendidos = array_merge($vendidos, array_map('intval', $wpdb->get_col("SELECT IF(post_parent>0,post_parent,ID) FROM $wpdb->posts WHERE ID IN (" . implode(',', $ids) . ')')));
                 }
                 $quietos = wc_get_products(['limit' => 21, 'status' => 'publish', 'stock_status' => 'instock', 'exclude' => $vendidos,
                     'orderby' => 'date', 'order' => 'ASC', 'date_created' => '<' . ($hoy->getTimestamp() - 30 * DAY_IN_SECONDS)]);
@@ -216,6 +221,9 @@ class LYB_Bot_Dueno {
         if ($a['total'] > 0) {
             $cambio = (int) round(($v['total'] - $a['total']) / $a['total'] * 100);
             $r['lineas'][] = $cambio === 0 ? "Igual que $contra." : abs($cambio) . '% ' . ($cambio > 0 ? 'más' : 'menos') . " que $contra (" . LYB_Informes::plata($a['total']) . ').';
+        }
+        if (count($v['productos']) > 5) {
+            $r['lineas'][] = 'Abajo van los 5 productos que más se vendieron, de ' . count($v['productos']) . '.';
         }
         foreach (array_slice($v['productos'], 0, 5) as $p) {
             $r['filas'][] = self::fila($p['nombre'], "{$p['cantidad']} · " . LYB_Informes::plata($p['total']), '');

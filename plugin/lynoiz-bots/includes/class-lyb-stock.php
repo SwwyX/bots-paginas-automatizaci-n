@@ -18,7 +18,7 @@ class LYB_Stock {
                   'woocommerce_new_product', 'woocommerce_update_product_variation', 'woocommerce_new_product_variation'] as $gancho) {
             add_action($gancho, [__CLASS__, 'anotar']);
         }
-        add_action('lyb_cola', [__CLASS__, 'tanda']);
+        add_action('lyb_cola', function () { LYB_BD::de_corrido([__CLASS__, 'tanda'], 'lyb_stock_listo'); });
         // Al instalar: anota cómo está todo, sin llenar de avisos al dueño.
         add_action('init', function () {
             if (!get_option('lyb_stock_base') && add_option('lyb_stock_base', time(), '', false)) {
@@ -56,6 +56,7 @@ class LYB_Stock {
         global $wpdb;
         $cuantos = (int) $cuantos ?: 300;
         $ids = $wpdb->get_col($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE post_type IN ('product','product_variation') AND post_status IN ('publish','private') AND ID > %d ORDER BY ID LIMIT %d", (int) get_option('lyb_stock_va', 0), $cuantos));
+        _prime_post_caches($ids);
         array_map([__CLASS__, 'revisar'], $ids);
         $fin = count($ids) < $cuantos;
         update_option('lyb_stock_va', $fin ? 0 : (int) end($ids), false);

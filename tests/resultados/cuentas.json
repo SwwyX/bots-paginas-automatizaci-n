@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T01:46:59+00:00",
+    "fecha": "2026-12-31T02:43:58+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -103,6 +103,108 @@
             },
             {
                 "caso": "pedidos al azar n.º 20",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cuentas: la cuenta para empresas grandes da lo mismo": [
+            {
+                "caso": "pedidos al azar n.º 41",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 42",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 43",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 44",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 45",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 46",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 47",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 48",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 49",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 50",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 51",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 52",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 53",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 54",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 55",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 56",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 57",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 58",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 59",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 60",
                 "ok": true,
                 "error": ""
             }

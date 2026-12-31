@@ -100,7 +100,7 @@ class LYB_Bot_Cliente {
     }
 
     /** Como escribe la gente en el teléfono: «asen embios», «cuanto bale». Solo palabras que no se confunden con otra. */
-    const FALTAS = ['asen|hasen|acen|aces' => 'hacen', 'e[mn][bv]i(os?|an?|ar)' => 'envi$1', 'bale(n?)' => 'vale$1', 'balor' => 'valor', 'q|k|ke|qe' => 'que', 'kiero|qiero|kero|quero' => 'quiero', 'kisiera' => 'quisiera',
+    const FALTAS = ['asen|hasen|acen|aces' => 'hacen', 'e[mn][bv]i(os?|an?|ar)' => 'envi$1', 'bale(n?)' => 'vale$1', 'balor' => 'valor', 'q|k|ke|qe' => 'que', 'kiero|qiero|kero|quero' => 'quiero', 'komprar|conprar|konprar' => 'comprar', 'embio' => 'envio', 'kisiera' => 'quisiera',
         'k?uanto|cuato|qanto|kuanto|cuantoo+' => 'cuanto', 'kuesta|cuezta' => 'cuesta', 'aki' => 'aqui', 'a[sc]etan|aseptan|azeptan|hacetan' => 'aceptan', 'keda(n?)' => 'queda$1', 'habren|avren|habre' => 'abren', 'sierran|zierran' => 'cierran', 'orarios?' => 'horario', 'direc+ion|direxion|direcsion' => 'direccion', 'dnd|adonde|dond' => 'donde',
         'transferensia|tranferencia|trasferencia|transferecia' => 'transferencia', 'efectibo' => 'efectivo', 'targeta|tarjetas|targetas' => 'tarjeta', 'tenes|teni|tenis' => 'tienes', 'resib(\\w+)' => 'recib$1', 'desp?achos?|despaxo' => 'despacho', 'xfa|xfavor|pls|plis|porfis' => 'porfa', 'wsap|whats|watsap|wathsapp|whatsap' => 'whatsapp'];
 
@@ -121,7 +121,8 @@ class LYB_Bot_Cliente {
         }
         $rs = $clases = $temas = [];
         foreach ($partes as $p) {
-            $r = self::una($p, $contexto);
+            // «despachan a Valdivia, cuánto sale»: después de otro tema, «cuánto sale» ya no habla del producto anterior.
+            $r = self::una($p, $clases && !isset($clases['producto']) ? 0 : $contexto);
             $vio = LYB_Temas::vistos();
             $clase = !empty($r['charla']) ? 'charla' : ($r['productos'] ? 'producto' : explode(':', $vio[0] ?? '')[0]);
             if (!in_array($clase, ['charla', 'producto', 'servicio', 'pago', 'horario', 'direccion', 'envio', 'boleta', 'frecuente'], true)) {
@@ -132,14 +133,15 @@ class LYB_Bot_Cliente {
             }
             $clases[$clase === 'frecuente' ? $vio[0] : $clase] = true;
             $temas = array_merge($temas, $vio);
-            $rs[] = $r;
+            $rs[] = $r + ['parte' => $p];
         }
-        if (count($clases) < 2) {
+        $varios = count($clases) === 1 && count($rs) > 1 && isset($clases['producto']) && self::distintos($rs);
+        if (count($clases) < 2 && !$varios) {
             return null; // una sola duda se entiende mejor leyendo la frase completa
         }
         // Los productos van al final: sus fotos se muestran debajo del texto.
         usort($rs, function ($a, $b) { return count($a['productos']) <=> count($b['productos']); });
-        $sale = self::armar(implode("\n\n", array_unique(array_column($rs, 'texto'))));
+        $sale = self::armar($varios ? 'Encontré estas opciones:' : implode("\n\n", array_unique(array_column($rs, 'texto'))));
         $botones = [];
         foreach ($rs as $r) {
             foreach ($r['productos'] as $p) {
@@ -160,6 +162,23 @@ class LYB_Bot_Cliente {
         return $sale;
     }
 
+    /** «los filtros y la prensa»: cada parte nombra, por sí sola, un producto distinto. */
+    private static function distintos($rs) {
+        $vistos = [];
+        foreach ($rs as $r) {
+            $ids = array_column($r['productos'], 'id');
+            $dichos = [];
+            foreach (LYB_Buscador::buscar($r['parte']) as $i) {
+                $dichos[] = $i;
+            }
+            if (count($ids) > 2 || !in_array($r['producto'] ?: $ids[0], $dichos, true) || array_intersect($ids, $vistos)) {
+                return false;
+            }
+            $vistos = array_merge($vistos, $ids);
+        }
+        return true;
+    }
+
     private static function una($mensaje, $contexto) {
         LYB_Temas::empezar();
         $n = self::arreglar(' ' . LYB_Buscador::normal(LYB_Buscador::con_te($mensaje)) . ' ');
@@ -173,12 +192,26 @@ class LYB_Bot_Cliente {
         $es = function ($patron) use ($n) {
             return (bool) preg_match("/ (?:$patron)/", $n);
         };
-        $comprar = $es('comprar|compro|compra |llevar|llevo|encargar|contratar|contrato|cotiza|presupuesto|me interesa|interesad|quiero (?:un|una|uno|el|la|los|las|\d+|ese|esa|este|esta|comprar|contratar|pedir) |pedir ');
+        $comprar = $es('comprar|(?<! quien )(?<! que )compro|compra |llevar|llevo|encargar|contratar|contrato|cotiza|presupuesto|me interesa|interesad|quiero (?:un|una|uno|el|la|los|las|\d+|ese|esa|este|esta|comprar|contratar|pedir) |pedir ');
         $precio = $es('precio|valor|cuanto (?:cuesta|vale|sale|es|esta)|cuesta|vale |valen |a como');
         $stock = $es('stock|qued|disponib|agotad|hay |tienen |tienes |tendran|tenis ');
 
-        $caso = $es('reclamo|reclamar|devolu|devolv|reembols|garantia|cambiar un producto|cancelar|anular|(?:me )?lleg\w+ (?:todo |muy )?(?:mal[oa]? |rot[oa]|danad|quebrad|abiert|equivocad|incomplet|otr[oa] )|vino (?:mal[oa]? |rot[oa]|danad|quebrad)');
-        if (!$caso && class_exists('WooCommerce') && $es('mi pedido|mi compra|mi orden|(?:numero de )?seguimiento|estado (?:de|del) (?:mi |un |el )?(?:pedido|compra|orden)|(?:donde (?:esta|viene|va)|cuando llega) (?:el|mi) (?:pedido|paquete|compra)|mi paquete') && !($f = self::frecuente($n))) {
+        if (LYB_Ajustes::ver('agenda') && $es('(?:cancelar|anular|cancelo|anulo|cambiar|cambio|mover|reagendar)(?: \w+){0,3} (?:hora|cita|reserva|turno)')) {
+            LYB_Temas::es('caso');
+            return self::armar('En el correo de tu hora hay un enlace para cancelarla. Si quieres otra, cancélala y agenda de nuevo.', [], array_merge([['tipo' => 'enlace', 'texto' => 'Agendar una hora', 'url' => LYB_Agenda::url()]], self::contacto($mensaje, false)));
+        }
+        if ($es('(?:es|son|sera|seran|eres|sos)(?: \w+)? (?:estafa|confiables?|seguro comprar|reales)|estafan |estafadores|es de confianza')) {
+            LYB_Temas::es('persona');
+            return self::persona('Es normal querer confirmarlo antes de comprar. Mejor habla directo con el negocio.' . (LYB_Ajustes::ver('direccion') ? ' Dirección: ' . LYB_Ajustes::ver('direccion') . '.' : ''), $mensaje);
+        }
+        $destino = self::destino($n);
+        if ($destino && ($hay = self::escrito('envio|envia|despach|delivery|reparto|domicilio|region')) !== null) {
+            LYB_Temas::es('envio');
+            return $hay === '' ? self::persona("No tengo confirmado si llegan a $destino.", $mensaje)
+                : (self::cubre($hay, $destino) ? self::armar("Esto dice el negocio:\n$hay", [], self::contacto($mensaje)) : self::persona("No tengo confirmado si llegan a $destino. Esto dice el negocio:\n$hay\n", $mensaje));
+        }
+        $caso = $es('te equivocaste|esta mal el precio|reclamo|reclamar|devolu|devolv|reembols|garantia|cambiar un producto|cancelar|anular|(?:me )?lleg\w+ (?:todo |muy )?(?:mal[oa]? |rot[oa]|danad|quebrad|abiert|equivocad|incomplet|otr[oa] )|vino (?:mal[oa]? |rot[oa]|danad|quebrad)');
+        if (!$caso && class_exists('WooCommerce') && $es('mi pedido|mi compra|mi orden|pedido (?:n |nro |numero )?\d{2,}(?= $| correo | mail | a nombre )|(?:numero de )?seguimiento|estado (?:de|del) (?:mi |un |el )?(?:pedido|compra|orden)|(?:donde (?:esta|viene|va)|cuando llega) (?:el|mi) (?:pedido|paquete|compra)|mi paquete') && !($f = self::frecuente($n))) {
             LYB_Temas::es('pedido');
             return self::armar('Para verlo necesito el número de pedido y el correo que usaste al comprar.', [], array_merge([['tipo' => 'pedido', 'texto' => 'Ver mi pedido']], self::contacto($mensaje, false)));
         }
@@ -194,7 +227,7 @@ class LYB_Bot_Cliente {
         if ($extra !== null) {
             return $extra;
         }
-        if ($es('whatsapp|wsp|wasap|persona|humano|ejecutiv|vendedor|alguien|telefono|llamar|llamen|contacto|contacten|contactar')) {
+        if ($es('whatsapp|wsp|wasap|(?<! por )(?<! para una )(?<! para 1 )(?<! cada )(?:una |alguna )?persona |humano|ejecutiv|vendedor|alguien|telefono|llamar|llamen|contacto|contacten|contactar')) {
             LYB_Temas::es('persona');
             return self::persona('Claro, te comunico con una persona.', $mensaje);
         }
@@ -208,6 +241,10 @@ class LYB_Bot_Cliente {
             LYB_Temas::es('mayor');
             return self::persona('Las compras por mayor o por cantidad las ve directamente el equipo.', $mensaje);
         }
+        if ($es('rebaja(?:me|rme|s )|(?:me )?(?:hace[ns]?|hacei|harian?|tienes?|tienen|ten[ei]s?|dan) (?:un |una |algun |alguna )?(?:descuento|rebaja|precio especial)|(?:me )?lo (?:deja|dejai|dejas|dejan|das|dai|dan) (?:en|a|por) |descuento (?:por|pa|para|si) ') && !$es('que descuentos')) {
+            LYB_Temas::es('mayor');
+            return self::persona('No puedo prometerte un descuento: eso lo ve directamente el equipo.', $mensaje);
+        }
         if ($es('(?:eres|sos|es|hablo con) (?:un |una )?(?:robot|bot |maquina|ia |persona)|con quien hablo|quien eres')) {
             return ['charla' => true] + self::armar('Soy el asistente automático de ' . LYB_Ajustes::ver('nombre') . '. Respondo con los datos del negocio y, si no sé algo, te comunico con una persona.', [], self::contacto($mensaje));
         }
@@ -217,10 +254,24 @@ class LYB_Bot_Cliente {
             $r['texto'] = trim(($x['lista'] ? 'Lo puse en tu lista. ' : '') . implode(' ', $x['dudas']));
             return ['lista' => $x['lista']] + $r;
         }
-        $a_casa = $es('(?:traer|traen|llevar|llevan|dejar|dejan|mandar|enviar|despachar|entregan?)\w* (?:a|hasta|en) (?:la |mi |tu )?(?:casa|domicilio)|a domicilio');
-        $ids = $tienda && !$a_casa ? LYB_Buscador::buscar($busca) : [];
+        if ($tienda && LYB_Lista::activa() && ($x = LYB_Lista::mover($n, $mensaje))) {
+            LYB_Temas::es('comprar');
+            return $x + self::armar('Puedes cambiar tu lista con los botones + y −.');
+        }
+        if ($tienda && !$es('envi|despach|cuotas') && ($r = self::hasta($mensaje))) {
+            return $r;
+        }
+        $a_casa = $es('(?:tra[ei]|llev[ae]|dej[ae]|mand[ae]|envi[ae]|despach[ae]|entreg[ae])\w* (?:a|hasta|en) (?:la |mi |tu )?(?:casa|domicilio)|a domicilio');
+        $del_hilo = $tienda && $contexto ? self::visible($contexto) : null;
+        // «¿y el de 250?» después de hablar del blend: es ese mismo producto, en otro tamaño.
+        $ids = $del_hilo && self::variacion($del_hilo, $mensaje) && !LYB_Buscador::ajenas($contexto, $n) ? [$contexto] : ($tienda && !$a_casa && !$destino ? LYB_Buscador::buscar($busca, 5, true) : []);
         $servicios = self::servicios($busca);
-        if ($servicios && !$ids) {
+        $enteros = array_values(array_filter($servicios, function ($s) use ($busca) {
+            $claves = LYB_Buscador::palabras($s['nombre']);
+            return count($claves) > 1 && !array_udiff($claves, LYB_Buscador::palabras($busca), function ($a, $b) { return LYB_Buscador::parecidas($a, $b) ? 0 : strcmp($a, $b); });
+        }));
+        if ($enteros || ($servicios && !$ids)) {
+            $servicios = $enteros ?: $servicios;
             return self::responder_servicios($servicios, $mensaje);
         }
         if (!$ids) {
@@ -234,16 +285,23 @@ class LYB_Bot_Cliente {
                 if ($es($patron)) {
                     LYB_Temas::es($k);
                     $v = LYB_Ajustes::ver($k);
-                    return $v ? self::armar(($k === 'horario' ? 'Horario: ' : 'Dirección: ') . $v, [], self::contacto($mensaje))
+                    $dia = $k === 'horario' && $v ? self::dia_que_falta($n, $v) : '';
+                    return $v ? self::armar(($dia ? "No tengo confirmado si abren $dia. " : '') . ($k === 'horario' ? 'Horario: ' : 'Dirección: ') . $v, [], self::contacto($mensaje))
                         : self::persona($k === 'horario' ? 'No tengo confirmado el horario.' : 'No tengo confirmada la dirección.', $mensaje);
                 }
             }
             if ($a_casa || $es('envio|envia|despach|delivery|reparto|mandan|retir|(?:ir a|paso a|pasar a) buscar|llegan (?:a|hasta) ')) {
                 LYB_Temas::es('envio');
+                if (($f = self::escrito($es('retir|buscar') ? 'retir|buscar' : 'envio|envia|despach|delivery|reparto|domicilio'))) {
+                    return self::armar("Esto dice el negocio:\n$f", [], self::contacto($mensaje));
+                }
                 return self::persona('No tengo confirmados los detalles de envío o retiro.', $mensaje);
             }
             if ($es('boleta|factura')) {
                 LYB_Temas::es('boleta');
+                if ($f = self::escrito('boleta|factura')) {
+                    return self::armar($f, [], self::contacto($mensaje));
+                }
                 return self::persona('No tengo confirmado cómo es la boleta o factura.', $mensaje);
             }
             if ($es('instagram|facebook|tiktok|redes sociales')) {
@@ -255,7 +313,7 @@ class LYB_Bot_Cliente {
                 return self::armar('Entra al producto, agrégalo al carro y paga ahí mismo.' . (LYB_Lista::activa() ? ' O dime qué quieres y cuántos, por ejemplo «2 de uno y 1 de otro», y armamos el pedido por WhatsApp.' : ''), [],
                     array_merge([['tipo' => 'enlace', 'texto' => 'Ver toda la tienda', 'url' => wc_get_page_permalink('shop')]], self::contacto($mensaje)));
             }
-            if ($tienda && ($como = $es('ofertas?|rebaja|promocion|liquidacion|descuentos? $') ? 'oferta' : ($es('mas (?:barat|economic)') ? 'barato' : ($es('mas vendid|mas popular|recomiend') ? 'vendido' : '')))) {
+            if ($tienda && ($como = $es('ofertas?|rebaja|promocion|liquidacion|descuentos? $') ? 'oferta' : ($es('mas (?:barat|economic)') ? 'barato' : ($es('mas car') ? 'caro' : ($es('mas vendid|mas popular|recomiend') ? 'vendido' : ''))))) {
                 return self::destacados($como, $mensaje);
             }
             if ($es('servicio|agend|reserv|(?:una|pedir|tomar) hora ') && LYB_Ajustes::servicios()) {
@@ -266,13 +324,13 @@ class LYB_Bot_Cliente {
                 return self::catalogo();
             }
             $p = $contexto && $tienda ? self::visible($contexto) : null;
-            if ($p && ($precio || $stock || $comprar || $es('cuanto|ese|esa|lo |la '))) {
+            if ($p && !LYB_Buscador::ajenas($contexto, $n) && ($precio || $stock || $comprar || $es('cuanto|ese|esa|lo |la '))) {
                 $ids = [$contexto];
             }
         }
         $productos = array_values(array_filter(array_map([__CLASS__, 'visible'], $ids)));
         if ($productos) {
-            return self::responder_productos($productos, $comprar, $mensaje);
+            return self::con_mas(self::responder_productos(array_slice($productos, 0, 4), $comprar, $mensaje), count($productos) > 4);
         }
         $dichas = array_diff(LYB_Buscador::palabras($n), ['oli', 'ola', 'wena', 'buena', 'buen', 'bena', 'ben', 'alo']);
         if ($tienda && !$dichas && ($precio || $es('cuanto'))) {
@@ -346,15 +404,69 @@ class LYB_Bot_Cliente {
     private static function servicios($mensaje) {
         $dichas = LYB_Buscador::palabras($mensaje);
         return array_values(array_filter(LYB_Ajustes::servicios(), function ($s) use ($dichas) {
-            foreach (LYB_Buscador::palabras($s['nombre']) as $c) {
+            foreach ($claves = LYB_Buscador::palabras($s['nombre']) as $c) {
                 foreach ($dichas as $d) {
-                    if (LYB_Buscador::parecidas($c, $d)) {
+                    // En una tienda de café, «café» no basta para hablar de la cata de café.
+                    if (LYB_Buscador::parecidas($c, $d) && (count($claves) === 1 || !class_exists('WooCommerce') || !LYB_Buscador::comun($c))) {
                         return true;
                     }
                 }
             }
             return false;
         }));
+    }
+
+    /** Lo que el negocio escribió sobre un tema en sus preguntas frecuentes. */
+    private static function escrito($patron) {
+        $r = [];
+        foreach (LYB_Ajustes::preguntas_frecuentes() as $f) {
+            if (preg_match("/ (?:$patron)/", ' ' . LYB_Buscador::normal($f['pregunta']) . ' ')) {
+                $r[] = $f['respuesta'];
+            }
+        }
+        return implode("\n", array_slice(array_unique($r), 0, 3));
+    }
+
+    /** «café por menos de 10 lucas»: solo lo que hay y cuesta eso o menos. */
+    private static function hasta($mensaje) {
+        global $wpdb;
+        $con = '/(?:por )?(?:menos de|bajo|debajo de|hasta|m[aá]ximo(?: de)?|no m[aá]s de|presupuesto de|tengo)\s+(?:l[oa]s )?\$?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?![\d.,]*\d)\s*(lucas?\b|lukas?\b|mil\b|k\b|pesos\b)?/iu';
+        if (!preg_match($con, $mensaje, $m)) {
+            return null;
+        }
+        $tope = (float) str_replace('.', '', $m[1]) * (preg_match('/^(?:lu|mil|k)/i', $m[2] ?? '') ? 1000 : 1);
+        if ($tope < 500 && empty($m[2]) && strpos($m[0], '$') === false) {
+            return null; // «hasta 5 personas» no es plata
+        }
+        $que = self::sin_orden(preg_replace($con, ' ', $mensaje));
+        $ids = LYB_Buscador::palabras($que) ? LYB_Buscador::buscar($que, 50, true, $tope)
+            : $wpdb->get_col($wpdb->prepare("SELECT product_id FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN $wpdb->posts p ON p.ID=l.product_id WHERE p.post_type='product' AND p.post_status='publish' AND l.stock_status='instock' AND l.min_price > 0 AND l.min_price <= %f ORDER BY l.total_sales DESC, l.min_price DESC LIMIT 20", $tope));
+        $ps = array_filter(array_map([__CLASS__, 'visible'], $ids), function ($p) use ($tope) {
+            return $p && $p->is_in_stock() && ($c = self::desde($p, true)) > 0 && $c <= $tope;
+        });
+        $t = LYB_Informes::plata($tope);
+        if (!$ps) {
+            LYB_Temas::es('sin-producto');
+            return self::persona("No encontré algo así disponible por $t o menos.", $mensaje);
+        }
+        LYB_Temas::es('catalogo');
+        $r = self::responder_productos(array_slice(array_values($ps), 0, 4), false, '');
+        $r['texto'] = "Esto hay por $t o menos:";
+        return self::con_mas($r, count($ps) > 4);
+    }
+
+    private static function desde($p, $con_stock = false) {
+        if ($con_stock && $p->is_type('variable')) {
+            // El tamaño barato puede estar agotado: cuenta el más barato que sí hay.
+            $hay = array_filter(array_map('wc_get_product', $p->get_children()), function ($v) { return $v && $v->is_in_stock() && $v->get_price() !== ''; });
+            return $hay ? (float) min(array_map('wc_get_price_to_display', $hay)) : 0.0;
+        }
+        return (float) ($p->is_type('variable') ? $p->get_variation_price('min', true) : ($p->get_price() === '' ? 0 : wc_get_price_to_display($p)));
+    }
+
+    /** Quita «lo más barato», «me recomiendas» y deja de qué se habla. */
+    private static function sin_orden($t) {
+        return preg_replace('/ (?:mas|muy|algo|algun|mejor(?:es)?|barat\w*|economic\w*|car[oa]s?|vendid\w*|popular\w*|recomiend\w*|recomendacion\w*|cosas?|regalo|productos?|ofertas?|rebajad?[ao]?s?|descuentos?|promocion\w*|liquidacion|tienda|cuestan?|salgan?|valgan?)(?= )/', '', ' ' . LYB_Buscador::normal($t) . ' ');
     }
 
     private static function responder_servicios($lista, $mensaje) {
@@ -380,14 +492,19 @@ class LYB_Bot_Cliente {
 
     /** Ofertas, lo más vendido o lo más barato: siempre desde la tienda, y solo lo que hay. */
     private static function destacados($como, $mensaje) {
+        $que = self::sin_orden($mensaje);
+        $de = $como !== 'oferta' && LYB_Buscador::palabras($que) ? LYB_Buscador::buscar($que, 50, true) : [];
         $o = ['status' => 'publish', 'stock_status' => 'instock', 'limit' => 12, 'visibility' => 'visible'];
         if ($como === 'oferta') {
             $ids = array_slice(array_unique(array_map(function ($i) { return wp_get_post_parent_id($i) ?: $i; }, wc_get_product_ids_on_sale())), 0, 50);
             $ps = array_filter(array_map([__CLASS__, 'visible'], $ids), function ($p) { return $p && $p->is_in_stock(); });
+        } elseif ($de) {
+            $ps = array_filter(array_map([__CLASS__, 'visible'], $de), function ($p) use ($como) { return $p && $p->is_in_stock() && ($como === 'vendido' ? $p->get_total_sales() > 0 : self::desde($p) > 0); });
+            usort($ps, function ($a, $b) use ($como) { return $como === 'vendido' ? $b->get_total_sales() <=> $a->get_total_sales() : ($como === 'barato' ? 1 : -1) * (self::desde($a) <=> self::desde($b)); });
         } elseif ($como === 'vendido') {
             $ps = array_filter(wc_get_products($o + ['orderby' => 'meta_value_num', 'meta_key' => 'total_sales', 'order' => 'DESC']), function ($p) { return $p->get_total_sales() > 0; });
         } else {
-            $ps = array_filter(wc_get_products($o + ['orderby' => 'meta_value_num', 'meta_key' => '_price', 'order' => 'ASC']), function ($p) { return (float) $p->get_price() > 0; });
+            $ps = array_filter(wc_get_products($o + ['orderby' => 'meta_value_num', 'meta_key' => '_price', 'order' => $como === 'caro' ? 'DESC' : 'ASC']), function ($p) { return (float) $p->get_price() > 0; });
         }
         $ps = array_slice(array_values(array_filter($ps, function ($p) { return (bool) self::visible($p->get_id()); })), 0, 4);
         LYB_Temas::es($como === 'oferta' ? 'ofertas' : 'catalogo');
@@ -395,7 +512,7 @@ class LYB_Bot_Cliente {
             return $como === 'oferta' ? self::persona('Ahora no veo productos en oferta.', $mensaje) : self::catalogo();
         }
         $r = self::responder_productos($ps, false, $mensaje);
-        $r['texto'] = ['oferta' => 'Esto está en oferta ahora:', 'vendido' => 'Esto es lo que más se ha vendido:', 'barato' => 'Esto es lo más barato que hay:'][$como];
+        $r['texto'] = ['oferta' => 'Esto está en oferta ahora:', 'vendido' => 'Esto es lo que más se ha vendido:', 'barato' => 'Esto es lo más barato que hay:', 'caro' => 'Esto es lo de mayor precio que hay:'][$como];
         return $r;
     }
 
@@ -451,18 +568,148 @@ class LYB_Bot_Cliente {
         return ($poco ? ($q === 1 ? 'Queda ' : 'Quedan ') : 'Disponible: ') . $q . ($q === 1 ? ' unidad' : ' unidades');
     }
 
+    /** Escribe igual «1kg», «un kilo» y «1 kg», para reconocer el tamaño que pide el cliente. */
+    public static function medidas($t) {
+        $t = ' ' . LYB_Buscador::normal(preg_replace('/(\d)[.,](\d)/', '$1coma$2', $t)) . ' ';
+        return preg_replace(['/(?<=\d)(?=(?:kg|kilos?|g|grs?|gramos?|ml|cc|l|lts?|litros?|cm|mm) )/', '/ (?:kilos?|kilogramos?|kgs) /', '/ (?:gramos?|grs?) /', '/ (?:litros?|lts?) /', '/ cc /', '/ (?:medio|1 2) kg /', '/ (?:1 )?cuarto (?:de )?kg /', '/ (?:un|uno) (?=(?:kg|l) )/', '/ 1000 g /', '/ 1000 ml /'],
+            [' ', ' kg ', ' g ', ' l ', ' ml ', ' 500 g ', ' 250 g ', ' 1 ', ' 1 kg ', ' 1 l '], $t);
+    }
+
+    /** La variación que el cliente nombró («el blend de 1 kg»), solo si es una y clara. */
+    public static function variacion($p, $mensaje) {
+        if (!$p->is_type('variable') || trim($mensaje) === '') {
+            return null;
+        }
+        $m = self::medidas($mensaje);
+        $mejor = [];
+        $tope = 0;
+        foreach ($p->get_children() as $h) {
+            $v = wc_get_product($h);
+            if (!$v || $v->get_status() !== 'publish') {
+                continue;
+            }
+            $pts = 0;
+            foreach (array_keys($v->get_attributes()) as $a) {
+                $e = trim(self::medidas($v->get_attribute($a)));
+                // «M», «S» o «38» sueltos pueden ser otra cosa: tienen que venir con «talla» o «número».
+                $antes = strlen($e) < 3 || ctype_digit($e) ? ' (?:talla|tallas|numero|nro|size|tamano) ' : ' ';
+                $pts += $e !== '' && preg_match("/$antes" . preg_quote($e, '/') . '(?:e?s)? /', $m) ? 1 : 0;
+            }
+            if ($pts > $tope) {
+                $tope = $pts;
+                $mejor = [];
+            }
+            if ($pts && $pts === $tope) {
+                $mejor[] = $v;
+            }
+        }
+        if (!$tope && preg_match('/(?<! menos de)(?<! bajo)(?<! hasta)(?<! por)(?<! en)(?<! tengo)(?<! a) (\d{2,4}(?:coma\d+)?) (?:porfa |por favor )?$/', $m, $x)) {
+            // «blend 250»: el número solo, al final, si un único tamaño lo lleva.
+            foreach (array_filter(array_map('wc_get_product', $p->get_children())) as $v) {
+                foreach (array_keys($v->get_attributes()) as $a) {
+                    if ($v->get_status() === 'publish' && preg_match('/^ ' . $x[1] . ' (?:g|ml|cc|cm|mm) $/', self::medidas($v->get_attribute($a)))) {
+                        $mejor[] = $v;
+                    }
+                }
+            }
+        }
+        return count($mejor) === 1 ? $mejor[0] : null;
+    }
+
+    /** «colombia de 1 kilo», «polera XL»: el tamaño pedido, si ese producto no lo tiene. */
+    private static function tamano_que_no_hay($p, $mensaje) {
+        $m = self::medidas($mensaje);
+        if (!preg_match('/ (\d+(?:coma\d+)? (?:kg|g|l|ml)|(?:talla |numero )?(?:xs|xl|xxl|xxxl)|talla \w{1,4}) /', $m, $x)) {
+            return '';
+        }
+        $de = $p->get_name() . ' ' . $p->get_short_description() . ' ' . $p->get_description();
+        foreach ($p->get_attributes() as $a) {
+            $de .= ' ' . (is_object($a) ? implode(' , ', $a->is_taxonomy() ? wp_list_pluck($a->get_terms() ?: [], 'name') : $a->get_options()) : $a);
+        }
+        $pide = preg_replace('/^(?:talla|numero) /', '', $x[1]);
+        return strpos(self::medidas($de), " $pide ") !== false ? '' : str_replace('coma', ',', strlen($pide) < 5 && !preg_match('/\d /', $pide) ? 'talla ' . strtoupper($pide) : $pide);
+    }
+
+    /** Hay más de lo que cabe en la conversación: se dice y se ofrece la tienda completa. */
+    private static function con_mas($r, $hay) {
+        if ($hay) {
+            $r['texto'] = rtrim($r['texto'], ':') . ', y hay más:';
+            array_unshift($r['botones'], ['tipo' => 'enlace', 'texto' => 'Ver toda la tienda', 'url' => wc_get_page_permalink('shop')]);
+        }
+        return $r;
+    }
+
+    /** «despachan a Concepción»: el lugar por el que preguntan. @return string vacío si no nombra ninguno */
+    private static function destino($n) {
+        if (!preg_match('/ (?:envi(?:o|os|a|an|as|ar|arian|en)|despach\w*|delivery|reparto|reparten|mandan|llegan)(?: (?:cuanto|sale|es|cuesta|vale|tienen|hacen|el|un|gratis|hay|pedidos?|productos?))* (?:a|hasta|para) (?:la |el |las |los )?((?:[a-z]{3,} ?){1,4})/', $n, $m)) {
+            return '';
+        }
+        $d = trim(preg_replace('/ (?:cuanto|cuando|cuesta|sale|vale|hay|tienen|con|por|porfa|gratis|cuantos|demora|que|como|hoy|manana|en|el|los|las|si|y|o|gracias|hacen) .*$/', '', ' ' . trim($m[1]) . ' '));
+        return preg_match('/^(?:mi|tu|su|casa|domicilio|todo|toda|que|donde|cual|cuanto|regalo|empresa|otra?s?|hoy|manana|el|una?|retir\w*|hora|tiempo)(?: |$)/', $d) && !preg_match('/^otras? (?:ciudad|region|comuna)/', $d) ? '' : ucwords($d);
+    }
+
+    /** ¿Lo que escribió el negocio nombra ese lugar, o dice que llega a todas partes? */
+    private static function cubre($escrito, $destino) {
+        $e = ' ' . LYB_Buscador::normal($escrito) . ' ';
+        return (bool) preg_match('/ (?:todo (?:el )?(?:chile|pais)|(?:todas las |a )regiones|cualquier (?:parte|lugar|ciudad|comuna|region)|todas partes) /', $e) || strpos($e, ' ' . LYB_Buscador::normal($destino) . ' ') !== false;
+    }
+
+    /** El día por el que preguntan, si el horario escrito no lo nombra ni lo abarca. */
+    private static function dia_que_falta($n, $horario) {
+        if (preg_match('/ (?:feriados?|festivos?|navidad|ano nuevo|1 de enero|primero de enero|18 de septiembre|25 de diciembre) /', $n, $m)) {
+            return preg_match('/ (?:feriados?|festivos?|navidad|ano nuevo) /', ' ' . LYB_Buscador::normal($horario) . ' ') ? '' : 'ese día';
+        }
+        $dias = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+        if (!preg_match('/ (lunes|martes|miercoles|jueves|viernes|sabado|domingo)s? /', $n, $m)) {
+            return '';
+        }
+        $h = preg_replace('/(sabado|domingo)s/', '$1', ' ' . LYB_Buscador::normal($horario) . ' ');
+        $i = array_search($m[1], $dias, true);
+        $si = strpos($h, " $m[1] ") !== false || preg_match('/ (?:todos los dias|24 7) /', $h);
+        if (preg_match_all('/ (' . implode('|', $dias) . ') (?:a|al|hasta) (' . implode('|', $dias) . ') /', $h, $r, PREG_SET_ORDER)) {
+            foreach ($r as $x) {
+                [$a, $b] = [array_search($x[1], $dias, true), array_search($x[2], $dias, true)];
+                $si = $si || ($a <= $b ? $i >= $a && $i <= $b : $i >= $a || $i <= $b);
+            }
+        }
+        return $si ? '' : 'el ' . (['miercoles' => 'miércoles', 'sabado' => 'sábado'][$m[1]] ?? $m[1]);
+    }
+
+    private static function tarjeta($p) {
+        $foto = $p->get_image_id() ? wp_get_attachment_image_url($p->get_image_id(), 'thumbnail') : '';
+        return ['id' => $p->get_id(), 'nombre' => LYB_Stock::nombre($p), 'precio' => self::precio($p), 'stock' => self::disponibilidad($p), 'url' => $p->get_permalink(), 'foto' => $foto ?: '', 'agregar' => LYB_Lista::opciones($p)];
+    }
+
     private static function responder_productos($productos, $comprar, $mensaje) {
-        $lista = array_map(function ($p) {
-            $foto = $p->get_image_id() ? wp_get_attachment_image_url($p->get_image_id(), 'thumbnail') : '';
-            return ['id' => $p->get_id(), 'nombre' => LYB_Stock::nombre($p), 'precio' => self::precio($p), 'stock' => self::disponibilidad($p), 'url' => $p->get_permalink(), 'foto' => $foto ?: '', 'agregar' => LYB_Lista::opciones($p)];
-        }, $productos);
-        $p = $productos[0] ?? null;
         $uno = count($productos) === 1;
-        $uno && LYB_Temas::es('producto:' . $p->get_id());
+        $papa = $productos[0] ?? null;
+        if ($uno && ($v = self::variacion($papa, $mensaje))) {
+            $productos = [$v]; // pidió un tamaño o color: se responde por ese, no por el rango
+        }
+        $lista = array_map([__CLASS__, 'tarjeta'], $productos);
+        $p = $productos[0] ?? null;
+        $uno && LYB_Temas::es('producto:' . $papa->get_id());
         if ($uno) {
             $texto = $p->is_in_stock() ? ($comprar ? 'Puedes comprarlo ahora en la tienda.' : 'Esto es lo que encontré:') : 'Ese producto está agotado por ahora.';
+            if ($p !== $papa && !$p->is_in_stock()) {
+                $texto = "{$lista[0]['nombre']} está agotado por ahora." . ($papa->is_in_stock() ? "\nDe {$papa->get_name()}: " . self::disponibilidad($papa) . '.' : '');
+            } elseif (preg_match('/ (?:quiero|quisiera|llevar|llevo|comprar|necesito|dame|pedir|encargar|tienen|tienes|hay|quedan) (\d{1,4}) (?!' . LYB_Cambios::MEDIDAS . '|lucas|mil |pesos|cuotas)/', ' ' . LYB_Buscador::normal($mensaje) . ' ', $m)
+                && $p->is_in_stock() && !$p->is_type('variable') && $p->managing_stock() && !$p->backorders_allowed() && (int) $m[1] > (int) $p->get_stock_quantity()) {
+                $texto = "No alcanza para {$m[1]} unidades. " . (preg_match('/\d/', $lista[0]['stock']) ? "{$lista[0]['stock']}." : 'Hay menos que eso.');
+            }
+            if ($p === $papa && $p->is_in_stock() && strpos($texto, 'No alcanza') !== 0 && ($no = self::tamano_que_no_hay($p, $mensaje))) {
+                $texto = "No veo $no de ese producto. Esto es lo que hay:";
+            }
         } else {
             $texto = 'Encontré estas opciones:';
+            // «café descafeinado»: se muestran los cafés, pero se dice que eso no está.
+            $w = trim(LYB_Buscador::normal($mensaje));
+            if (preg_match('/^(?:(?:hola|hay|tienen|tienes|venden|busco|quiero|algun|un|una) )*[a-z]{3,} ((?:de|des|sin|con)?[a-z]{6,})$/', $w, $x) && !preg_match('/^(?:recomiend|barat|economic|ric[oa]|buen|especial|disponib|porfa|favor|gracias|ustedes|tienen|venden|regalo|oferta|calidad)/', $x[1])) {
+                $nadie = array_filter($productos, function ($q) use ($x) { return !LYB_Buscador::ajenas($q->get_id(), $x[1]); });
+                if (!$nadie) {
+                    $texto = "No veo «{$x[1]}» en la tienda. Esto es lo más parecido:";
+                }
+            }
         }
         $b = [];
         if ($uno && !$p->is_in_stock() && LYB_Ajustes::ver('avisame')) {
@@ -479,7 +726,7 @@ class LYB_Bot_Cliente {
         if ($corta !== '' && preg_match('/ (?:trae|incluye|contiene|es|son|sirve|como|que tipo|material|medidas?|mide|pesa|gramos|molido|grano|descripcion|detalles?|caracteristicas?|sabor|notas) /', ' ' . LYB_Buscador::normal($mensaje) . ' ')) {
             $texto .= "\n" . mb_substr($corta, 0, 300);
         }
-        return self::armar($texto, $lista, $b, $uno ? $lista[0]['id'] : 0);
+        return self::armar($texto, $lista, $b, $uno ? $papa->get_id() : 0);
     }
 
     /** Estado de un pedido. Exige número y correo, y no dice cuál de los dos falló, para no revelar pedidos ajenos. */
@@ -500,6 +747,9 @@ class LYB_Bot_Cliente {
         }
         $estados = ['pending' => 'Falta el pago.', 'on-hold' => 'Lo recibimos y falta confirmar el pago.', 'processing' => 'Pago recibido. El negocio lo está preparando.',
             'completed' => 'Está completado.', 'cancelled' => 'Está cancelado.', 'refunded' => 'Fue devuelto el pago.', 'failed' => 'El pago no resultó.'];
+        if ($p->get_payment_method() === 'cod' || !$p->get_date_paid() || $p->get_created_via() === 'admin') {
+            $estados['processing'] = 'El negocio lo está preparando.' . ($p->get_payment_method() === 'cod' ? ' Se paga al recibirlo.' : '');
+        }
         $texto = "Pedido #$numero" . ($p->get_date_created() ? ' del ' . wp_date('d/m/Y', $p->get_date_created()->getTimestamp()) : '') . "\n"
             . ($estados[$p->get_status()] ?? 'Estado: ' . wc_get_order_status_name($p->get_status()) . '.');
         $notas = $p->get_customer_order_notes();

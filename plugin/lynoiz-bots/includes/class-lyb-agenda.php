@@ -422,6 +422,8 @@ class LYB_Agenda {
             $base['filas'][] = LYB_Bot_Dueno::fila("$f->nombre · $f->servicio" . ($f->telefono ? " · $f->telefono" : ''), $q === 'agenda-hoy' ? wp_date('H:i', $f->inicio) : wp_date('d/m H:i', $f->inicio), $f->telefono ? 'https://wa.me/' . ltrim($f->telefono, '+') : "mailto:$f->correo");
         }
         $base['lineas'][] = $filas ? count($filas) . (count($filas) === 1 ? ' hora agendada.' : ' horas agendadas.') : 'No hay horas agendadas.';
+        $base['lineas'][] = $q === 'agenda-hoy' ? '' : 'Desde hoy hasta el ' . $hoy->modify('+6 days')->format('d/m') . '. Las que vienen después están en el menú Agenda.';
+        $base['lineas'] = array_values(array_filter($base['lineas']));
         return $base;
     }
 }

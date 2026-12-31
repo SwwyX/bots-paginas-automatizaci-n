@@ -5,6 +5,9 @@ defined('ABSPATH') || exit;
 class LYB_Informes {
     const VENDIDO = ['wc-processing', 'wc-completed'];
 
+    /** Desde tantos pedidos se lee la base por tandas: abrir uno a uno tardaría más de lo que espera un hosting. */
+    public static $muchos = 1000;
+
     public static function plata($monto) {
         return trim(html_entity_decode(wp_strip_all_tags(wc_price($monto)), ENT_QUOTES, 'UTF-8'));
     }
@@ -28,7 +31,14 @@ class LYB_Informes {
         }
         $todos = array_values(array_unique(array_map('intval', $todos)));
         sort($todos);
-        foreach (array_chunk($todos, 200) as $ids) {
+        $rapido = count($todos) > self::$muchos;
+        if ($rapido) {
+            wc_set_time_limit(0);
+            foreach (array_chunk($todos, 1000) as $ids) {
+                self::sumar($r, $ids, $desde, $hasta, $moneda);
+            }
+        }
+        foreach ($rapido ? [] : array_chunk($todos, 200) as $ids) {
             $pedidos = wc_get_orders(['type' => 'shop_order', 'status' => self::VENDIDO, 'limit' => -1, 'post__in' => $ids, 'orderby' => 'ID', 'order' => 'ASC']);
             foreach ($pedidos as $p) {
                 $cuando = self::vendido_el($p);
@@ -74,6 +84,93 @@ class LYB_Informes {
         return $r;
     }
 
+    /** Lo mismo que la cuenta pedido a pedido, leyendo muchos de una vez. Las pruebas comparan las dos. */
+    private static function sumar(&$r, $ids, $desde, $hasta, $moneda) {
+        global $wpdb;
+        $en = implode(',', array_map('intval', $ids));
+        $ts = function ($f) { return $f && $f !== '0000-00-00 00:00:00' ? strtotime("$f UTC") : 0; };
+        $pedidos = $devs = [];
+        if (\Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled()) {
+            $t = $wpdb->prefix . 'wc_orders';
+            foreach ($wpdb->get_results("SELECT o.id, o.total_amount total, o.currency moneda, o.payment_method pago, x.created_via via, o.date_created_gmt creado, x.date_paid_gmt pagado FROM $t o LEFT JOIN {$wpdb->prefix}wc_order_operational_data x ON x.order_id=o.id WHERE o.id IN ($en) ORDER BY o.id") as $f) {
+                $pedidos[(int) $f->id] = [(float) $f->total, $f->moneda, (string) $f->pago, (string) $f->via, $ts($f->creado), $ts($f->pagado)];
+            }
+            $d = $wpdb->get_results("SELECT id, parent_order_id pedido, total_amount total FROM $t WHERE type='shop_order_refund' AND parent_order_id IN ($en)");
+        } else {
+            foreach ($wpdb->get_results("SELECT ID, post_date_gmt creado FROM $wpdb->posts WHERE ID IN ($en) ORDER BY ID") as $f) {
+                $pedidos[(int) $f->ID] = [0.0, '', '', '', $ts($f->creado), 0];
+            }
+            $campo = ['_order_total' => 0, '_order_currency' => 1, '_payment_method' => 2, '_created_via' => 3, '_date_paid' => 5];
+            foreach ($wpdb->get_results("SELECT post_id, meta_key, meta_value FROM $wpdb->postmeta WHERE post_id IN ($en) AND meta_key IN ('" . implode("','", array_keys($campo)) . "')") as $m) {
+                $c = $campo[$m->meta_key];
+                $pedidos[(int) $m->post_id][$c] = $c === 0 ? (float) $m->meta_value : ($c === 5 ? (int) $m->meta_value : $m->meta_value);
+            }
+            $d = $wpdb->get_results("SELECT o.ID id, o.post_parent pedido, t.meta_value total FROM $wpdb->posts o LEFT JOIN $wpdb->postmeta t ON t.post_id=o.ID AND t.meta_key='_order_total' WHERE o.post_type='shop_order_refund' AND o.post_parent IN ($en)");
+        }
+        $entran = $neto = [];
+        foreach ($pedidos as $id => [$total, $mon, $pago, $via, $creado, $pagado]) {
+            $cuando = $pago === 'cod' || $via === 'admin' ? $creado : ($pagado ?: $creado);
+            if ($cuando < $desde || $cuando >= $hasta) {
+                continue;
+            }
+            if ($mon !== $moneda) {
+                $r['otra_moneda']++;
+                continue;
+            }
+            $entran[$id] = LYB_Pedidos::via_caja($via);
+            $neto[$id] = $total;
+        }
+        foreach ($d as $f) {
+            if (isset($neto[(int) $f->pedido])) {
+                $devs[(int) $f->id] = -(float) $f->total;
+                $neto[(int) $f->pedido] += (float) $f->total; // se guardan en negativo
+            }
+        }
+        foreach ($entran as $id => $caja) {
+            $r['pedidos']++;
+            $r['total'] += $neto[$id];
+            $r['caja'] += $caja ? $neto[$id] : 0;
+        }
+        if (!$entran) {
+            return;
+        }
+        $lineas = $menos = $con_detalle = [];
+        $i = $wpdb->prefix . 'woocommerce_order_items';
+        $quienes = implode(',', array_merge(array_keys($entran), array_keys($devs)));
+        foreach ($wpdb->get_results("SELECT order_item_id id, order_id pedido, order_item_name nombre, order_item_type tipo FROM $i WHERE order_id IN ($quienes) AND order_item_type IN ('line_item','shipping','fee') ORDER BY order_id, order_item_id") as $f) {
+            if (isset($devs[(int) $f->pedido])) {
+                $con_detalle[(int) $f->pedido] = true;
+            }
+            if ($f->tipo === 'line_item') {
+                $lineas[(int) $f->id] = ['pedido' => (int) $f->pedido, 'nombre' => $f->nombre];
+            }
+        }
+        foreach (array_diff_key($devs, $con_detalle) as $monto) {
+            $r['sin_detalle'] += $monto;
+        }
+        foreach (array_chunk(array_keys($lineas), 2000) as $tanda) {
+            foreach ($wpdb->get_results("SELECT order_item_id id, meta_key, meta_value FROM {$wpdb->prefix}woocommerce_order_itemmeta WHERE order_item_id IN (" . implode(',', $tanda) . ") AND meta_key IN ('_product_id','_variation_id','_qty','_line_total','_line_tax','_refunded_item_id')", ARRAY_N) as [$id, $k, $v]) {
+                $lineas[(int) $id][$k] = (float) $v;
+            }
+        }
+        foreach ($lineas as $l) {
+            if (isset($devs[$l['pedido']]) && ($de = (int) ($l['_refunded_item_id'] ?? 0))) {
+                $menos[$de][0] = ($menos[$de][0] ?? 0) + abs($l['_qty'] ?? 0);
+                $menos[$de][1] = ($menos[$de][1] ?? 0) + abs($l['_line_total'] ?? 0) + abs($l['_line_tax'] ?? 0);
+            }
+        }
+        foreach ($lineas as $id => $l) {
+            $cantidad = ($l['_qty'] ?? 0) - ($menos[$id][0] ?? 0);
+            if (isset($devs[$l['pedido']]) || $cantidad <= 0) {
+                continue;
+            }
+            $k = ((int) ($l['_variation_id'] ?? 0) ?: (int) ($l['_product_id'] ?? 0)) ?: 'n:' . $l['nombre'];
+            $r['productos'][$k] = $r['productos'][$k] ?? ['nombre' => $l['nombre'], 'cantidad' => 0, 'total' => 0.0];
+            $r['productos'][$k]['cantidad'] += $cantidad == (int) $cantidad ? (int) $cantidad : $cantidad;
+            $r['productos'][$k]['total'] += ($l['_line_total'] ?? 0) + ($l['_line_tax'] ?? 0) - ($menos[$id][1] ?? 0);
+        }
+    }
+
     /**
      * El momento de la venta: cuando se pagó, igual que en los informes de WooCommerce. Así, una transferencia que llega el miércoles es venta del miércoles.
      * Contra entrega y los que se anotan a mano en el panel van por su fecha: WooCommerce les pone la de pago mucho después, y la venta cambiaría de día.
@@ -101,10 +198,20 @@ class LYB_Informes {
         $b = gmdate('Y-m-d H:i:s', $hasta);
         if (\Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled()) {
             $t = $wpdb->prefix . 'wc_orders';
-            $f = $wpdb->get_row($wpdb->prepare("SELECT COUNT(*) n, COALESCE(SUM(o.total_amount),0) t, COALESCE(SUM((SELECT SUM(d.total_amount) FROM $t d WHERE d.parent_order_id=o.id AND d.type='shop_order_refund')),0) d
-                FROM $t o LEFT JOIN {$wpdb->prefix}wc_order_operational_data x ON x.order_id=o.id
-                WHERE o.type='shop_order' AND o.status IN ($e) AND o.currency=%s AND ((o.date_created_gmt>=%s AND o.date_created_gmt<%s AND (x.date_paid_gmt IS NULL OR o.payment_method='cod' OR x.created_via='admin'))
-                OR (x.date_paid_gmt>=%s AND x.date_paid_gmt<%s AND COALESCE(o.payment_method,'')<>'cod' AND COALESCE(x.created_via,'')<>'admin'))", $moneda, $a, $b, $a, $b));
+            $n = 0;
+            $total = 0.0;
+            // Dos preguntas que no se topan: juntas en una, la base no puede usar sus índices y se demora el doble.
+            foreach (["o.date_created_gmt>=%s AND o.date_created_gmt<%s AND (x.date_paid_gmt IS NULL OR o.payment_method='cod' OR x.created_via='admin')",
+                "x.date_paid_gmt>=%s AND x.date_paid_gmt<%s AND COALESCE(o.payment_method,'')<>'cod' AND COALESCE(x.created_via,'')<>'admin'"] as $cual) {
+                $f = $wpdb->get_row($wpdb->prepare("SELECT COUNT(*) n, COALESCE(SUM(o.total_amount),0) t, COALESCE(SUM((SELECT SUM(d.total_amount) FROM $t d WHERE d.parent_order_id=o.id AND d.type='shop_order_refund')),0) d
+                    FROM $t o LEFT JOIN {$wpdb->prefix}wc_order_operational_data x ON x.order_id=o.id WHERE o.type='shop_order' AND o.status IN ($e) AND o.currency=%s AND $cual", $moneda, $a, $b));
+                if (!$f) {
+                    return [-1, 0.0];
+                }
+                $n += (int) $f->n;
+                $total += (float) $f->t + (float) $f->d;
+            }
+            return [$n, $total];
         } else {
             $m = $wpdb->postmeta;
             $f = $wpdb->get_row($wpdb->prepare("SELECT COUNT(*) n, COALESCE(SUM(t.meta_value+0),0) t, COALESCE(SUM((SELECT SUM(x.meta_value+0) FROM $wpdb->posts d JOIN $m x ON x.post_id=d.ID AND x.meta_key='_order_total' WHERE d.post_parent=o.ID AND d.post_type='shop_order_refund')),0) d
@@ -118,7 +225,7 @@ class LYB_Informes {
 
     /** Frase que separa caja y web; vacía si no se usa la caja. */
     public static function por_canal($v, $siempre = false) {
-        return $v['caja'] || $siempre ? 'En el local: ' . self::plata($v['caja']) . '. En la web: ' . self::plata($v['total'] - $v['caja']) . '.' : '';
+        return $v['caja'] || $siempre ? 'En el local: ' . self::plata($v['caja']) . '. En la web y pedidos hechos a mano: ' . self::plata($v['total'] - $v['caja']) . '.' : '';
     }
 
     /** Stock dividido por la venta diaria promedio. Primero lo que se acaba antes. */
@@ -129,7 +236,11 @@ class LYB_Informes {
         if (!$ventas['cuadra']) {
             return null;
         }
-        foreach ($ventas['productos'] as $id => $v) {
+        $vendidos = $ventas['productos'];
+        if (count($vendidos) > min(300, self::$muchos)) {
+            $vendidos = self::los_que_se_acaban($vendidos, $ahora);
+        }
+        foreach ($vendidos as $id => $v) {
             $p = is_int($id) ? wc_get_product($id) : null;
             if ($p && $p->managing_stock()) {
                 $dueno = $p->get_stock_managed_by_id(); // las variaciones pueden compartir el stock del producto
@@ -145,7 +256,7 @@ class LYB_Informes {
             }
             $creado = $p->get_date_created() ? $p->get_date_created()->getTimestamp() : 0;
             $dias = max(1, min(30, ($ahora - $creado) / DAY_IN_SECONDS)); // un producto nuevo no lleva 30 días vendiendo
-            $sale[] = ['id' => $id, 'nombre' => LYB_Stock::nombre($p), 'quedan' => $quedan, 'dias' => (int) floor($quedan * $dias / $vendido)];
+            $sale[] = ['id' => $id, 'nombre' => LYB_Stock::nombre($p), 'quedan' => $quedan, 'dias' => (int) floor($quedan * $dias / $vendido), 'nuevo' => $dias < 7 ? ((int) $dias === 1 ? 'un día' : (int) $dias . ' días') : ''];
         }
         usort($sale, function ($a, $b) {
             return [$a['dias'], $a['quedan'], $a['id']] <=> [$b['dias'], $b['quedan'], $b['id']];
@@ -153,12 +264,34 @@ class LYB_Informes {
         return $sale;
     }
 
+    /** Con miles de productos vendidos, elige directo de la base los que se acaban antes. Después se revisa cada uno con la tienda. */
+    private static function los_que_se_acaban($vendidos, $ahora) {
+        global $wpdb;
+        $quien = $grupos = $hay = [];
+        foreach (array_chunk(array_filter(array_keys($vendidos), 'is_int'), 2000) as $ids) {
+            foreach ($wpdb->get_results("SELECT p.ID id, IF(p.post_type='product_variation' AND COALESCE(m.meta_value,'no')<>'yes', p.post_parent, p.ID) dueno FROM $wpdb->posts p LEFT JOIN $wpdb->postmeta m ON m.post_id=p.ID AND m.meta_key='_manage_stock' WHERE p.ID IN (" . implode(',', $ids) . ')') as $f) {
+                $quien[(int) $f->id] = (int) $f->dueno;
+                $grupos[(int) $f->dueno] = ($grupos[(int) $f->dueno] ?? 0) + $vendidos[(int) $f->id]['cantidad'];
+            }
+        }
+        foreach (array_chunk(array_keys($grupos), 2000) as $ids) {
+            foreach ($wpdb->get_results("SELECT p.ID id, p.post_date_gmt creado, s.meta_value+0 stock FROM $wpdb->posts p JOIN $wpdb->postmeta m ON m.post_id=p.ID AND m.meta_key='_manage_stock' AND m.meta_value='yes' JOIN $wpdb->postmeta s ON s.post_id=p.ID AND s.meta_key='_stock' WHERE p.ID IN (" . implode(',', $ids) . ') AND s.meta_value+0>0') as $f) {
+                $dias = max(1, min(30, ($ahora - strtotime("$f->creado UTC")) / DAY_IN_SECONDS));
+                $hay[(int) $f->id] = [(int) floor($f->stock * $dias / $grupos[(int) $f->id]), (int) $f->stock, (int) $f->id];
+            }
+        }
+        asort($hay);
+        $primeros = array_slice($hay, 0, 50, true);
+        return array_filter($vendidos, function ($id) use ($quien, $primeros) { return isset($quien[$id], $primeros[$quien[$id]]); }, ARRAY_FILTER_USE_KEY);
+    }
+
     /** Productos en un estado: 'poco' o 'agotado'. */
     public static function stock($estado, $limite = 20) {
         global $wpdb;
         $t = LYB_BD::tabla('stock');
         if (!get_option('lyb_stock_listo')) {
-            LYB_Stock::revisar_todo(); // recién instalado: sin esto diría que no falta nada
+            // Recién instalado: sin esto diría que no falta nada. Un catálogo enorme se termina de revisar en segundo plano; mientras, abajo se le pregunta directo a la tienda.
+            (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->prefix}wc_product_meta_lookup") > 1000 ? LYB_Stock::tanda() : LYB_Stock::revisar_todo();
         }
         $sale = [];
         // Lo anotado al último cambio y, además, lo que dice la tienda en este momento.

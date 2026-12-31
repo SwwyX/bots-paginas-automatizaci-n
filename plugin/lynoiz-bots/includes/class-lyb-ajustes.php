@@ -112,7 +112,7 @@ class LYB_Ajustes {
         }
         if (($v = $texto('whatsapp')) !== null) {
             $numero = self::whatsapp($v);
-            if ($numero === null) {
+            if ($numero === null || ($numero === '' && trim($v) !== '')) {
                 self::error('whatsapp', 'El WhatsApp no parece un número válido. Ejemplo: +56 9 1234 5678.');
             } else {
                 $sale['whatsapp'] = $numero;

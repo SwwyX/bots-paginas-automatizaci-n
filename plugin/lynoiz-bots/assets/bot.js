@@ -9,7 +9,7 @@
 
   function partir(C) {
     if (!document.body) return document.addEventListener('DOMContentLoaded', function () { partir(C); });
-    var casa = document.createElement('div'), sombra = casa.attachShadow({ mode: 'open' }), producto = 0, lista = [], saludo = false, ocupado = false;
+    var casa = document.createElement('div'), sombra = casa.attachShadow({ mode: 'open' }), producto = 0, lista = [], saludo = false, ocupado = false, ultima = '', recuerdo = 'lybCharla:' + C.api, hechos = [];
     casa.id = 'lyb-bot';
     document.body.appendChild(casa);
     function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
@@ -65,12 +65,36 @@
       });
     }
     function falla(e) { return e.mio ? e.message : 'No hay conexión en este momento. Intenta de nuevo.'; }
+    // La conversación sigue al cambiar de página, solo en esta pestaña y por media hora. No guarda precios ni stock: se vuelven a preguntar.
+    function anotar(h) {
+      hechos = hechos.concat(h).slice(-24);
+      try { sessionStorage.setItem(recuerdo, JSON.stringify({ hora: Date.now(), producto: producto, hechos: hechos })); } catch (e) {}
+    }
+    function retomar() {
+      var g; try { g = JSON.parse(sessionStorage.getItem(recuerdo)); } catch (e) {}
+      if (!g || !Array.isArray(g.hechos) || !g.hechos.length || Date.now() - g.hora > 18e5) return false;
+      hechos = g.hechos; producto = g.producto || 0;
+      hechos.forEach(function (h) { if (h.url) { var a = el('a', 'p'), x = el('span'); a.href = h.url; x.append(el('b', '', h.t), el('span', 'st', 'Ver precio y stock de ahora')); a.appendChild(x); poner(a); } else decir(h.t, h.mio); });
+      return true;
+    }
     function preguntar(t) {
       if (ocupado) return;
-      ocupado = true; decir(t, true);
+      if (C.lista && !lista.length && /\bmi lista\b|\b(es|ser[ií]a|va|llevo) (el|en) total\b/i.test(t) && !/agrega|suma|pon|a[nñ]ade/i.test(t)) { decir(t, true); decir('Tu lista está vacía.'); return; }
+      if (lista.length && /\b(total|mi lista|cu[aá]nto (llevo|va|ser[ií]a todo))\b/i.test(t) && !/saca|quita|agrega|vac[ií]a|borra|elimina|limpia/i.test(t)) {
+        decir(t, true);
+        return revisar(lista, false, function (total) { decir(total ? 'Tu lista suma ' + total + ', sin envío.' : 'Tu lista quedó vacía.'); });
+      }
+      ocupado = true; decir(t, true); ultima = t;
       var espera = decir('Buscando…');
       pedir('bot', { mensaje: t, producto: producto }).then(function (d) {
-        espera.remove(); decir(d.texto);
+        espera.remove();
+        if (d.quitar) {
+          var falta = d.q || Infinity, saco = 0, todo = d.quitar === 'todo';
+          var queda = todo ? [] : lista.map(function (i) { var x = d.quitar.indexOf(i.id) < 0 ? 0 : Math.min(i.q, falta - saco); saco += x; return { id: i.id, q: i.q - x }; }).filter(function (i) { return i.q > 0; });
+          d.texto = todo ? (lista.length ? 'Vacié tu lista.' : 'Tu lista ya estaba vacía.') : (!saco ? 'Eso no está en tu lista.' : (queda.length < lista.length ? 'Lo saqué de tu lista.' : 'Saqué ' + saco + ' de tu lista.'));
+          if (todo || saco) revisar(queda);
+        } else if (lista.length && !(d.lista && d.lista.length)) revisar(lista, true); // el precio o el stock pueden haber cambiado mientras conversan
+        decir(d.texto);
         d.productos.forEach(function (p) {
           var a = el('a', 'p'), i, tx = el('span'); a.href = p.url;
           if (p.foto) { i = el('img'); i.src = p.foto; i.alt = ''; a.appendChild(i); }
@@ -78,6 +102,7 @@
         });
         if (d.lista && d.lista.length) revisar(lista.concat(d.lista));
         if (d.producto) producto = d.producto;
+        anotar([{ t: t, mio: true }].concat(d.productos.length ? [] : [{ t: d.texto }], d.productos.map(function (p) { return { t: p.nombre, url: p.url }; })));
         botones(d.botones);
       }).catch(function (e) { espera.textContent = falla(e); botones(C.whatsapp ? [{ tipo: 'enlace', texto: 'Hablar por WhatsApp', url: C.whatsapp }] : []); }).then(function () { ocupado = false; });
     }
@@ -95,13 +120,17 @@
       };
       caja.appendChild(x); poner(caja);
     }
-    function revisar(nueva, callado) {
+    function revisar(nueva, callado, luego, fallo) {
       if (!nueva.length) return pintar([], '', '');
       cesta.setAttribute('aria-busy', 'true');
       pedir('lista', { items: nueva.map(function (i) { return { id: i.id, q: i.q }; }) }).then(function (d) {
+        var cambios = [];
+        d.items.forEach(function (i) { lista.forEach(function (v) { if (v.id === i.id && v.q === i.q && v.precio && v.precio !== i.precio) cambios.push(i.nombre + ' cambió de precio: ahora ' + i.precio + '.'); }); });
         pintar(d.items, d.total, d.url);
-        if (d.avisos.length && !callado) decir(d.avisos.join('\n'));
-      }).catch(function (e) { if (!callado) decir(falla(e)); }).then(function () { cesta.removeAttribute('aria-busy'); });
+        cambios = d.avisos.concat(cambios);
+        if (cambios.length) decir(cambios.join('\n'));
+        if (luego) luego(d.items.length ? d.total : '', d, cambios);
+      }).catch(function (e) { if (fallo) fallo(); else if (!callado) decir(falla(e)); }).then(function () { cesta.removeAttribute('aria-busy'); });
     }
     function pintar(items, total, url) {
       lista = items;
@@ -116,6 +145,20 @@
         f.append(el('span', '', i.q + ' × ' + i.nombre + ' · ' + i.precio), menos, mas); cesta.appendChild(f);
       });
       var a = el('a', 'b', 'Pedir por WhatsApp · ' + total); a.href = url; a.target = '_blank'; a.rel = 'noopener'; cesta.appendChild(a);
+      // Antes de abrir WhatsApp se mira otra vez la tienda: mientras tanto pudo agotarse o cambiar de precio.
+      a.onclick = function (e) {
+        e.preventDefault();
+        if (a.getAttribute('aria-disabled')) return;
+        a.setAttribute('aria-disabled', 'true');
+        var w = window.open('about:blank', '_blank'); // se abre ya, porque el teléfono bloquea ventanas que se abren después
+        if (w) w.opener = null;
+        function ir(u) { if (w) w.location.replace(u); else location.href = u; }
+        revisar(lista, true, function (t, d, cambios) {
+          if (d && !cambios.length) return ir(d.url);
+          if (w) w.close();
+          decir(d && d.items.length ? 'Tu lista cambió. Revísala y aprieta de nuevo.' : 'Tu lista quedó vacía.');
+        }, function () { a.removeAttribute('aria-disabled'); ir(url); });
+      };
       charla.scrollTop = charla.scrollHeight;
     }
     function avisame(id) {
@@ -148,6 +191,7 @@
       });
       var trampa = el('input', 't'); trampa.name = 'sitio_web'; trampa.tabIndex = -1; trampa.autocomplete = 'off'; trampa.setAttribute('aria-hidden', 'true');
       if (C.privacidad) { var a = el('a', '', 'Ver privacidad'); a.href = C.privacidad; nota.append(' ', a); }
+      if (!sobre) campos.mensaje.value = ultima; // que al negocio le llegue lo que pidió
       f.append(trampa, err, ok, nota); poner(f); campos.nombre.focus();
       f.onsubmit = function (ev) {
         ev.preventDefault(); ok.disabled = true; err.textContent = '';
@@ -157,7 +201,7 @@
     }
     function mostrar(si) {
       todo.classList.toggle('abierto', si);
-      if (si) { if (!saludo) { saludo = true; if (C.lista) { try { revisar(JSON.parse(sessionStorage.getItem(guardada)) || [], true); } catch (e) {} } decir(C.saludo); botones(C.sugerencias.map(function (s) { return { tipo: 'enviar', texto: s }; })); } campo.focus(); } else abrir.focus();
+      if (si) { if (!saludo) { saludo = true; if (C.lista) { try { revisar(JSON.parse(sessionStorage.getItem(guardada)) || [], true); } catch (e) {} } if (!retomar()) decir(C.saludo); botones(C.sugerencias.map(function (s) { return { tipo: 'enviar', texto: s }; })); } campo.focus(); } else abrir.focus();
     }
     abrir.onclick = function () { mostrar(true); }; cerrar.onclick = function () { mostrar(false); };
     panel.onkeydown = function (e) { if (e.key === 'Escape') mostrar(false); };

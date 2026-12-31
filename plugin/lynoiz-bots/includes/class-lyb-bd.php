@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 7;
+    const VERSION = 8;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -18,6 +18,17 @@ class LYB_BD {
             }
             self::programar();
         });
+    }
+
+    /** Primera vez: revisa el catálogo de corrido, por ratos cortos que un hosting aguanta, hasta terminarlo. Después, una tanda cada vez. */
+    public static function de_corrido($tanda, $listo) {
+        $fin = time() + 15;
+        do {
+            $n = $tanda();
+        } while ($n && !get_option($listo) && time() < $fin);
+        if (!get_option($listo) && !wp_next_scheduled('lyb_cola', ['sigue'])) {
+            wp_schedule_single_event(time(), 'lyb_cola', ['sigue']);
+        }
     }
 
     public static function intervalos($i) {

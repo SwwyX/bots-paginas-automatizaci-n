@@ -51,7 +51,11 @@ class LYB_Pedidos {
 
     /** Venta hecha en el local: con WCPOS o escribiéndole al bot. */
     public static function de_caja($pedido) {
-        return in_array($pedido->get_created_via(), ['woocommerce-pos', LYB_Mostrador::VIA], true);
+        return self::via_caja($pedido->get_created_via());
+    }
+
+    public static function via_caja($via) {
+        return in_array($via, ['woocommerce-pos', LYB_Mostrador::VIA], true);
     }
 
     private static function avisar($pedido, $estados, $nuevo) {

@@ -1,8 +1,11 @@
 (function () {
   document.querySelectorAll('.lyb-dueno').forEach(function (caja) {
-    var resp = caja.querySelector('.lyb-resp'), frase = caja.querySelector('.lyb-escribir'), turno = 0;
+    var resp = caja.querySelector('.lyb-resp'), frase = caja.querySelector('.lyb-escribir'), turno = 0, quieto = 0;
+    // Tras anotar o deshacer, los botones cambian de lugar: un doble toque caería en otro. Se esperan 0,9 s.
+    function calma() { quieto = Date.now() + 900; }
     function el(tag, texto) { var e = document.createElement(tag); if (texto) e.textContent = texto; return e; }
     function boton(texto, hacer) { var b = el('button', texto); b.type = 'button'; b.onclick = function () { b.disabled = true; hacer(); }; return b; }
+    function despues(b) { b.disabled = true; setTimeout(function () { b.disabled = false; }, 900); return b; }
     function mostrar(d) {
       var t = el('table'), cuerpo = t.appendChild(el('tbody')), bs = el('div'), si;
       bs.className = 'lyb-botones';
@@ -16,7 +19,7 @@
         si = boton(d.boton || 'Sí, cambiar', function () { pedir('/confirmar', { id: d.confirmar }); }); si.className = 'lyb-si';
         bs.append(si, boton('No', function () { turno++; resp.replaceChildren(el('p', d.boton ? 'No anoté nada.' : 'No cambié nada.')); }));
       }
-      if (d.deshacer) bs.appendChild(boton('Deshacer', function () { pedir('/deshacer', { id: d.deshacer }); }));
+      if (d.deshacer) bs.appendChild(despues(boton('Deshacer', function () { pedir('/deshacer', { id: d.deshacer }); })));
       resp.replaceChildren.apply(resp, [el('h3', d.titulo)].concat(d.lineas.map(function (l) { return el('p', l); }), d.filas.length ? [t] : [], bs.childNodes.length ? [bs] : []));
       if (resp.getBoundingClientRect().top < 50) resp.scrollIntoView({ block: 'start' });
       // Con el foco en «Sí», una venta se anota con dos Enter.
@@ -25,6 +28,7 @@
     }
     // Sin «datos» es una lectura; con «datos» se envía al bot.
     function pedir(ruta, datos, pregunta) {
+      if (datos && datos.id) quieto = Infinity;
       var mio = ++turno, u = new URL(lybDueno.url), o = { headers: { 'X-WP-Nonce': lybDueno.nonce } };
       if (datos) {
         o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(datos);
@@ -41,13 +45,15 @@
         if (mio !== turno) return; // ya pidió otra cosa
         if (datos && datos.texto) d.frase = datos.texto;
         mostrar(d);
+        if (datos && datos.id) calma();
       }).catch(function (e) {
+        calma();
         if (mio === turno) resp.replaceChildren(el('p', e instanceof TypeError ? (datos && !datos.texto ? 'Se cortó la conexión. Revisa «Cambios hechos aquí» antes de repetir.' : 'No hay conexión. Intenta de nuevo.') : e.message));
       });
     }
     caja.addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-q]');
-      if (b) pedir('', null, b.dataset.q);
+      if (b && Date.now() > quieto) pedir('', null, b.dataset.q);
     });
     if (frase) frase.addEventListener('submit', function (ev) {
       var i = frase.querySelector('input'), t = i.value.trim();

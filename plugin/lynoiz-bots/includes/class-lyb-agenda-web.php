@@ -10,7 +10,7 @@ class LYB_Agenda_Web {
         add_action('template_redirect', [__CLASS__, 'pagina'], 1);
         add_action('rest_api_init', [__CLASS__, 'rutas']);
         add_filter('lyb_respuesta_cliente', function ($r, $n, $mensaje) {
-            if ($r !== null || !LYB_Ajustes::ver('agenda') || !LYB_Agenda::servicios() || !preg_match('/ (?:agend|reserv|pedir (?:una )?hora|tomar (?:una )?hora|una hora |cita |turno|hora disponible|horas disponibles)/', $n)) {
+            if ($r !== null || !LYB_Ajustes::ver('agenda') || !LYB_Agenda::servicios() || !preg_match('/ (?:agend|reserv|pedir (?:una )?hora|tomar (?:una )?hora|una hora |cita |turno|horas? (?:disponible|libre|para (?:el|la|este|manana|hoy) )|(?:hay|tienen|tienes|tendran|quedan?) (?:alguna )?horas? (?!de |cierran|abren))/', $n)) {
                 return $r;
             }
             return ['texto' => 'Puedes ver las horas libres y agendar ahora.', 'productos' => [], 'producto' => 0, 'botones' => [['tipo' => 'enlace', 'texto' => 'Agendar una hora', 'url' => LYB_Agenda::url()]]];
@@ -123,13 +123,13 @@ class LYB_Agenda_Web {
         global $wpdb;
         echo '<div class="wrap"><h1>Agenda</h1><p>Enlace para tus clientes: <a href="' . esc_url(LYB_Agenda::url()) . '">' . esc_html(LYB_Agenda::url()) . '</a>. También puedes poner [lynoiz_agenda] en cualquier página.</p>';
         $filas = $wpdb->get_results($wpdb->prepare('SELECT * FROM ' . LYB_BD::tabla('reservas') . " WHERE estado='confirmada' AND fin > %d ORDER BY inicio LIMIT 200", time()));
-        echo '<table class="widefat striped"><thead><tr><th>Cuándo</th><th>Servicio</th><th>Cliente</th><th>Google</th><th></th></tr></thead><tbody>';
+        echo '<div style="overflow-x:auto"><table class="widefat striped"><thead><tr><th>Cuándo</th><th>Servicio</th><th>Cliente</th><th>Google</th><th></th></tr></thead><tbody>';
         foreach ($filas as $f) {
             echo '<tr><td>' . esc_html(ucfirst(LYB_Agenda::fecha($f->inicio))) . '</td><td>' . esc_html($f->servicio) . '</td><td>' . esc_html($f->nombre) . '<br>' . esc_html($f->correo) . '<br>' . esc_html($f->telefono) . ($f->nota ? '<br>' . esc_html($f->nota) : '') . '</td><td>'
                 . esc_html(['no' => 'Sin conectar', 'crear' => 'Por subir', 'listo' => 'Al día', 'borrar' => 'Por borrar'][$f->google] ?? '') . '</td><td><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" onsubmit="return confirm(\'Se cancelará la hora y se avisará al cliente por correo.\')"><input type="hidden" name="action" value="lyb_cancelar"><input type="hidden" name="id" value="' . (int) $f->id . '">';
             wp_nonce_field("lyb_cancelar_$f->id");
             echo '<button class="button">Cancelar hora</button></form></td></tr>';
         }
-        echo ($filas ? '' : '<tr><td colspan="5">No hay horas agendadas.</td></tr>') . '</tbody></table></div>';
+        echo ($filas ? '' : '<tr><td colspan="5">No hay horas agendadas.</td></tr>') . '</tbody></table></div></div>';
     }
 }

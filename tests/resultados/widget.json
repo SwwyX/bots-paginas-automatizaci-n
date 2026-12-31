@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T01:24:22+00:00",
+    "fecha": "2026-12-31T02:28:44+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -103,6 +103,46 @@
             },
             {
                 "caso": "página ajena en otro origen (CORS)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agrega y calcula el total escribiendo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si se agota mientras conversan, lo saca y avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si cambia el precio, lo corrige y avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la conversación sigue al recargar, sin precios viejos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "y sigue sabiendo de qué hablaban",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si se agota con la página cerrada, avisa al volver",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "saca un producto escribiendo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "al dejar datos, va lo que pidió",
                 "ok": true,
                 "error": ""
             },

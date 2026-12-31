@@ -142,6 +142,9 @@ class LYB_Preguntas {
         if ($queda !== '' && !$periodos && !$mas) {
             return null; // «cuántos colombia vendí», sin fecha: lo responde la consulta del producto
         }
+        if ($periodos && $periodos[0][1] > $ahora) {
+            return self::no_seguro('Esa fecha todavía no llega.');
+        }
         [$q, $desde, $hasta, $nombre] = $periodos[0] ?? ($mas ? [null, self::dia($ahora, '-29 days'), $ahora, 'los últimos 30 días'] : array_merge(['ventas-hoy'], array_slice(self::tramo('ventas-hoy', $ahora), 0, 2), ['hoy']));
         $de = preg_replace('/^de el /', 'del ', "de $nombre");
         if ($queda !== '') {

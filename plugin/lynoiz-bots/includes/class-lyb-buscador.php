@@ -18,7 +18,7 @@ class LYB_Buscador {
             }
         }, 20, 3);
         add_action('deleted_post', [__CLASS__, 'sacar']);
-        add_action('lyb_cola', [__CLASS__, 'tanda']);
+        add_action('lyb_cola', function () { LYB_BD::de_corrido([__CLASS__, 'tanda'], 'lyb_indice_listo'); });
     }
 
     /**
@@ -66,6 +66,35 @@ class LYB_Buscador {
         return min(strlen($a), strlen($b)) >= 5 && $igual >= 4 && $igual >= 0.66 * max(strlen($a), strlen($b));
     }
 
+    /** @return bool si la palabra aparece en varios productos: sola no dice de cuál servicio se habla */
+    public static function comun($p) {
+        global $wpdb;
+        $l = '% ' . $wpdb->esc_like($p) . ' %';
+        return (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM (SELECT 1 FROM ' . LYB_BD::tabla('indice') . ' WHERE nombre LIKE %s OR resto LIKE %s LIMIT 3) x', $l, $l)) > 2;
+    }
+
+    /** @return string[] palabras del mensaje que no hablan de este producto: con alguna, el cliente ya cambió de tema */
+    public static function ajenas($id, $mensaje) {
+        global $wpdb;
+        $de = explode(' ', trim((string) $wpdb->get_var($wpdb->prepare("SELECT CONCAT(nombre,' ',resto) FROM " . self::tabla() . ' WHERE producto=%d', $id))));
+        $neutras = self::palabras('entonces ahora aun tambien unidad cobran costaria costo sale salen sera seria son total cada oferta descuento color talla tamaño medida trae incluye grande chico hoy mañana bien gracias oye ok ah dime decir saber interesa interesado reservar reserva pedir encargar uso foto fotos kg kilo gramos comprarlo comprarla llevarlo llevarla llevo quedo quedara volver vuelve llega cuanto stock tiene hartos hartas mas menos otro otra');
+        return array_values(array_filter(self::palabras($mensaje), function ($p) use ($de, $neutras) {
+            if (ctype_digit($p[0]) || strlen($p) < 3 || in_array($p, $neutras, true)) {
+                return false;
+            }
+            foreach ($de as $d) {
+                if (self::calza($p, $d) || self::parecidas($p, $d)) {
+                    return false;
+                }
+            }
+            return true;
+        }));
+    }
+
+    private static function tabla() {
+        return LYB_BD::tabla('indice');
+    }
+
     public static function sacar($id) {
         global $wpdb;
         $wpdb->delete(LYB_BD::tabla('indice'), ['producto' => (int) $id]);
@@ -78,13 +107,15 @@ class LYB_Buscador {
             self::sacar($id);
             return;
         }
-        $cats = implode(' ', wp_list_pluck(get_the_terms($id, 'product_cat') ?: [], 'name')) . ' ' . implode(' ', wp_list_pluck(get_the_terms($id, 'product_tag') ?: [], 'name'));
+        $cats = implode(' ', wp_list_pluck(array_filter(get_the_terms($id, 'product_cat') ?: [], function ($c) { return $c->term_id !== (int) get_option('default_product_cat'); }), 'name'));
+        $marcas = implode(' ', wp_list_pluck(get_the_terms($id, 'product_tag') ?: [], 'name'));
         $atributos = '';
         foreach ($p->get_attributes() as $a) {
             $atributos .= ' ' . (is_object($a) ? implode(' ', $a->is_taxonomy() ? wp_list_pluck($a->get_terms() ?: [], 'name') : $a->get_options()) : $a);
         }
         $nombre = ' ' . implode(' ', self::palabras(self::con_te($p->get_name(), true) . ' ' . $p->get_sku())) . ' ';
-        $resto = ' ' . implode(' ', self::palabras(self::con_te("$cats $atributos ", true) . self::con_te(mb_substr(wp_strip_all_tags($p->get_short_description() . ' ' . $p->get_description()), 0, 1500)))) . ' ';
+        // Antes del punto van las categorías: dicen qué es el producto, no solo de qué habla.
+        $resto = ' ' . implode(' ', self::palabras(self::con_te($cats, true))) . ' . ' . implode(' ', self::palabras(self::con_te("$marcas $atributos ", true) . self::con_te(mb_substr(wp_strip_all_tags($p->get_short_description() . ' ' . $p->get_description()), 0, 1500)))) . ' ';
         $wpdb->replace(LYB_BD::tabla('indice'), ['producto' => $id, 'nombre' => mb_substr($nombre, 0, 250), 'resto' => $resto]);
     }
 
@@ -94,6 +125,7 @@ class LYB_Buscador {
         $cuantos = (int) $cuantos ?: 300;
         $desde = (int) get_option('lyb_indice_va', 0);
         $ids = $wpdb->get_col($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE post_type='product' AND post_status='publish' AND ID > %d ORDER BY ID LIMIT %d", $desde, $cuantos));
+        _prime_post_caches($ids);
         array_map([__CLASS__, 'indexar'], $ids);
         $fin = count($ids) < $cuantos;
         update_option('lyb_indice_va', $fin ? 0 : (int) end($ids), false);
@@ -103,8 +135,12 @@ class LYB_Buscador {
         return count($ids);
     }
 
-    /** @return int[] ids de producto, del más parecido al menos */
-    public static function buscar($texto, $limite = 4) {
+    /**
+     * @param bool  $categoria La categoría vale tanto como el nombre: «café» encuentra todo lo que está en Café, aunque no lo diga el nombre.
+     * @param float $tope      Solo lo que hay y cuesta esto o menos.
+     * @return int[] ids de producto, del más parecido al menos
+     */
+    public static function buscar($texto, $limite = 4, $categoria = false, $tope = 0.0) {
         global $wpdb;
         $t = LYB_BD::tabla('indice');
         if (!get_option('lyb_indice_listo')) {
@@ -117,8 +153,8 @@ class LYB_Buscador {
         if (!$palabras) {
             return [];
         }
-        $filas = self::candidatos($palabras);
-        $r = self::puntuar($filas, $palabras);
+        $filas = self::candidatos($palabras, $categoria, $tope);
+        $r = self::puntuar($filas, $palabras, 0.0, $categoria);
         if (!$r) {
             $corregidas = self::corregir($palabras);
             if ($corregidas && $corregidas !== $palabras) {
@@ -127,12 +163,15 @@ class LYB_Buscador {
                 foreach ($corregidas as $i => $c) {
                     $clara = $clara || (strlen($c) >= 6 && $c !== $palabras[$i] && levenshtein($c, $palabras[$i]) === 1);
                 }
-                $r = self::puntuar(self::candidatos($corregidas), $corregidas, $clara ? 0.0 : 0.5);
+                $r = self::puntuar(self::candidatos($corregidas, $categoria, $tope), $corregidas, $clara ? 0.0 : 0.5, $categoria);
             }
         } elseif ($raras = self::sin_calce($palabras, $filas)) {
             // «cafetra verde»: el color calza, pero falta corregir la otra palabra.
             // Si hay varias palabras parecidas («blanza»: blanca o balanza), sirve la que calza con el resto.
-            $base = array_replace($palabras, self::corregir($raras, $opciones));
+            // Lo que no se encuentra ni se corrige («ola», «tenes») no cuenta en contra.
+            $arreglo = self::corregir($raras, $opciones);
+            $sobran = array_filter(self::sin_calce($palabras, $filas, 1), function ($p, $i) use ($arreglo) { return ($arreglo[$i] ?? $p) === $p; }, ARRAY_FILTER_USE_BOTH);
+            $base = array_replace($palabras, $arreglo);
             $pruebas = [$base];
             foreach ($opciones as $i => $lista) {
                 foreach (array_slice($lista, 0, 5) as $v) {
@@ -140,7 +179,8 @@ class LYB_Buscador {
                 }
             }
             foreach (array_slice(array_unique($pruebas, SORT_REGULAR), 0, 8) as $corregidas) {
-                if ($corregidas !== $palabras && ($mejor = self::puntuar(self::candidatos($corregidas), $corregidas, 1.0))) {
+                $utiles = array_values(array_diff_key($corregidas, $sobran));
+                if ($corregidas !== $palabras && $utiles && ($mejor = self::puntuar(self::candidatos($utiles, $categoria, $tope), $utiles, 1.0, $categoria))) {
                     $r = $mejor;
                     break;
                 }
@@ -150,30 +190,31 @@ class LYB_Buscador {
     }
 
     /** Palabras que no aparecen en ninguno de los productos encontrados, con su posición. */
-    private static function sin_calce($palabras, $filas) {
+    private static function sin_calce($palabras, $filas, $largo = 5) {
         $todas = [];
         foreach ($filas as $f) {
             $todas += array_flip(explode(' ', trim("$f->nombre $f->resto")));
         }
-        return array_filter($palabras, function ($p) use ($todas) {
+        return array_filter($palabras, function ($p) use ($todas, $largo) {
             foreach ($todas as $q => $_) {
                 if (self::calza($p, (string) $q)) {
                     return false;
                 }
             }
-            return !ctype_digit($p) && strlen($p) >= 5;
+            return !ctype_digit($p) && strlen($p) >= $largo;
         });
     }
 
-    private static function candidatos($palabras) {
+    private static function candidatos($palabras, $categoria = false, $tope = 0.0) {
         global $wpdb;
         $t = LYB_BD::tabla('indice');
         $o = [];
         foreach ($palabras as $p) {
             $l = '% ' . $wpdb->esc_like(strlen($p) >= 5 ? substr($p, 0, max(4, strlen($p) - 1)) : $p) . (strlen($p) < 4 ? ' %' : '%');
-            $o[] = $wpdb->prepare('(nombre LIKE %s)*3 + (resto LIKE %s)', $l, $l);
+            $o[] = $wpdb->prepare('(nombre LIKE %s)*3 + (resto LIKE %s)', $l, $l) . ($categoria ? $wpdb->prepare(" + (SUBSTRING_INDEX(resto,'.',1) LIKE %s)*3", $l) : '');
         }
-        return $wpdb->get_results("SELECT * FROM (SELECT producto, nombre, resto, (" . implode(' + ', $o) . ") AS pts FROM $t) x WHERE pts > 0 ORDER BY pts DESC, producto LIMIT 100");
+        $donde = $tope > 0 ? $wpdb->prepare(" WHERE producto IN (SELECT product_id FROM {$wpdb->prefix}wc_product_meta_lookup WHERE stock_status='instock' AND min_price <= %f)", $tope) : '';
+        return $wpdb->get_results("SELECT * FROM (SELECT producto, nombre, resto, (" . implode(' + ', $o) . ") AS pts FROM $t$donde) x WHERE pts > 0 ORDER BY pts DESC, producto LIMIT 100");
     }
 
     private static function calza($p, $q) {
@@ -184,23 +225,30 @@ class LYB_Buscador {
         return $corta >= 4 && !ctype_digit($p) && strncmp($p, $q, $corta) === 0 && abs(strlen($p) - strlen($q)) <= 3 ? 0.8 : 0.0;
     }
 
-    private static function puntuar($filas, $palabras, $minimo = 0.0) {
+    private static function puntuar($filas, $palabras, $minimo = 0.0, $categoria = false) {
         $pts = [];
+        $con_letras = array_filter($palabras, function ($p) { return !preg_match('/^\d|^[a-z]$|^(?:kg|ml|cm|mm)$/', $p); });
         foreach ($filas as $f) {
             $suma = 0.0;
             $halladas = 0;
             $en_nombre = 0;
+            $con_sentido = !$con_letras;
+            $es = $categoria && strpos($f->resto, '.') ? explode(' ', trim(strstr($f->resto, '.', true))) : [];
             $nombre = explode(' ', trim($f->nombre));
             $resto = explode(' ', trim($f->resto));
             foreach ($palabras as $p) {
                 $n = max(array_map(function ($q) use ($p) { return self::calza($p, $q); }, $nombre));
                 $r = max(array_map(function ($q) use ($p) { return self::calza($p, $q); }, $resto));
+                $c = $es ? max(array_map(function ($q) use ($p) { return self::calza($p, $q); }, $es)) : 0;
+                $n = max($n, $c * 1.05); // lo que está en Café va antes que una caja que nombra cafés
                 $suma += max($n * 3, $r);
                 $halladas += $n || $r ? 1 : 0;
-                $en_nombre += $n && !ctype_digit($p) ? 1 : 0;
+                $con_sentido = $con_sentido || (($n || $r) && in_array($p, $con_letras, true));
+                $en_nombre += $n && !ctype_digit($p) && strlen($p) > 1 ? 1 : 0; // la «g» de «250 g» no nombra a nadie
             }
             // Con una palabra suelta de la descripción no basta: mostraría cosas que nadie pidió.
-            if ($halladas / count($palabras) >= max($minimo, 0.01) && ($en_nombre || $halladas >= max(1, ceil(count($palabras) * 0.6)))) {
+            // Y «blend de 250 g» no es cualquier cosa de 250 g.
+            if ($con_sentido && $halladas / count($palabras) >= max($minimo, 0.01) && ($en_nombre || $halladas >= max(1, ceil(count($palabras) * 0.6)))) {
                 $pts[(int) $f->producto] = $suma + $halladas / count($palabras) - count($nombre) * 0.01;
             }
         }
@@ -214,7 +262,7 @@ class LYB_Buscador {
         $opciones = [];
         global $wpdb;
         $vocabulario = [];
-        foreach ($wpdb->get_col('SELECT nombre FROM ' . LYB_BD::tabla('indice') . ' LIMIT 20000') as $n) {
+        foreach ($wpdb->get_col('SELECT nombre FROM ' . LYB_BD::tabla('indice') . ' LIMIT 60000') as $n) {
             foreach (explode(' ', trim($n)) as $v) {
                 $vocabulario[$v] = true;
             }

@@ -47,6 +47,17 @@ foreach (range(1, 20) as $s) caso($F, "pedidos al azar n.º $s", function () use
     }
 });
 
+$F = 'Cuentas: la cuenta para empresas grandes da lo mismo';
+$V = new WC_Product_Variable(); $at = new WC_Product_Attribute(); $at->set_name('Peso'); $at->set_options(['1', '2']); $at->set_variation(true); $V->set_props(['name' => 'Variable', 'status' => 'publish', 'attributes' => [$at], 'manage_stock' => true, 'stock_quantity' => 40]); $VP = $V->save();
+foreach ([['1', null], ['2', 7]] as [$x, $st]) { $w = new WC_Product_Variation(); $w->set_props(['parent_id' => $VP, 'attributes' => ['peso' => $x], 'regular_price' => 1000, 'status' => 'publish', 'manage_stock' => $st !== null]); $st !== null && $w->set_stock_quantity($st); $VV[] = $w->save(); } WC_Product_Variable::sync($VP);
+$dos = function (callable $f) { $a = LYB_Informes::$muchos; $n = $f(); LYB_Informes::$muchos = 0; try { $g = $f(); } finally { LYB_Informes::$muchos = $a; } return [$n, $g]; };
+foreach (range(41, 60) as $s) caso($F, "pedidos al azar n.º $s", function () use ($s, $azar, $borrar, $dia, $mes, $dos, $pedido, $VV, $VP) {
+    $borrar(); wc_update_product_stock($VP, 40); wc_update_product_stock($VV[1], 7); mt_srand($s); foreach (range(1, 12) as $_) $azar(mt_rand($dia(-40)->getTimestamp(), time() - 5)); $o = $pedido([$VV[0] => mt_rand(1, 9), $VV[1] => mt_rand(1, 3)]);
+    foreach ([[$dia(-44)->getTimestamp(), time() + 1], [$mes->getTimestamp(), time() + 1], [$dia(-20)->getTimestamp(), $dia(-3)->getTimestamp()], [$dia(5)->getTimestamp(), $dia(6)->getTimestamp()]] as [$a, $b]) { [$n, $g] = $dos(function () use ($a, $b) { $v = LYB_Informes::ventas($a, $b); foreach (['total', 'caja', 'sin_detalle'] as $k) $v[$k] = round($v[$k], 2); foreach ($v['productos'] as $k => $p) $v['productos'][$k]['total'] = round($p['total'], 2); ksort($v['productos']); return $v; }); igual(true, $n['cuadra']); igual($n, $g); }
+    [$n, $g] = $dos(['LYB_Informes', 'dias_que_quedan']); cierto(count($n) >= 2, 'sin productos'); igual($n, $g); [$n, $g] = $dos(function () { return LYB_Bot_Dueno::responder('sin-venta'); }); igual($n, $g);
+});
+foreach ($VV as $x) wp_delete_post($x, true); wp_delete_post($VP, true);
+
 $F = 'Cuentas: la venta cuenta el día en que se paga';
 $lun = new DateTimeImmutable('2026-03-02 12:00', $tz); $mie = $lun->modify('+2 days'); $en = function ($d) { $v = LYB_Informes::ventas($d->setTime(0, 0)->getTimestamp(), $d->setTime(0, 0)->modify('+1 day')->getTimestamp()); return [$v['pedidos'], (int) round($v['total']), $v['cuadra']]; };
 foreach ([['bacs', 'web', 'miércoles'], ['webpay', 'web', 'miércoles'], ['', 'checkout', 'miércoles'], ['cod', 'checkout', 'lunes'], ['bacs', 'admin', 'lunes']] as [$m, $via, $e]) foreach (['processing', 'completed'] as $s) caso($F, "$m por $via, $s: $e", function () use ($m, $via, $e, $s, $borrar, $pedido, $P, $lun, $mie, $en) { $borrar(); $o = $pedido([$P['Zafiro'] => 1], 'on-hold'); $o->set_payment_method($m); $o->set_created_via($via); $o->set_date_created($lun->getTimestamp()); $o->save(); igual([[0, 0, true], [0, 0, true]], [$en($lun), $en($mie)]); $o->set_date_paid($mie->getTimestamp()); $o->set_status($s); $o->save(); $x = [1, (int) $o->get_total(), true]; igual($e === 'lunes' ? [$x, [0, 0, true]] : [[0, 0, true], $x], [$en($lun), $en($mie)]); });

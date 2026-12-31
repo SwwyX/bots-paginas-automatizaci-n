@@ -3,8 +3,8 @@ defined('ABSPATH') || exit;
 
 /** Descarga de pedidos para Excel, con el estado de este momento. */
 class LYB_Exportar {
-    const TITULOS = ['Pedido', 'Fecha', 'Estado', 'Cliente', 'Correo', 'Teléfono', 'Productos', 'Total', 'Devuelto', 'Pago', 'Envío', 'Dirección', 'Nota del cliente', 'Dónde', 'Fecha de pago'];
-    const PERIODOS = ['30' => 'Últimos 30 días', '365' => 'Últimos 12 meses', '0' => 'Todos'];
+    const TITULOS = ['Pedido', 'Fecha', 'Estado', 'Cliente', 'Correo', 'Teléfono', 'Productos', 'Total', 'Devuelto', 'Pago', 'Envío', 'Dirección', 'Nota del cliente', 'Dónde', 'Fecha de pago', 'Total menos devuelto'];
+    const PERIODOS = ['7' => 'Últimos 7 días', '30' => 'Últimos 30 días', '365' => 'Últimos 12 meses', '0' => 'Todos'];
 
     public static function iniciar() {
         add_action('admin_post_lyb_pedidos', [__CLASS__, 'descargar']);
@@ -15,7 +15,7 @@ class LYB_Exportar {
         wp_nonce_field('lyb_pedidos');
         echo '<label for="lyb-periodo">Descargar mis pedidos en Excel</label><select id="lyb-periodo" name="dias">';
         foreach (self::PERIODOS as $k => $t) {
-            echo '<option value="' . esc_attr($k) . '">' . esc_html($t) . '</option>';
+            echo '<option value="' . esc_attr($k) . '"' . selected((string) $k, '30', false) . '>' . esc_html($t) . '</option>';
         }
         echo '</select><button>Descargar</button><p>El archivo lleva datos de tus clientes. Guárdalo solo tú.</p></form>';
     }
@@ -67,14 +67,19 @@ class LYB_Exportar {
         $poner(self::TITULOS, true);
         // Se avanza por ID: si entra un pedido durante la descarga, ninguno se repite ni se salta.
         $ids = wc_get_orders(['type' => 'shop_order', 'status' => array_diff(array_keys(wc_get_order_statuses()), ['wc-checkout-draft']), 'limit' => -1, 'return' => 'ids', 'orderby' => 'date', 'order' => 'DESC']
-            + ($dias ? ['date_created' => '>=' . (time() - $dias * DAY_IN_SECONDS)] : []));
-        foreach ($ids as $i => $id) {
-            if ($p = wc_get_order($id)) {
-                $poner(self::datos($p));
+            + ($dias ? ['date_created' => '>=' . (new DateTimeImmutable('today', wp_timezone()))->modify('-' . ($dias - 1) . ' days')->setTime(0, 0)->getTimestamp()] : []));
+        foreach (array_chunk($ids, 200) as $tanda) {
+            // De a 200 juntos: con miles de pedidos, abrirlos uno por uno se demora varias veces más.
+            $ps = [];
+            foreach (wc_get_orders(['type' => 'shop_order', 'status' => 'any', 'post__in' => $tanda, 'limit' => 200]) as $p) {
+                $ps[$p->get_id()] = $p;
             }
-            if ($i % 200 === 199) {
-                wp_cache_flush_runtime();
+            foreach ($tanda as $id) {
+                if ($p = $ps[$id] ?? wc_get_order($id)) {
+                    $poner(self::datos($p));
+                }
             }
+            wp_cache_flush_runtime();
         }
         $bien = (!$con_zip || fwrite($f, '</sheetData></worksheet>')) && fclose($f);
         $sale = $hoja . ($con_zip ? '.xlsx' : '.csv');
@@ -91,7 +96,7 @@ class LYB_Exportar {
         }
         return [(string) $p->get_order_number(), $p->get_date_created(), wc_get_order_status_name($p->get_status()), $t($p->get_formatted_billing_full_name()), $t($p->get_billing_email()), $t($p->get_billing_phone()),
             implode(', ', $items), (float) $p->get_total(), (float) $p->get_total_refunded(), $t($p->get_payment_method_title()), $t($p->get_shipping_method()),
-            $t($p->get_formatted_shipping_address() ?: $p->get_formatted_billing_address()), $t($p->get_customer_note()), LYB_Pedidos::de_caja($p) ? 'Local' : 'Web', $p->get_date_paid() ?: ''];
+            $t($p->get_formatted_shipping_address() ?: $p->get_formatted_billing_address()), $t($p->get_customer_note()), LYB_Pedidos::de_caja($p) ? 'Local' : 'Web', $p->get_date_paid() ?: '', (float) $p->get_total() - (float) $p->get_total_refunded()];
     }
 
     /** Todo texto va marcado como texto (inlineStr): Excel nunca lo ejecuta como fórmula. */

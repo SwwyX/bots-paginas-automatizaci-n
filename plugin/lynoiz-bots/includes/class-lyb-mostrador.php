@@ -23,7 +23,7 @@ class LYB_Mostrador {
     /** @return array|null null si no es una venta; error; o lineas [[cantidad, nombre]] y pago */
     public static function leer($texto) {
         $num = '(?:\d{1,3}|un par de|' . implode('|', array_reverse(array_keys(LYB_Lista::NUMEROS))) . ')(?![\d.,]*\d)(?! ?' . LYB_Cambios::MEDIDAS . ')';
-        $t = strtolower(remove_accents($texto));
+        $t = LYB_Lista::cifras(str_replace('×', 'x', strtolower(remove_accents(str_replace('×', 'x', $texto)))));
         $t = str_replace(['¿', '?', '¡', '!', '"', '«', '»', ':', '(', ')'], ' ', $t);
         $t = ' ' . trim(preg_replace('/\s+/u', ' ', $t), ' .,') . ' ';
         if (!preg_match('/^(.*?) (?:[vb]e?nd[ie]\w*|venta|se (?:me )?(?:llev|fue)\w*|(?:me|nos) (?:llev|compr)(?:o|aron)|compraron|llevaron) (.*)$/', $t, $m)) {
@@ -46,10 +46,37 @@ class LYB_Mostrador {
         if (preg_match("/^(?:$num)?$/", $t)) { // «colombia vendí 2»
             $t = trim("$t $antes");
         }
-        $t = preg_replace('/(^| )(\d+) ?x (?=[a-z#])/', '$1$2 ', $t);
+        $t = preg_replace('/^mil (?=[a-z#])/', '1000 ', $t);
+        // «mesa 4», «boleta 123», «a las 17:30»: es de la venta, no del producto.
+        $t = trim(preg_replace('/(?: a las? \d{1,2}(?:[ .:]\d{2})?(?: ?(?:hrs?|horas?|am|pm))?| (?:(?:al?|del?|la|el|para|en|con) )*(?:cliente|mesa|boleta|factura|ticket|folio)(?: (?:n|nro|numero))? ?\d+)(?= |$)/', ' ', $t));
+        if (preg_match('/(?<![a-z\d])\d ?x ?\d(?!\d)|^\d+ ?[+\/] ?\d/', $t) || preg_match('/ (?:descuento|dcto|rebaja|rebajad[oa]s?|fiad[oa]s?|cortesia|mitad de precio|(?:pagaron|pago|cobre|abono) \$? ?\d[\d.]*|(?<! caja )(?<! set )de regalo|regalad[oa]s?|gratis)(?=[ ,.])|\d ?(?:%|por ?ciento)/', " $t ")) {
+            return ['error' => 'La venta se anota con el precio de la tienda: aquí no van descuentos, promociones, regalos ni fiados. Si cobraste otro monto, anótala en WooCommerce → Pedidos.'];
+        }
+        $t = preg_replace('/(^| )(\d+) ?(?:x|-) ?(?=[a-z#])/', '$1$2 ', $t);
+        $t = preg_replace('/(^|,| y )\s*x ?(\d+) (?=[a-z#])/', '$1 $2 ', $t);
         $t = preg_replace('/(^|,| y )\s*([a-z#][^,]*?) x ?(\d+)(?=\s*(?:,| y |$))/', '$1 $3 $2', $t);
         $t = trim(preg_replace('/\s+/', ' ', $t));
         $hay_numero = preg_match("/(?:^| )$num [a-z#]/", $t);
+        // «etiopia 3» y «filtros 4, prensa 1»: la cantidad va al final. «blend 250» no: 250 es el tamaño.
+        if (preg_match('/^[a-z#].*(?:[^#\d])\d{1,3}$/', $t) && !preg_match("/^$num /", $t)) {
+            $partes = preg_split('/(?:,| y )+ ?/', $t);
+            $al_final = [];
+            foreach ($partes as $x) {
+                if (preg_match('/^(#\d+|[a-z]\D*(?:[a-z]\d+\D*)*) (\d{1,3})$/', trim($x), $y)) {
+                    $p = $y[1][0] === '#' ? null : wc_get_product(LYB_Buscador::buscar(LYB_Buscador::con_te($y[1], true), 1)[0] ?? 0);
+                    $al_final[] = $p && LYB_Cambios::sobra($p, $y[2]) === '' ? "1 $y[1] $y[2]" : "$y[2] $y[1]";
+                }
+            }
+            if (count($al_final) === count($partes)) {
+                $t = implode(', ', $al_final);
+                $hay_numero = true;
+            } elseif ($hay_numero) {
+                return ['error' => 'No me quedó clara la venta: pon la cantidad antes de cada producto. ' . self::EJEMPLO];
+            }
+        }
+        if ($duda = LYB_Lista::por_caja($t)) {
+            return ['error' => $duda];
+        }
         if (preg_match('/ (?:ayer|anteayer|antier|semana|semanas|mes|dias)(?= )/', " $t ")) {
             return $hay_numero && !preg_match('/^\d+ (?:dias|semanas|mes)/', $t) ? ['error' => 'Aquí se anotan las ventas de este momento. Una de otro día se agrega en WooCommerce → Pedidos, con su fecha.'] : null;
         }
@@ -64,7 +91,7 @@ class LYB_Mostrador {
         }
         if (!$hay_numero) {
             // «vendí un colombia» y «vendí colombia» son una unidad, pero solo si de verdad es un producto.
-            return $t !== '' && LYB_Buscador::buscar(LYB_Buscador::con_te($t, true)) ? ['lineas' => [[1, self::nombre($t)]], 'pago' => $pago] : null;
+            return $t !== '' && ($t[0] === '#' || LYB_Buscador::buscar(LYB_Buscador::con_te($t, true))) ? ['lineas' => [[1, self::nombre($t)]], 'pago' => $pago] : null;
         }
         $t = preg_replace("/^.*?(?=(?<![a-z\d])$num [a-z#])/", '', $t, 1);
         $lineas = [];
@@ -98,10 +125,13 @@ class LYB_Mostrador {
         $cantidad = [];
         foreach ($o['lineas'] as $i => [$q, $nombre]) {
             $id = preg_match('/^#(\d+)$/', $nombre, $m) ? (int) $m[1] : 0;
+            if (!$id && preg_match('/ \d{1,3} (?!' . LYB_Cambios::MEDIDAS . ')[a-z]{3,}/', $nombre) && LYB_Cambios::sobra_en($nombre)) {
+                return self::no('Separa cada producto con una coma. ' . self::EJEMPLO);
+            }
             $p = LYB_Cambios::elegir(['campo' => 'venta', 'nombre' => $nombre], $id);
             if (is_array($p)) {
                 if (empty($p['opciones'])) {
-                    return self::no($id ? 'Ese producto no existe o no tienes permiso para venderlo.' : "No encontré «{$nombre}» entre tus productos publicados.");
+                    return self::no($p['motivo'] ?? ($id ? 'Ese producto no existe o no tienes permiso para venderlo.' : "No encontré «{$nombre}» entre tus productos publicados."));
                 }
                 if (preg_match('/ y |,/', $nombre)) {
                     return self::no('Dime cuántos de cada uno. ' . self::EJEMPLO);
@@ -113,7 +143,7 @@ class LYB_Mostrador {
                     $x = ['texto' => $x['texto'], 'frase' => 'vendí ' . implode(' y ', array_map(function ($y) { return "$y[0] $y[1]"; }, $l)) . ($o['pago'] ? " con {$o['pago']}" : '')];
                 }
                 unset($x);
-                $p['titulo'] = count($o['lineas']) > 1 && !$id ? "¿Cuál «{$nombre}»?" : $p['titulo'];
+                $p['titulo'] = count($o['lineas']) > 1 && !$id && count($p['opciones']) > 1 ? "¿Cuál «{$nombre}»?" : $p['titulo'];
                 return $p;
             }
             $cantidad[$p->get_id()] = ($cantidad[$p->get_id()] ?? 0) + $q;
