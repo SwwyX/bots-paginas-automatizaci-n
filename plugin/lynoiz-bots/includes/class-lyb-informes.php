@@ -27,6 +27,12 @@ class LYB_Informes {
         // Primero la lista completa: así, si un pedido cambia mientras se cuenta, ninguno se salta ni se repite.
         $todos = [];
         foreach (['date_created', 'date_paid'] as $fecha) {
+            if ($fecha === 'date_paid' && !\Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled()) {
+                // Con el guardado antiguo, WooCommerce busca el pago cruzando wp_postmeta consigo misma: con miles de pedidos tarda demasiado.
+                global $wpdb;
+                $todos = array_merge($todos, $wpdb->get_col($wpdb->prepare("SELECT p.ID FROM $wpdb->postmeta m JOIN $wpdb->posts p ON p.ID=m.post_id WHERE m.meta_key='_date_paid' AND m.meta_value+0>=%d AND m.meta_value+0<%d AND p.post_type='shop_order' AND p.post_status IN ('" . implode("','", self::VENDIDO) . "')", $desde, $hasta)));
+                continue;
+            }
             $todos = array_merge($todos, wc_get_orders(['type' => 'shop_order', 'status' => self::VENDIDO, 'limit' => -1, 'return' => 'ids', $fecha => $desde . '...' . ($hasta - 1)]));
         }
         $todos = array_values(array_unique(array_map('intval', $todos)));

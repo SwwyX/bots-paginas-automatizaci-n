@@ -1,6 +1,6 @@
 {
  "tipo": "simulado",
- "fecha": "2026-12-31T03:20:22.718381+00:00",
+ "fecha": "2026-12-31T03:38:48.190756+00:00",
  "funciones": {
   "Instalación desde cero: express": [
    {
@@ -564,13 +564,13 @@
    },
    {
     "caso": "caja: anular devuelve las unidades",
-    "ok": false,
-    "error": "locator.click: Timeout 9000ms exceeded."
+    "ok": true,
+    "error": ""
    },
    {
     "caso": "caja: en un teléfono se lee completa",
-    "ok": false,
-    "error": "locator.waitFor: Timeout 9000ms exceeded."
+    "ok": true,
+    "error": ""
    },
    {
     "caso": "cliente: dos preguntas en un mensaje",

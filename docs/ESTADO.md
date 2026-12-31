@@ -30,6 +30,10 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Aviso: se está acabando | simulado | 19 de 19 | 0 |
 | Aviso: agotado | simulado | 18 de 18 | 0 |
 | Aviso: volvió a tener stock | simulado | 16 de 16 | 0 |
+| Bases listas para reutilizar (guardado antiguo) | simulado | 26 de 26 | 0 |
+| Copiar la configuración a otra página (guardado antiguo) | simulado | 27 de 27 | 0 |
+| Bases listas para reutilizar | simulado | 26 de 26 | 0 |
+| Copiar la configuración a otra página | simulado | 27 de 27 | 0 |
 | Bot clientes: encuentra el producto (guardado antiguo) | simulado | 24 de 24 | 0 |
 | Bot clientes: precio y stock reales (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Bot clientes: no inventa (guardado antiguo) | simulado | 24 de 24 | 0 |
@@ -93,6 +97,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Compra por la web de punta a punta (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Compra por la web de punta a punta | simulado | 16 de 16 | 0 |
 | Cuentas: ventas contra un cálculo aparte (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Cuentas: la cuenta para empresas grandes da lo mismo (guardado antiguo) | simulado | 20 de 20 | 0 |
 | Cuentas: la venta cuenta el día en que se paga (guardado antiguo) | simulado | 15 de 15 | 0 |
 | Cuentas: el Excel suma lo mismo que el informe (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Cuentas: si no cuadra, no da el número (guardado antiguo) | simulado | 18 de 18 | 0 |
@@ -100,6 +105,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Cuentas: entiende la pregunta o no responde (guardado antiguo) | simulado | 45 de 45 | 0 |
 | Cuentas: stock contra una lista aparte (guardado antiguo) | simulado | 18 de 18 | 0 |
 | Cuentas: ventas contra un cálculo aparte | simulado | 20 de 20 | 0 |
+| Cuentas: la cuenta para empresas grandes da lo mismo | simulado | 20 de 20 | 0 |
 | Cuentas: la venta cuenta el día en que se paga | simulado | 15 de 15 | 0 |
 | Cuentas: el Excel suma lo mismo que el informe | simulado | 16 de 16 | 0 |
 | Cuentas: si no cuadra, no da el número | simulado | 18 de 18 | 0 |
@@ -107,12 +113,28 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Cuentas: entiende la pregunta o no responde | simulado | 45 de 45 | 0 |
 | Cuentas: stock contra una lista aparte | simulado | 18 de 18 | 0 |
 | Tienda grande: 5.000 productos y 10.000 pedidos (guardado antiguo) | simulado | 28 de 28 | 0 |
+| Tienda grande: aprendiendo el catálogo (guardado antiguo) | simulado | 3 de 3 | 0 |
 | Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 28 de 28 | 0 |
+| Tienda grande: aprendiendo el catálogo | simulado | 3 de 3 | 0 |
 | Descargar pedidos en Excel (guardado antiguo) | simulado | 37 de 37 | 0 |
 | Descargar pedidos en Excel | simulado | 37 de 37 | 0 |
-| Instalación desde cero: express | simulado | 25 de 25 | 0 |
-| Instalación desde cero: pyme | simulado | 30 de 30 | 0 |
-| Instalación desde cero: tienda | simulado | 61 de 61 | 0 |
+| Instalación desde cero: express | simulado | 27 de 27 | 0 |
+| Instalación desde cero: pyme | simulado | 32 de 32 | 0 |
+| Instalación desde cero: tienda | simulado | 63 de 63 | 0 |
+| Revisión final: montos hablados completos (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Revisión final: con dudas no propone nada (guardado antiguo) | simulado | 44 de 44 | 0 |
+| Revisión final: lo claro sigue andando (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Revisión final: el comprador no recibe promesas de más (guardado antiguo) | simulado | 25 de 25 | 0 |
+| Revisión final: la lista solo lleva lo pedido (guardado antiguo) | simulado | 10 de 10 | 0 |
+| Revisión final: presupuesto y rasgos (guardado antiguo) | simulado | 21 de 21 | 0 |
+| Revisión final: cargar una configuración no toca la salida del correo (guardado antiguo) | simulado | 13 de 13 | 0 |
+| Revisión final: montos hablados completos | simulado | 18 de 18 | 0 |
+| Revisión final: con dudas no propone nada | simulado | 44 de 44 | 0 |
+| Revisión final: lo claro sigue andando | simulado | 22 de 22 | 0 |
+| Revisión final: el comprador no recibe promesas de más | simulado | 25 de 25 | 0 |
+| Revisión final: la lista solo lleva lo pedido | simulado | 10 de 10 | 0 |
+| Revisión final: presupuesto y rasgos | simulado | 21 de 21 | 0 |
+| Revisión final: cargar una configuración no toca la salida del correo | simulado | 13 de 13 | 0 |
 | Pedido por WhatsApp: la lista (guardado antiguo) | simulado | 27 de 27 | 0 |
 | Pedido por WhatsApp: escrito de una vez (guardado antiguo) | simulado | 18 de 18 | 0 |
 | Lo que más preguntan (guardado antiguo) | simulado | 22 de 22 | 0 |
@@ -149,6 +171,8 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Correo por SMTP (servidor local) | simulado | 18 de 18 | 0 |
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
 | Núcleo: al desactivar no quedan tareas | simulado | 16 de 16 | 0 |
+| Panel del dueño en navegador real (guardado antiguo) | simulado | 27 de 27 | 0 |
+| Panel del dueño en navegador real | simulado | 27 de 27 | 0 |
 | Planilla: anota los pedidos (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Planilla: dirección pegada (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Estado del pedido para el cliente (guardado antiguo) | simulado | 29 de 29 | 0 |
@@ -165,10 +189,40 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Respaldo: detecta si hay problema | simulado | 17 de 17 | 0 |
 | Respaldo: avisos al dueño | simulado | 17 de 17 | 0 |
 | Recuperación completa | simulado | 19 de 19 | 0 |
-| Widget en navegador real (guardado antiguo) | simulado | 21 de 21 | 0 |
-| Widget en navegador real | simulado | 21 de 21 | 0 |
+| Tienda mixta: el cliente pregunta por categoría (guardado antiguo) | simulado | 24 de 24 | 0 |
+| Tienda mixta: tamaños (guardado antiguo) | simulado | 24 de 24 | 0 |
+| Tienda mixta: despacho, horario y dudas (guardado antiguo) | simulado | 28 de 28 | 0 |
+| Tienda mixta: mover la lista (guardado antiguo) | simulado | 15 de 15 | 0 |
+| Tienda mixta: el dueño vende productos con números en el nombre (guardado antiguo) | simulado | 31 de 31 | 0 |
+| Tienda mixta: el dueño escribe algo que no existe (guardado antiguo) | simulado | 13 de 13 | 0 |
+| Tienda mixta: precio, stock y preguntas (guardado antiguo) | simulado | 16 de 16 | 0 |
+| Tienda mixta: el cliente pregunta por categoría | simulado | 24 de 24 | 0 |
+| Tienda mixta: tamaños | simulado | 24 de 24 | 0 |
+| Tienda mixta: despacho, horario y dudas | simulado | 28 de 28 | 0 |
+| Tienda mixta: mover la lista | simulado | 15 de 15 | 0 |
+| Tienda mixta: el dueño vende productos con números en el nombre | simulado | 31 de 31 | 0 |
+| Tienda mixta: el dueño escribe algo que no existe | simulado | 13 de 13 | 0 |
+| Tienda mixta: precio, stock y preguntas | simulado | 16 de 16 | 0 |
+| Uso real: cantidades de una venta (guardado antiguo) | simulado | 32 de 32 | 0 |
+| Uso real: lo que no se puede anotar así (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Uso real: llegadas de stock (guardado antiguo) | simulado | 14 de 14 | 0 |
+| Uso real: respuestas al dueño (guardado antiguo) | simulado | 13 de 13 | 0 |
+| Uso real: estado del pedido (guardado antiguo) | simulado | 5 de 5 | 0 |
+| Uso real: el cliente pide un tamaño (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Uso real: lo que pregunta un cliente (guardado antiguo) | simulado | 50 de 50 | 0 |
+| Uso real: mover la lista escribiendo (guardado antiguo) | simulado | 9 de 9 | 0 |
+| Uso real: cantidades de una venta | simulado | 32 de 32 | 0 |
+| Uso real: lo que no se puede anotar así | simulado | 20 de 20 | 0 |
+| Uso real: llegadas de stock | simulado | 14 de 14 | 0 |
+| Uso real: respuestas al dueño | simulado | 13 de 13 | 0 |
+| Uso real: estado del pedido | simulado | 5 de 5 | 0 |
+| Uso real: el cliente pide un tamaño | simulado | 18 de 18 | 0 |
+| Uso real: lo que pregunta un cliente | simulado | 50 de 50 | 0 |
+| Uso real: mover la lista escribiendo | simulado | 9 de 9 | 0 |
+| Widget en navegador real (guardado antiguo) | simulado | 35 de 35 | 0 |
+| Widget en navegador real | simulado | 35 de 35 | 0 |
 
-Total sin repetir: 1895 pruebas distintas. Además, 1779 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
+Total sin repetir: 2483 pruebas distintas. Además, 2361 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
 
 ## Fallas abiertas
 
@@ -195,5 +249,5 @@ Ninguna.
 - PHP 7.4 a 8.2. Todo corrió en PHP 8.3.
 - Una venta en la web y otra en la caja por la última unidad en el mismo instante. Entre cajas sí se probó.
 - Restaurar en un hosting nuevo y vacío.
-- Muchas compras a la vez (10, 50 y 100). Hay que hacerlo en el hosting definitivo: en el taller el número no serviría como promesa.
+- Muchas compras a la vez en un hosting de verdad. En el taller, 50 personas pagando a la vez por 10 unidades dio 10 ventas exactas, pero la velocidad allá será otra.
 - Las cuentas contra las de una tienda con historia real. Aquí se compararon con pedidos inventados al azar.
