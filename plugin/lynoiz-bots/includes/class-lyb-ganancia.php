@@ -219,7 +219,7 @@ class LYB_Ganancia {
                 echo '<div class="notice notice-error"><p>No entendí estos, así que no los cambié: ' . esc_html(implode(', ', $malos)) . '. Escribe solo el número, por ejemplo 4.500.</p></div>';
             }
         }
-        echo '<section class="lyb-tarjeta lyb-costos"><h2>¿Cuánto te cuesta cada producto?</h2><p class="lyb-para">Anota lo que pagas tú por una unidad. Con eso el bot te dice cuánto ganas. Tus clientes no lo ven.</p>'
+        echo '<section class="lyb-tarjeta lyb-costos"><h2>¿A cuánto compraste cada producto?</h2><p class="lyb-para">Anota el <b>costo de compra</b>: lo que le pagaste a tu proveedor por una unidad. No es el precio de venta. Tus clientes y tus vendedores no lo ven.</p><p class="lyb-ejemplo"><b>Ejemplo:</b> compras un filtro a $3.000 y lo vendes a $5.000. Escribe 3.000 y verás que ganas $2.000.</p>'
             . '<form method="get" class="lyb-filtro"><input type="hidden" name="page" value="lyb-costos"><label>Buscar<input type="text" name="s" value="' . esc_attr($busca) . '"></label><label class="lyb-solo"><input type="checkbox" name="faltan" value="1"' . checked($solo, true, false) . '> Solo los que faltan</label><button class="button">Buscar</button></form>';
         if (!$ids) {
             echo '<p class="lyb-vacio"><span class="dashicons dashicons-products" aria-hidden="true"></span>' . ($solo && $busca === '' ? 'Todos tus productos tienen costo.' : 'No encontré productos.') . '</p></section></div>';
@@ -227,7 +227,7 @@ class LYB_Ganancia {
         }
         echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="lyb_costos"><input type="hidden" name="vuelve" value="' . esc_attr(http_build_query(array_filter(['s' => $busca, 'faltan' => $solo ? 1 : 0, 'p' => $pagina > 1 ? $pagina : 0]))) . '">';
         wp_nonce_field('lyb_costos');
-        echo '<ul>';
+        echo '<div class="lyb-titulos" aria-hidden="true"><span>Producto</span><span>Lo compraste a</span><span>Ganas por unidad</span></div><ul>';
         LYB_Informes::juntar($ids);
         foreach ($ids as $id) {
             if (!($p = wc_get_product($id)) || !self::editable($p)) {
@@ -235,7 +235,7 @@ class LYB_Ganancia {
             }
             $c = self::costo($p);
             $precio = $p->get_price() === '' ? null : (float) wc_get_price_excluding_tax($p);
-            echo '<li data-precio="' . esc_attr((string) $precio) . '"><label for="lyb-c' . (int) $id . '">' . esc_html(LYB_Stock::nombre($p)) . '</label><span class="lyb-vende">' . ($precio === null ? 'Sin precio' : 'Lo vendes a ' . esc_html(LYB_Informes::plata($precio))) . '</span><input type="text" inputmode="decimal" id="lyb-c' . (int) $id . '" name="costo[' . (int) $id . ']" value="' . esc_attr(self::escrito($c)) . '" placeholder="Costo"><output for="lyb-c' . (int) $id . '"></output></li>';
+            echo '<li data-precio="' . esc_attr((string) $precio) . '"><label for="lyb-c' . (int) $id . '">' . esc_html(LYB_Stock::nombre($p)) . '</label><span class="lyb-vende">' . ($precio === null ? 'Sin precio' : 'Lo vendes a ' . esc_html(LYB_Informes::plata($precio))) . '</span><input type="text" inputmode="decimal" id="lyb-c' . (int) $id . '" name="costo[' . (int) $id . ']" value="' . esc_attr(self::escrito($c)) . '" placeholder="Costo compra"><output for="lyb-c' . (int) $id . '"></output></li>';
         }
         echo '</ul><div class="lyb-guardar"><button class="button button-primary">Guardar costos</button></div></form>';
         if ($paginas > 1) {

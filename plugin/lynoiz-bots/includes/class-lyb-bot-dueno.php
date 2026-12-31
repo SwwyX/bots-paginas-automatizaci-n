@@ -377,7 +377,16 @@ class LYB_Bot_Dueno {
         if (!$n) {
             return;
         }
-        echo '<section class="lyb-tarjeta lyb-rapida"><h2>Vender en el local</h2><p>Toca lo que vendiste. Dos toques son dos unidades. Si no está aquí, escríbeselo al asistente.</p><ul>' . $h . '</ul><div class="lyb-cobrar" hidden><label>Pago <select><option value="">Sin anotar</option><option value="efectivo">Efectivo</option><option value="debito">Débito</option><option value="credito">Crédito</option><option value="transferencia">Transferencia</option></select></label><button type="button" class="lyb-si">Revisar venta</button><button type="button" class="lyb-vaciar">Borrar</button></div></section>';
+        echo '<section class="lyb-tarjeta lyb-rapida"><h2>Vender en el local</h2><p>Toca lo que vendiste. Dos toques son dos unidades. Si no está aquí, escríbeselo al asistente.</p><ul>' . $h . '</ul>';
+        self::cobrar();
+        if (current_user_can('create_users')) {
+            echo '<p class="lyb-otro">¿Vende otra persona? <a href="' . esc_url(admin_url('user-new.php')) . '">Créale su cuenta</a> con el perfil «Vendedor del local». No ve costos, ganancia ni ajustes.</p>';
+        }
+        echo '</section>';
+    }
+
+    public static function cobrar() {
+        echo '<div class="lyb-cobrar" hidden><ul class="lyb-boleta"></ul><label>Pago <select><option value="">Sin anotar</option><option value="efectivo">Efectivo</option><option value="debito">Débito</option><option value="credito">Crédito</option><option value="transferencia">Transferencia</option></select></label><button type="button" class="lyb-si">Revisar venta</button><button type="button" class="lyb-vaciar">Borrar</button></div>';
     }
 
     public static function pantalla() {

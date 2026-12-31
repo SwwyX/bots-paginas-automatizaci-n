@@ -105,6 +105,8 @@ html:has(.lyb-app){padding-top:0!important}
 .lyb-dueno .lyb-resp p.lyb-nota{margin-top:12px;color:var(--tx2);font-size:13px}
 .lyb-dueno table:not(.widefat){width:100%;margin-top:12px;border-collapse:collapse}
 .lyb-dueno .lyb-resp td{padding:10px 0;border-top:1px solid var(--ln);overflow-wrap:anywhere}
+/* Con botón, el texto usa todo el ancho y el botón va debajo. */
+.lyb-dueno .lyb-resp table:has(button),.lyb-resp table:has(button) tbody{display:block}.lyb-dueno .lyb-resp table:has(button) tr{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln)}.lyb-dueno .lyb-resp table:has(button) td{padding:0;border:0}.lyb-dueno .lyb-resp table:has(button) td+td{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;color:var(--tx2)}
 .lyb-dueno .lyb-resp td+td{padding-left:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lyb-dueno .lyb-resp .lyb-botones{margin-top:16px}
 .lyb-guia{margin:16px 0;padding:0;list-style:none}
@@ -241,6 +243,18 @@ html:has(.lyb-app){padding-top:0!important}
 .lyb-dueno .lyb-rapida li button.lyb-va{border-color:var(--lyb-b);box-shadow:inset 0 0 0 1px var(--lyb-b)}
 .lyb-va span{padding-right:26px}
 .lyb-cuenta{position:absolute;top:8px;right:8px;min-width:26px;box-sizing:border-box;padding:0 6px;border-radius:13px;background:var(--lyb);color:var(--lyb-t);font-size:14px;line-height:26px;text-align:center}.lyb-cuenta:empty{display:none}
+.lyb-resp h3.lyb-hecho{display:flex;gap:10px;align-items:center}.lyb-hecho::before{content:"\f147";display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#1f9d5b;color:#fff;font:22px/1 dashicons}
+.lyb-boleta{flex-basis:100%;margin:0!important;padding:0;list-style:none}.lyb-rapida ul.lyb-boleta{display:block}
+.lyb-boleta li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0;border-top:1px solid var(--ln)}
+.lyb-dueno .lyb-rapida .lyb-boleta li button{display:block;width:auto;height:auto;min-height:44px;padding:0 12px;border-color:transparent;color:var(--tx2);flex:none}
+.lyb-dueno .lyb-rapida li button:disabled{opacity:.55;cursor:default}
+.lyb-busca{display:block;margin-top:14px;font-weight:600}.lyb-busca input{display:block;width:100%;min-height:44px;margin-top:6px;border-radius:8px;font-size:16px}
+.lyb-rapida .lyb-otro{margin-top:14px}
+.lyb-puesto .lyb-rapida{order:-3}
+.lyb-mias .lyb-total{margin:6px 0 0;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}.lyb-mias .lyb-antes{margin:2px 0 0;color:var(--tx2);font-size:13px}
+.lyb-mias ul{margin:14px 0;padding:0;list-style:none}
+.lyb-mias li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin:0;padding:10px 0;border-top:1px solid var(--ln);overflow-wrap:anywhere}
+.lyb-mias li small{color:var(--tx2)}.lyb-mias li b{font-variant-numeric:tabular-nums}.lyb-mias li button{grid-column:2/4;justify-self:end;min-height:44px}
 .lyb-cobrar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.lyb-cobrar[hidden]{display:none}
 .lyb-cobrar select{min-height:44px;margin-left:6px;border-radius:8px}
 /* Tablero: ventas por día, ganancia del mes y lo más vendido */
@@ -305,7 +319,9 @@ html:has(.lyb-app){padding-top:0!important}
 .lyb-costos li output:empty{display:none}
 .lyb-costos li output.lyb-mal{color:var(--mal)}
 .lyb-costos .lyb-guardar .button{border-color:var(--lyb);background:var(--lyb);color:var(--lyb-t);font-weight:600}
-@media(min-width:783px){.lyb-costos li{grid-template-columns:minmax(0,1fr) 140px 200px}.lyb-costos li output{grid-area:1/3/3/4;text-align:right}.lyb-costos li output:empty{display:block}}
+.lyb-ejemplo{margin:12px 0 18px;padding:12px 14px;border-radius:10px;background:var(--sua);color:var(--tx);font-size:14px}
+.lyb-titulos{display:none;gap:2px 16px;padding:14px 0 10px;border-top:1px solid var(--ln);color:var(--tx2);font-size:13px;font-weight:600}.lyb-titulos span+span{text-align:right}
+@media(min-width:783px){.lyb-titulos{display:grid;grid-template-columns:minmax(0,1fr) 140px 200px}.lyb-costos li{grid-template-columns:minmax(0,1fr) 140px 200px}.lyb-costos li output{grid-area:1/3/3/4;text-align:right}.lyb-costos li output:empty{display:block}}
 .lyb-costos .lyb-filtro .button{border-color:var(--bor);background:var(--sup);color:var(--tx)}
 .lyb-costos .lyb-guardar{margin:0 -24px;border-width:1px 0 0;border-radius:0 0 12px 12px}
 .lyb-costos input{scroll-margin:70px 0 100px}
@@ -369,6 +385,16 @@ html:has(.lyb-app){padding-top:0!important}
 /* Entrada: una vez, solo transparencia y movimiento. Nada queda andando solo. */
 @media(prefers-reduced-motion:no-preference){
 @view-transition{navigation:auto}
+/* Todo lo que se toca responde: se hunde un poco al apretar y se levanta al apuntar. Solo movimiento, que lo hace la tarjeta gráfica. */
+.lyb-app :is(.lyb-dueno button,.lyb-pagina .button,.lyb-riel a){transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.lyb-app :is(.lyb-numeros button,.lyb-rapida li button[data-vende]:enabled):hover{transform:translateY(-3px)}}
+.lyb-app :is(.lyb-dueno button:enabled,.lyb-pagina .button,.lyb-riel a):active{transform:scale(.96)}
+/* Cada respuesta entra por partes, de arriba a abajo. */
+.lyb-app .lyb-resp>*{animation:lyb-entra .32s cubic-bezier(.2,.8,.2,1) backwards}
+.lyb-app .lyb-resp>:nth-child(2){animation-delay:.05s}.lyb-app .lyb-resp>:nth-child(3){animation-delay:.1s}.lyb-app .lyb-resp>:nth-child(n+4){animation-delay:.15s}
+.lyb-hecho::before{animation:lyb-salta .45s cubic-bezier(.2,1.6,.4,1) backwards}
+.lyb-mias li.lyb-nueva{animation:lyb-entra .4s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes lyb-salta{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
 .lyb-app :is(.lyb-cabeza h1,.lyb-cabeza p,.lyb-numeros button,.lyb-tarjeta){animation:lyb-entra .5s cubic-bezier(.2,.7,.2,1) backwards}
 .lyb-app .lyb-cabeza p,.lyb-app .lyb-numeros button:nth-child(1){animation-delay:.05s}
 .lyb-app .lyb-numeros button:nth-child(2){animation-delay:.1s}.lyb-app .lyb-numeros button:nth-child(3){animation-delay:.15s}.lyb-app .lyb-numeros button:nth-child(4){animation-delay:.2s}

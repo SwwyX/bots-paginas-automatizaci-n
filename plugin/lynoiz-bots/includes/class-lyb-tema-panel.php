@@ -40,7 +40,8 @@ class LYB_Tema_Panel {
         };
         $h = '';
         $aqui = '';
-        foreach (['lyb-asistente' => ['chart-bar', 'Mi negocio'], 'lyb-costos' => ['money-alt', 'Costos'], 'lyb-agenda' => ['calendar-alt', 'Agenda'], 'lynoiz-bots' => ['admin-generic', 'Ajustes']] as $k => [$icono, $t]) {
+        $vende = LYB_Vendedor::soy();
+        foreach ($vende ? ['lyb-vender' => ['cart', 'Vender']] : ['lyb-asistente' => ['chart-bar', 'Mi negocio'], 'lyb-costos' => ['money-alt', 'Costos'], 'lyb-agenda' => ['calendar-alt', 'Agenda'], 'lynoiz-bots' => ['admin-generic', 'Ajustes']] as $k => [$icono, $t]) {
             $aqui = $k === $pagina ? $t : $aqui;
             // Solo las que existen en este sitio y esta persona puede abrir.
             $url = function_exists('menu_page_url') ? menu_page_url($k, false) : '';
@@ -48,7 +49,7 @@ class LYB_Tema_Panel {
         }
         // Al apuntar un botón del menú, el navegador va pidiendo esa pantalla: al hacer clic ya llegó. Los que no conocen esto lo ignoran.
         echo '<script type="speculationrules">{"prefetch":[{"source":"document","where":{"selector_matches":".lyb-riel a[href*=\\"page=\\"]"},"eagerness":"moderate"}]}</script>';
-        echo '<nav class="lyb-riel" aria-label="Asistente"><b class="lyb-marca" aria-hidden="true">' . esc_html(self::letra(LYB_Ajustes::ver('nombre'))) . '</b>' . $h . '<hr>' . $enlace(home_url('/'), 'store', 'Mi página') . $enlace(admin_url(), 'wordpress', 'WordPress') . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $enlace escapa todo.
+        echo '<nav class="lyb-riel" aria-label="Asistente"><b class="lyb-marca" aria-hidden="true">' . esc_html(self::letra(LYB_Ajustes::ver('nombre'))) . '</b>' . $h . '<hr>' . $enlace(home_url('/'), 'store', 'Mi página') . ($vende ? $enlace(wp_logout_url(), 'exit', 'Salir') : $enlace(admin_url(), 'wordpress', 'WordPress')) . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $enlace escapa todo.
         echo '<div class="lyb-barra"><p class="lyb-miga"><b>' . esc_html(LYB_Ajustes::ver('nombre')) . '</b><span>' . esc_html($aqui) . '</span></p><p class="lyb-hoy">' . esc_html(ucfirst(preg_replace('/ a las .*$/', '', LYB_Agenda::fecha(time())))) . '</p>';
         self::elegir();
         echo '<p class="lyb-yo"><b aria-hidden="true">' . esc_html(self::letra($yo)) . '</b>' . esc_html($yo) . '</p></div>';
@@ -77,7 +78,7 @@ class LYB_Tema_Panel {
     }
 
     public static function guardar() {
-        if (!LYB_Bot_Dueno::puede()) {
+        if (!LYB_Bot_Dueno::puede() && !LYB_Vendedor::soy()) {
             wp_die('No tienes permiso.', '', ['response' => 403]);
         }
         check_admin_referer('lyb_tema');

@@ -4,7 +4,7 @@ Tags: woocommerce, chatbot, stock, agenda, carrito abandonado
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.7
+Stable tag: 0.3.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,13 @@ El plugin solo se conecta a un servicio si el dueño escribe su clave o lo activ
 El botón de WhatsApp abre wa.me con el texto que el cliente decide enviar.
 
 == Changelog ==
+
+= 0.3.8 =
+* Perfil nuevo «Vendedor del local»: toca los productos, cobra y ve sus ventas del día. No ve costos, ganancia, pedidos ni ajustes, y no puede cambiar precios.
+* La pantalla de costos aclara que va el costo de compra, con títulos y un ejemplo.
+* El botón del chat se pone encima de la barra fija del tema en vez de taparla.
+* En el panel, la frase anterior se borra cuando el bot la entendió, para que la siguiente no se le pegue.
+* Los botones responden al tocarlos y las respuestas entran con una animación corta. Se apagan si la persona pidió menos movimiento.
 
 = 0.3.7 =
 * Panel rediseñado: menú propio a pantalla completa, medidor de ganancia, lo más vendido y comparación con los 14 días anteriores.

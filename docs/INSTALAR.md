@@ -96,7 +96,8 @@ Cada comprador recibe un solo correo, 3 días después de que marques su pedido 
 - Usa el precio de la tienda. Una rebaja hecha a mano no se puede anotar.
 - Si se equivocan, se anula en **Cambios hechos aquí** y las unidades vuelven.
 - Una venta que nadie escribe no se descuenta: la página no puede enterarse sola.
-- Cada persona que venda necesita su propia cuenta: **Usuarios → Añadir nuevo**, perfil **Gestor de la tienda**.
+- Cada persona que venda necesita su propia cuenta: **Usuarios → Añadir nuevo**, perfil **Vendedor del local**. Al entrar ve solo la pantalla para vender y sus ventas del día. No ve costos, ganancia, pedidos ni ajustes, no cambia precios, y puede anular una venta suya durante 10 minutos.
+- El perfil **Gestor de la tienda** es para un encargado de confianza: ve casi todo lo del dueño, incluidos los costos y la ganancia. Si un vendedor ya tenía ese perfil, cámbiaselo.
 - No reemplaza la boleta: esa se emite como siempre.
 
 **Con WCPOS (opcional, gratis).** Sirve si prefieren una pantalla de caja con los productos para tocar.

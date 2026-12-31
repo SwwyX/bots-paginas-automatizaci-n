@@ -43,7 +43,7 @@ class LYB_Mostrador {
         $dias = implode('|', LYB_Preguntas::DIAS);
         $otro_dia = "/ (?:ayer|anoche|anteayer|antier|antes de ayer|(?:el|este) (?:dia )?(?:$dias)(?: pasado)?|(?:el )?\\d{1,2} de (?:" . implode('|', LYB_Preguntas::MESES) . ')|en (?:' . implode('|', LYB_Preguntas::MESES) . ')|semana pasada|mes pasado)(?= )/';
         if (preg_match($otro_dia, $t0) && preg_match("/ $num /", $t) && !preg_match('/ (?:que|cuant\w+|como|cual(?:es)?) /', $t0)) {
-            return ['error' => 'Aquí se anotan las ventas de este momento. Una de otro día se agrega en WooCommerce → Pedidos, con su fecha.'];
+            return ['error' => 'Aquí se anotan las ventas de este momento. ' . (LYB_Vendedor::soy() ? 'Una de otro día la agrega tu encargado.' : 'Una de otro día se agrega en WooCommerce → Pedidos, con su fecha.')];
         }
         if (preg_match('/ manana (?!que )/', preg_replace('/ (?:esta|la|de) manana /', ' ', $t0)) && preg_match("/ $num /", $t)) {
             return ['error' => 'Aquí se anotan ventas ya hechas. Cuando la vendas, escribe por ejemplo «vendí 2 filtros».'];
@@ -145,7 +145,7 @@ class LYB_Mostrador {
             return ['error' => $duda];
         }
         if (preg_match('/ (?:ayer|anteayer|antier|semana|semanas|mes|dias)(?= )/', " $t ")) {
-            return $hay_numero && !preg_match('/^\d+ (?:dias|semanas|mes)/', $t) ? ['error' => 'Aquí se anotan las ventas de este momento. Una de otro día se agrega en WooCommerce → Pedidos, con su fecha.'] : null;
+            return $hay_numero && !preg_match('/^\d+ (?:dias|semanas|mes)/', $t) ? ['error' => 'Aquí se anotan las ventas de este momento. ' . (LYB_Vendedor::soy() ? 'Una de otro día la agrega tu encargado.' : 'Una de otro día se agrega en WooCommerce → Pedidos, con su fecha.')] : null;
         }
         if (preg_match('/^-|^\d+[.,]\d|^\d{4}/', $t) || preg_match('/^0+ /', $t)) {
             return ['error' => 'Las ventas van en unidades enteras, de 1 a 999. ' . self::EJEMPLO];
@@ -269,7 +269,7 @@ class LYB_Mostrador {
                 return ['error' => "$nombre no se puede vender así. Elige un producto con precio propio."];
             }
             if ($p->get_price() === '') {
-                return ['error' => "$nombre no tiene precio. Ponle uno primero."];
+                return ['error' => "$nombre no tiene precio. " . (LYB_Vendedor::soy() ? 'Avísale a tu encargado.' : 'Ponle uno primero.')];
             }
             $sub = (float) wc_get_price_including_tax($p, ['qty' => $q]);
             $total += $sub;
@@ -279,7 +279,7 @@ class LYB_Mostrador {
                 $hay = $quedan[$fuente] ?? (int) $p->get_stock_quantity();
                 $quedan[$fuente] = $hay - $q;
                 if ($hay < $q && !$p->backorders_allowed()) {
-                    return ['error' => ($hay > 0 ? "En la página quedan $hay de $nombre" : "En la página $nombre está agotado") . ". Si de verdad lo vendiste, corrige primero el stock. Ejemplo: «stock de $nombre en {$q}»."];
+                    return ['error' => ($hay > 0 ? "En la página quedan $hay de $nombre" : "En la página $nombre está agotado") . (LYB_Vendedor::soy() ? '. Si lo tienes en la mano, avísale a tu encargado para que corrija el stock.' : ". Si de verdad lo vendiste, corrige primero el stock. Ejemplo: «stock de $nombre en {$q}».")];
                 }
                 $linea .= $hay - $q > 0 ? ' Quedarán ' . ($hay - $q) . '.' : ' Quedará agotado.';
                 $apartadas = (int) wc_get_held_stock_quantity($p);

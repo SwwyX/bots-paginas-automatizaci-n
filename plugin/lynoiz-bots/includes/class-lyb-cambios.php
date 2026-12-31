@@ -118,11 +118,22 @@ class LYB_Cambios {
     }
 
     /** Una frase del dueño: una pregunta que ya existe, o un cambio que se propone. */
-    public static function escribir($texto, $producto = 0) {
+    private static function limpio($texto) {
         $texto = trim(mb_substr(wp_strip_all_tags($texto), 0, 300));
         foreach (self::FALTAS as $mal => $bien) {
             $texto = preg_replace("/(?<![\\p{L}\\d])(?:$mal)(?![\\p{L}\\d])/iu", $bien, $texto) ?? $texto;
         }
+        return $texto;
+    }
+
+    /** Solo la parte de ventas de lo que se escribe, para quien no puede hacer nada más. */
+    public static function venta($texto) {
+        $texto = self::limpio($texto);
+        return $texto === '' || strpos($texto, '?') !== false ? null : LYB_Mostrador::leer(self::llano(self::nombrar($texto)));
+    }
+
+    public static function escribir($texto, $producto = 0) {
+        $texto = self::limpio($texto);
         $original = $texto;
         $duda = strpos($texto, '?') !== false; // «¿quedan 8 colombia?» pregunta; no cuenta nada
         // «¿qué precio le pongo, 5.500?» y «cuánto es 10% menos» piden una opinión o una cuenta, no un cambio.
@@ -542,7 +553,11 @@ class LYB_Cambios {
         if (!$id && preg_match('/#(\d+)/', $o['nombre'], $x)) {
             $id = (int) $x[1];
         }
-        $puede = function ($p) {
+        $venta = $o['campo'] === 'venta' && LYB_Vendedor::soy();
+        $puede = function ($p) use ($venta) {
+            if ($venta) {
+                return LYB_Vendedor::vendible($p);
+            }
             return $p && in_array($p->get_status(), ['publish', 'private'], true) && current_user_can('edit_product', $p->get_parent_id() ?: $p->get_id());
         };
         if ($id) {
@@ -701,7 +716,9 @@ class LYB_Cambios {
         $c = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE id=%d AND estado=%s", $id, $de));
         $venta = $c && $c->campo === 'venta';
         $p = $c && !$venta ? wc_get_product($c->producto) : null;
-        if (!($venta ? LYB_Bot_Dueno::puede() : $p && current_user_can('edit_product', $p->get_parent_id() ?: $p->get_id()))
+        // Un vendedor solo toca sus propias ventas, y las anula por un rato corto.
+        $suya = $venta && LYB_Vendedor::soy() && (int) $c->usuario === get_current_user_id() && ($de === 'propuesto' || $c->hecho > time() - LYB_Vendedor::PLAZO);
+        if (!($venta ? LYB_Bot_Dueno::puede() || $suya : $p && current_user_can('edit_product', $p->get_parent_id() ?: $p->get_id()))
             || ($de === 'propuesto' && ((int) $c->usuario !== get_current_user_id() || $c->creado < time() - self::VALE))
             || !$wpdb->query($wpdb->prepare("UPDATE $t SET estado=%s, hecho=%d WHERE id=%d AND estado=%s", $a, time(), $id, $de))) {
             return null;

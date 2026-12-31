@@ -33,7 +33,7 @@
       '.pie{display:flex;gap:8px;padding:12px;border-top:1px solid #e3e3e0}.pie input{min-height:44px;margin:0}.pie label{flex:1}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
       // En carro y pago no flota: taparía el botón de pagar.
       '.quieto.todo:not(.abierto){position:static;padding:16px;text-align:center}' +
-      '@media(max-width:480px){.abierto.todo{inset:0;bottom:0}.panel{width:100%;height:100%;height:100dvh;border-radius:0}}';
+      '.todo:not(.abierto){margin-bottom:var(--sube,0)}@media(max-width:480px){.abierto.todo{inset:0;bottom:0}.panel{width:100%;height:100%;height:100dvh;border-radius:0}}';
     var todo = el('div', 'todo'), abrir = el('button', 'abrir', '¿Tienes dudas?'), panel = el('div', 'panel'), cab = el('div', 'cab'), cerrar = el('button', 'cerrar', 'Cerrar'),
       charla = el('div', 'charla'), cesta = el('div', 'li'), pie = el('form', 'pie'), etiqueta = el('label'), campo = el('input'), enviar = el('button', 'ok', 'Enviar');
     todo.style.setProperty('--c', C.color); todo.style.setProperty('--t', C.colorTexto);
@@ -49,6 +49,18 @@
     quien.append(el('span', '', C.nombre), el('small', '', 'Asistente automático'));
     cab.append(inicial, quien, cerrar); pie.append(etiqueta, enviar); panel.append(cab, charla, cesta, pie); todo.append(abrir, panel); sombra.append(css, todo);
 
+    // Muchos temas dejan abajo una barra fija con el carro o un aviso: el botón se pone encima, no la tapa.
+    function lugar() {
+      var alto = 0;
+      (document.elementsFromPoint ? document.elementsFromPoint(innerWidth / 2, innerHeight - 4) : []).forEach(function (e) {
+        for (; e && e !== document.body && e !== casa; e = e.parentElement) {
+          var r = e.getBoundingClientRect();
+          if (r.height <= 160 && r.width >= innerWidth * .9 && getComputedStyle(e).position === 'fixed') alto = Math.max(alto, innerHeight - r.top);
+        }
+      });
+      todo.style.setProperty('--sube', alto + 'px');
+    }
+    lugar(); setTimeout(lugar, 1500); addEventListener('load', lugar); addEventListener('resize', lugar);
     function poner(e) { charla.appendChild(e); charla.scrollTop = charla.scrollHeight; return e; }
     function decir(t, mio) { return poner(el('div', 'm ' + (mio ? 'yo' : 'bot'), t)); }
     function botones(bs) {

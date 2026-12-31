@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 9;
+    const VERSION = 10;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -190,6 +190,7 @@ class LYB_BD {
         if (function_exists('wp_set_option_autoload')) {
             wp_set_option_autoload('lyb_stock_base', true); // se mira en cada visita: que venga con las demás opciones y no cueste una consulta
         }
+        LYB_Vendedor::rol();
         update_option('lyb_bd', self::VERSION);
     }
 
