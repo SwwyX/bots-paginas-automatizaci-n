@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T03:33:27+00:00",
+    "fecha": "2026-12-31T08:35:36+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -914,6 +914,16 @@
                 "error": ""
             },
             {
+                "caso": "«me llegó el catálogo por correo y quiero el colombia» no es un reclamo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«nos llegó la promoción, tienen colombia?» no es un reclamo",
+                "ok": true,
+                "error": ""
+            },
+            {
                 "caso": "un reclamo con otra pregunta va al equipo",
                 "ok": true,
                 "error": ""
@@ -1194,6 +1204,1501 @@
             },
             {
                 "caso": "el dueño también le dice té",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: «qué tienes» de mil formas (guardado antiguo)": [
+            {
+                "caso": "«que tienes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«QUE TIENES»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«q tienes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tiene»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«QUE PRODUCCTOS OFRECES»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que prodcutos tienen»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que produtos tienes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que porductos hay»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que ofreces»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que vendes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que benden»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que mas tienes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que cosas venden»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«muestrame lo que tienes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tienes a la venta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tenis pa vender»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que me ofreces»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que puedo comprar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero ver que tienes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola que tienes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola, ¿qué tienes?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que wea venden»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«categorías»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«menú»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me mandas la carta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lista de precios»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tienes sushi» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tienes contra mi» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tienes que ver con starbucks» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden sushi» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que hora tienes» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que garantia tienes» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que horario tienes» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que servicios ofreces» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que formas de pago tienes» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que cafes tienes» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tienes en oferta» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que hay de mi pedido» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola» no es el catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hablando de un producto, «qué tiene» no salta al catálogo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué hay que hacer para comprar» explica cómo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienes hora mañana» muestra los servicios",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen horas» muestra los servicios",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quedan horas para hoy» muestra los servicios",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: entiende el lenguaje formal (guardado antiguo)": [
+            {
+                "caso": "«Estimados, junto con saludar, quisiera consultar qué productos comercializan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Serían tan amables de indicarme con qué productos cuentan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría informar qué artículos tienen disponibles, por favor?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Buenas tardes, ¿de qué productos disponen?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Me gustaría conocer su catálogo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Podría facilitarme su lista de precios?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Qué es lo que ustedes ofrecen?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Disculpe, ¿qué venden ustedes?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Sería posible conocer su oferta de productos?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera saber qué tienen a la venta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Qué variedades de productos manejan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tendría la gentileza de mostrarme sus productos?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Estimados, ¿cuál es el valor del café Colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría indicar el precio del Colombia Huila, por favor?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Sería tan amable de decirme cuánto cuesta el Colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera adquirir el café Colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Disponen de café Colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuentan con stock del Colombia Huila?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Buenos días, me gustaría saber si tienen disponible el Colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tendrían a bien cotizarme el Colombia Huila?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Le agradecería me informara el costo del Colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Disculpe la molestia, ¿aún les queda Colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿A cuánto asciende el valor del Colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Estoy interesado en el café Colombia, ¿me puede dar más información?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuáles son los medios de pago que aceptan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría indicar qué formas de pago manejan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Es posible cancelar con tarjeta de crédito?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Puedo abonar mediante transferencia bancaria?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿De qué manera se puede realizar el pago?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera saber cómo se efectúa el pago»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Reciben tarjetas de débito?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Se puede cancelar en efectivo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Realizan despachos a domicilio?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Efectúan envíos a regiones?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría informar si cuentan con servicio de despacho?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen la posibilidad de enviar el producto a mi hogar?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuál es el costo del envío?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuánto tiempo tarda la entrega?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Es posible retirar en tienda?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera consultar por los plazos de entrega»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuál es su horario de atención?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría indicar en qué horario atienden?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Hasta qué hora se encuentran abiertos?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿A partir de qué hora abren?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Qué días atienden público?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera saber si atienden los días sábado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Dónde se encuentran ubicados?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría facilitar la dirección, por favor?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuál es la ubicación de su local?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuentan con tienda física?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿En qué sector se encuentran?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cómo puedo llegar a su establecimiento?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Qué servicios prestan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera agendar una hora, por favor»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me sería posible reservar una hora para el taller de barismo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuál es el valor del taller de barismo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Realizan mantención de cafeteras?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Me gustaría coordinar una visita»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Emiten boleta o factura?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podrían extender una factura?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Entregan comprobante de compra?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Necesito que me emitan factura a nombre de mi empresa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Podría comunicarme con un ejecutivo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera hablar con un encargado, por favor»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me puede contactar alguien del equipo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen algún número de contacto?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Agradecería que se comunicaran conmigo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Podría derivarme con una persona?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera presentar un reclamo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Deseo solicitar la devolución de mi dinero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«El producto que recibí presenta una falla»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera hacer efectiva la garantía»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Mi pedido aún no ha llegado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Podría informarme el estado de mi pedido?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera realizar un cambio de producto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuál es su política de devoluciones?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola, ¿cómo está usted?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Muy buenas tardes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Estimados, buenos días»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Muy amable, muchas gracias»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Le agradezco mucho su ayuda»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Se lo agradezco»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Que tenga un buen día»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hasta luego»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Muchas gracias por la información»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola, ¿cómo se encuentra?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Buenas noches, disculpe la hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Junto con saludar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Perfecto, quedo atento»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Disculpe»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Un placer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola buenas, ¿me puede ayudar?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Necesito hacer una consulta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera hacerle una pregunta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Hay alguien ahí?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría ayudar, por favor?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Disponen de sushi?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Comercializan repuestos de automóvil?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podría indicar quién es el presidente?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera adquirir una motocicleta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuentan con estacionamiento?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuentan con certificación orgánica?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quisiera cancelar mi hora» sigue siendo anular",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero cancelar mi pedido» sigue siendo anular",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«deseo cancelar la compra» sigue siendo anular",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: harto léxico (guardado antiguo)": [
+            {
+                "caso": "«Buenos días, ¿sería factible que me enviaran su catálogo de productos?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Reciba un cordial saludo. Deseo saber qué comercializan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Señorita, ¿qué tiene para ofrecerme?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Deseo conocer lo que ofrecen en su local»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Con qué productos trabajan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«muéstrame todo lo que tengas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«wena compadre q tenis a la venta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pasame la lista de precios»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«oiga maestro que vende»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aparte del café qué más venden?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«en que se especializan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Sírvase indicarme el precio del Colombia Huila»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Muy buenas tardes, espero que se encuentre bien. Quisiera saber el precio del café Colombia. Muchas gracias.»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola, buen día, disculpe la molestia, ¿cuánto vale el Colombia? Quedo atenta, saludos cordiales»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me enviaría el precio del Colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«kuanto kuesta el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«oye weon cuanto vale el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«mi amigo me recomendo el colombia, cuanto vale»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿El Colombia sirve para prensa francesa?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vale, y el colombia cuanto vale?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Aceptan cheques?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿A qué cuenta debo transferir?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«como se paga»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aceptan redcompra»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen maquinita?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«puedo transferir?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿De qué forma se puede cancelar?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuánto tarda en llegar un pedido?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿En cuántos días llega el producto?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto se demora en llegar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto cobran por mandarlo a valpo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«soy de iquique, llegan pa aca?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«trabajan con starken?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«si pido hoy cuando llega»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿En qué horario despachan?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Puedo mandar a alguien a retirar?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuánto me saldría el envío a mi casa?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera que me lo hicieran llegar a mi domicilio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Trabajan los días sábado?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Hoy se encuentran atendiendo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿A qué hora puedo pasar?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«trabajan los domingos?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Van a abrir en navidad?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«asta q ora atienden»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Trabajan de corrido?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Dónde está emplazada su tienda?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen tienda presencial?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Se puede visitar la tienda?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen tienda o solo online?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«de donde son»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aonde estan po»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Dónde se encuentra la cafetería?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quedan en santiago centro?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«necesito un turno»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero una cita»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen disponibilidad para mañana?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Qué más hacen aparte de vender?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me pueden entregar factura por mi compra?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me dan documento tributario?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen correo electrónico para escribirles?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Con quién puedo hablar?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen fono?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dame el numero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Me podrían devolver el llamado?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Lamentablemente el producto llegó en mal estado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Deseo manifestar mi disconformidad con la compra»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Me encuentro muy molesto por el servicio recibido»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«El artículo que compré no funciona»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quiero que me devuelvan la plata»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me mandaron otra cosa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me cobraron dos veces»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no quede conforme con el producto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«nunca me llego el pedido»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pague y no me ha llegado nada»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Compré el Colombia y me llegó el Etiopía»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia que compre llego abierto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Llevo diez días esperando y nadie me responde»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el envio nunca llego»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me hicieron un cobro indebido»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«muy mala la atención»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el pago me lo rechazo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me vendieron un cafe vencido»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cómo hago efectivo un cambio?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Muchísimas gracias por su atención»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quedo atenta a sus comentarios»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola, muy buenos días a todo el equipo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Buenas tardes, un gusto saludarle»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Tengo una inquietud»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«holaaa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«buenassss»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«grax»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vale»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«bacan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«eso era todo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lo voy a pensar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«feliz año»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Que descanse»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«👍»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuentan con acceso para sillas de ruedas?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Sus productos son veganos?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿El café es de comercio justo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen tarjeta de regalo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Se puede fumar en el local?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Quién atiende el local?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Atienden niños?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que dia abren el colegio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen productos para bebés?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden cortinas?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«les ofrezco mis servicios de marketing» no es un cliente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera enviarles mi currículum» no es un cliente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola, me interesa el Colombia. ¿Dónde los puedo encontrar?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola! soy nueva por aca, me contaron de ustedes y queria saber donde estan y si atienden los sabados, gracias!!»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«wena wn cuanto sale el etiopia y si lo puedo pagar con transferencia»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: no responde de más (guardado antiguo)": [
+            {
+                "caso": "«¿El envío es gratuito?» avisa que eso no está escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Realizan envíos internacionales?» avisa que eso no está escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«envían por chilexpress» avisa que eso no está escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuántos días demora el despacho?» avisa que eso no está escrito",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Venden tazas de Colombia?» dice que eso no lo ve",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden cafe en capsulas?» dice que eso no lo ve",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen cafeteras?» dice que eso no lo ve",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Cuál es el café de menor precio?» ordena por precio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué café es más barato» ordena por precio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«250 grs» sigue siendo un peso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mensajes largos y repetidos se leen rápido",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: léxico en otros rubros (guardado antiguo)": [
+            {
+                "caso": "«kiero hacer un cambio de aceite»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera que revisaran los frenos de mi auto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen escaner?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Realizan cambio de embrague?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Tienen servicio de grúa?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Qué garantía ofrecen?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Hasta qué hora puedo llevar el vehículo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«donde esta el taller»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«la bateria que compre salio mala»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero cortarme el pelo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«puedo ir sin hora?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Hasta qué hora atienden?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«atienden a domicilio?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me dejaron mal el pelo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden champu?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen secadores de pelo?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Dónde está el salón?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«camiseta negra precio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vale la casaca»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Se puede cambiar una prenda?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«la polera me llego manchada»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Me enviaron una talla equivocada»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«arreglan ropa?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿Dónde me puedo probar la ropa?»",
                 "ok": true,
                 "error": ""
             }

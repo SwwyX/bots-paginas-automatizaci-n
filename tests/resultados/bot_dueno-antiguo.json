@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T03:33:58+00:00",
+    "fecha": "2026-12-31T08:35:42+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -155,6 +155,26 @@
             },
             {
                 "caso": "sin-venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ganancia-hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ganancia-semana",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ganancia-mes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ganancia-mes-pasado",
                 "ok": true,
                 "error": ""
             },
@@ -378,7 +398,49 @@
                 "error": ""
             },
             {
+                "caso": "qué no se vende: en una tienda nueva dice que aún no se sabe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "qué no se vende: si todo lo antiguo se vendió, lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
                 "caso": "qué no se vende",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot dueño: números de arriba (guardado antiguo)": [
+            {
+                "caso": "shop_manager",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "customer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "editor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin sesión",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "coinciden con cada respuesta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "toda pregunta aparece una vez en la pantalla",
                 "ok": true,
                 "error": ""
             }

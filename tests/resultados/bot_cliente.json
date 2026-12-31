@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T07:59:13+00:00",
+    "fecha": "2026-12-31T08:31:01+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -910,6 +910,16 @@
             },
             {
                 "caso": "por WhatsApp llega la pregunta entera",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me llegó el catálogo por correo y quiero el colombia» no es un reclamo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«nos llegó la promoción, tienen colombia?» no es un reclamo",
                 "ok": true,
                 "error": ""
             },

@@ -93,14 +93,14 @@ class LYB_Informes {
     }
 
     /** neto = sin impuesto; costo = lo que costaron las unidades con costo anotado al venderlas; sin_costo = las que no lo tenían. */
-    const EN_CERO = ['neto' => 0.0, 'costo' => 0.0, 'sin_costo' => 0, 'neto_sin' => 0.0];
+    const EN_CERO = ['neto' => 0.0, 'costo' => 0.0, 'sin_costo' => 0.0, 'neto_sin' => 0.0];
 
     private static function con_costo(&$x, $cantidad, $neto, $costo) {
         $x['neto'] += $neto;
         if (is_numeric($costo)) {
             $x['costo'] += $costo * $cantidad;
         } else {
-            $x['sin_costo'] += $cantidad;
+            $x['sin_costo'] += (float) $cantidad;
             $x['neto_sin'] += $neto;
         }
     }

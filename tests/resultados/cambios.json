@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T07:40:07+00:00",
+    "fecha": "2026-12-31T08:32:05+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -1092,6 +1092,433 @@
             },
             {
                 "caso": "apagar y prender avísame «1»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cambiar escribiendo: harto léxico": [
+            {
+                "caso": "«Estimado, solicito modificar el precio del Colombia Huila a $8.900»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Sírvase fijar el precio del café Colombia en 8.900 pesos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera que el Colombia quedara en $8.900»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia pasa a costar 8.900»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cobra 8.900 por el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia véndelo a 8.900»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia: $8.900»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia en 9 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a nueve quinientos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 12 500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a mil novecientos noventa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a luca y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a luca»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a $10.500.-»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a diez mil pesos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hay que subir el colombia a 10.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«suve el colombia a 10.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia de 9990 pesos a 9000 pesos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«súbele una luca al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«súbele dos mil pesos al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrégale mil pesos al precio del colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quítale mil pesos al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia 10% más»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aplica un 10% de rebaja al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Informo que se recibieron 10 unidades de Colombia Huila»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«yegaron 10 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«trajeron 10 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me acaban de llegar 10 bolsas de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hay 10 colombia más»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrégale siete unidades al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se quebró un colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«boté 3 colombia vencidos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me robaron 3 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dar de baja 3 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita 3 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hay 3 colombia menos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Actualmente disponemos de 8 unidades del Colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«queda un colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia, 7 en stock»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se me acabó el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no me quedan colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me quedé sin colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock del colombia en cero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia me cuesta 5.000» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el proveedor subió el colombia a 7.000» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia como a 10.500» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 10.500 o 11.000» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«mañana sube el colombia a 10.500» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 10.500 mañana» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube colombia 11000» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿subo el colombia a 10.500?» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿qué precio le pongo al colombia, 5.500?» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿cuánto es 10% menos del colombia?» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿quedan 8 colombia?» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿se acabó el colombia?» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se acabó la oferta del colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tengo 10 colombia nuevos» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«necesito reponer 7 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 7 fotos al colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quítale 7 al colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«avísame cuando queden 5 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 7 colombia pero 2 rotos» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se acabó el gas» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo nos fue ayer» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿A cuánto ascienden las ventas de hoy?» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«y ayer?» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto hice la semana pasada» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de los últimos siete días» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cierre de caja» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué es lo que más sale» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué cambios hice» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega un producto nuevo» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo voy de colombia» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuéntame qué día es hoy» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha: «ventas del 20 de noviembre al 5 de diciembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha: «ventas del 1 de diciembre al 15 de diciembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha: «cuánto vendí el 24»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha: «ventas del 20 de diciembre al 5 de enero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha: «cuánto vendí el fin de semana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "300 letras de «a » no lo pegan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "300 letras de «sube » no lo pegan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "300 letras de «10 colombia y » no lo pegan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "300 letras de «dos » no lo pegan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "300 letras de «- » no lo pegan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "300 letras de «lucas » no lo pegan",
                 "ok": true,
                 "error": ""
             }

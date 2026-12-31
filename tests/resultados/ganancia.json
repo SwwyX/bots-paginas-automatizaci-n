@@ -1,0 +1,195 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T08:32:47+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Ganancia: la cuenta": [
+            {
+                "caso": "vendido menos costo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si el costo cambia, la venta vieja conserva el suyo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin costo: queda fuera y lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ningún costo: no inventa ganancia",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta anterior al costo: usa el de hoy y lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "costo 0 es un costo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bajo el costo: dice que perdió",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "devolución de una unidad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "descuento: gana menos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el IVA no es ganancia",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la venta del local también guarda su costo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "variación sin costo usa el del producto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con miles de pedidos da lo mismo",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ganancia: anotar costos": [
+            {
+                "caso": "«4.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«4500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«$4.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1.234.567»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1.234,5»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«12,5»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«0»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«-5»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«mil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«4.50.0»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1e9»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«<b>»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "busca, filtra y no deja pasar código",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guarda, borra y no toca lo que no entiende",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin permiso o sin sello no guarda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el cliente no ve el costo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tablero: 14 días y los montos suman",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Aspecto del panel": [
+            {
+                "caso": "sin permiso, sin sello o inventado no cambia nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "neón con #000000",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "neón con #ffffff",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "neón con #204f3a",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "neón con #d6006c",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T07:42:59+00:00",
+    "fecha": "2026-12-31T08:34:25+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -644,6 +644,11 @@
                 "error": ""
             },
             {
+                "caso": "«ventas del 5»",
+                "ok": true,
+                "error": ""
+            },
+            {
                 "caso": "«lo más vendido de febrero»",
                 "ok": true,
                 "error": ""
@@ -670,11 +675,6 @@
             },
             {
                 "caso": "no adivina «cuánto vendí hoy hasta las 3»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "no adivina «cuánto vendí el fin de semana»",
                 "ok": true,
                 "error": ""
             },
@@ -764,12 +764,12 @@
                 "error": ""
             },
             {
-                "caso": "no adivina «ventas del 5»",
+                "caso": "hace 3 días es ese día",
                 "ok": true,
                 "error": ""
             },
             {
-                "caso": "ganancia: aclara que es venta",
+                "caso": "ganancia: responde ganancia, no ventas",
                 "ok": true,
                 "error": ""
             },

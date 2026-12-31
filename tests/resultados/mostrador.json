@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T07:40:57+00:00",
+    "fecha": "2026-12-31T08:32:15+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -724,6 +724,263 @@
             },
             {
                 "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 16",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot de caja: harto léxico": [
+            {
+                "caso": "«Estimado, acabo de realizar la venta de 2 unidades de Colombia Huila»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Le agradecería anotar la venta de 1 Colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Me permito informar que se vendieron 2 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Le informo que hoy vendimos 2 unidades de Colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿puedes anotar una venta de 2 colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«oe vendi altiro 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se acaban de llevar 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«un caballero llevó 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«le vendí 2 colombia a un turista»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«le vendí a don Luis 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hice una venta, 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí colombia 2 unidades»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 uds de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 bolsitas de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí un total de 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«esta mañana vendí 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia hace un rato»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia y también 1 etiopía»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia junto con 1 etiopía»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dos filtros y un colombia vendidos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pago: «al contado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pago: «en cash»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pago: «con redcompra»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pago: «con tarjeta de crédito»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pago: «por transfe»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pago: «y me transfirieron»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pago: «con la maquinita»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ayer vendí 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«anoche vendí 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el lunes vendí 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«en noviembre vendí 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«mañana vendo 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«por vender 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿vendí 2 colombia?» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí todos los filtros» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí hartos filtros» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí más de 3 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí al menos 3 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 y 3 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 3 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí colombia y 2 filtros» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia y quedan 5 etiopía» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se robaron 2 colombia y vendí 1 etiopía» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 5 etiopía y vendí 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«perdí 2 colombia en la venta» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí promo de 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«despaché 2 colombia» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«salieron 2 filtros» no propone nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«entregué 2 filtros» ofrece la venta ya escrita",
                 "ok": true,
                 "error": ""
             }

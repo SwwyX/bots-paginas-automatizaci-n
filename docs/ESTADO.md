@@ -12,16 +12,18 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Agenda: cancelar y recordar (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Google Calendar (simulado) (guardado antiguo) | simulado | 20 de 20 | 0 |
 | Agenda: página, bot y panel (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Agenda: próximos días con horas (guardado antiguo) | simulado | 4 de 4 | 0 |
 | Agenda: horario y horas libres | simulado | 25 de 25 | 0 |
 | Agenda: días cerrados | simulado | 41 de 41 | 0 |
 | Agenda: reservar sin choques | simulado | 19 de 19 | 0 |
 | Agenda: cancelar y recordar | simulado | 19 de 19 | 0 |
 | Google Calendar (simulado) | simulado | 20 de 20 | 0 |
 | Agenda: página, bot y panel | simulado | 17 de 17 | 0 |
-| Ataque: al bot por el chat | simulado | 7 de 7 | 0 |
-| Ataque: hacerse pasar por el dueño | simulado | 3 de 3 | 0 |
-| Ataque: datos de otros y datos falsos | simulado | 9 de 9 | 0 |
-| Ataque: agenda, enlaces y archivos | simulado | 6 de 6 | 0 |
+| Agenda: próximos días con horas | simulado | 4 de 4 | 0 |
+| Ataque: al bot por el chat | simulado | 42 de 42 | 0 |
+| Ataque: hacerse pasar por el dueño | simulado | 36 de 36 | 0 |
+| Ataque: datos de otros y datos falsos | simulado | 23 de 23 | 0 |
+| Ataque: agenda, enlaces y archivos | simulado | 21 de 21 | 0 |
 | Ataque 2: carga y concurrencia | simulado | 5 de 5 | 0 |
 | Ataque 2: números del dueño bajo presión | simulado | 2 de 2 | 0 |
 | Ataque 2: no queda basura | simulado | 2 de 2 | 0 |
@@ -47,26 +49,38 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot clientes: dudas y derivación (guardado antiguo) | simulado | 27 de 27 | 0 |
 | Bot clientes: aviso de interesado al dueño (guardado antiguo) | simulado | 20 de 20 | 0 |
 | Bot clientes: más formas de preguntar (guardado antiguo) | simulado | 31 de 31 | 0 |
-| Bot clientes: con faltas y dos preguntas juntas (guardado antiguo) | simulado | 38 de 38 | 0 |
+| Bot clientes: con faltas y dos preguntas juntas (guardado antiguo) | simulado | 40 de 40 | 0 |
 | Bot clientes: pide ayuda de verdad (guardado antiguo) | simulado | 20 de 20 | 0 |
 | Bot clientes: té, jerga y palabras de más (guardado antiguo) | simulado | 32 de 32 | 0 |
+| Bot clientes: «qué tienes» de mil formas (guardado antiguo) | simulado | 44 de 44 | 0 |
+| Bot clientes: entiende el lenguaje formal (guardado antiguo) | simulado | 105 de 105 | 0 |
+| Bot clientes: harto léxico (guardado antiguo) | simulado | 113 de 113 | 0 |
+| Bot clientes: no responde de más (guardado antiguo) | simulado | 11 de 11 | 0 |
+| Bot clientes: léxico en otros rubros (guardado antiguo) | simulado | 24 de 24 | 0 |
 | Bot clientes: encuentra el producto | simulado | 24 de 24 | 0 |
 | Bot clientes: precio y stock reales | simulado | 19 de 19 | 0 |
 | Bot clientes: no inventa | simulado | 24 de 24 | 0 |
 | Bot clientes: dudas y derivación | simulado | 27 de 27 | 0 |
 | Bot clientes: aviso de interesado al dueño | simulado | 20 de 20 | 0 |
 | Bot clientes: más formas de preguntar | simulado | 31 de 31 | 0 |
-| Bot clientes: con faltas y dos preguntas juntas | simulado | 38 de 38 | 0 |
+| Bot clientes: con faltas y dos preguntas juntas | simulado | 40 de 40 | 0 |
 | Bot clientes: pide ayuda de verdad | simulado | 20 de 20 | 0 |
 | Bot clientes: té, jerga y palabras de más | simulado | 32 de 32 | 0 |
+| Bot clientes: «qué tienes» de mil formas | simulado | 44 de 44 | 0 |
+| Bot clientes: entiende el lenguaje formal | simulado | 105 de 105 | 0 |
+| Bot clientes: harto léxico | simulado | 113 de 113 | 0 |
+| Bot clientes: no responde de más | simulado | 11 de 11 | 0 |
+| Bot clientes: léxico en otros rubros | simulado | 24 de 24 | 0 |
 | Bot dueño: quién puede ver (guardado antiguo) | simulado | 17 de 17 | 0 |
-| Bot dueño: no modifica nada (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Bot dueño: no modifica nada (guardado antiguo) | simulado | 26 de 26 | 0 |
 | Bot dueño: qué falta y qué se acaba (guardado antiguo) | simulado | 16 de 16 | 0 |
-| Bot dueño: ventas y más vendido (guardado antiguo) | simulado | 19 de 19 | 0 |
+| Bot dueño: ventas y más vendido (guardado antiguo) | simulado | 21 de 21 | 0 |
+| Bot dueño: números de arriba (guardado antiguo) | simulado | 6 de 6 | 0 |
 | Bot dueño: quién puede ver | simulado | 17 de 17 | 0 |
-| Bot dueño: no modifica nada | simulado | 22 de 22 | 0 |
+| Bot dueño: no modifica nada | simulado | 26 de 26 | 0 |
 | Bot dueño: qué falta y qué se acaba | simulado | 16 de 16 | 0 |
-| Bot dueño: ventas y más vendido | simulado | 19 de 19 | 0 |
+| Bot dueño: ventas y más vendido | simulado | 21 de 21 | 0 |
+| Bot dueño: números de arriba | simulado | 6 de 6 | 0 |
 | Caja: el mismo stock que la web (guardado antiguo) | simulado | 37 de 37 | 0 |
 | Caja: avisos e informes (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Caja: el mismo stock que la web | simulado | 37 de 37 | 0 |
@@ -79,6 +93,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot dueño: preguntas escritas (guardado antiguo) | simulado | 26 de 26 | 0 |
 | Bot dueño: como escribe un dueño apurado (guardado antiguo) | simulado | 45 de 45 | 0 |
 | Actualizar desde la versión anterior (guardado antiguo) | simulado | 16 de 16 | 0 |
+| Cambiar escribiendo: harto léxico (guardado antiguo) | simulado | 85 de 85 | 0 |
 | Cambiar escribiendo: entiende precios | simulado | 36 de 36 | 0 |
 | Cambiar escribiendo: entiende stock | simulado | 30 de 30 | 0 |
 | Cambiar escribiendo: confirmar y deshacer | simulado | 23 de 23 | 0 |
@@ -87,6 +102,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot dueño: preguntas escritas | simulado | 26 de 26 | 0 |
 | Bot dueño: como escribe un dueño apurado | simulado | 45 de 45 | 0 |
 | Actualizar desde la versión anterior | simulado | 16 de 16 | 0 |
+| Cambiar escribiendo: harto léxico | simulado | 85 de 85 | 0 |
 | Carro abandonado: a quién se guarda (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Carro abandonado: cuándo se escribe (guardado antiguo) | simulado | 20 de 20 | 0 |
 | Carro abandonado: retomar, baja y recuperados (guardado antiguo) | simulado | 24 de 24 | 0 |
@@ -119,19 +135,25 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Cuentas: fechas y cambio de hora | simulado | 18 de 18 | 0 |
 | Cuentas: entiende la pregunta o no responde | simulado | 45 de 45 | 0 |
 | Cuentas: stock contra una lista aparte | simulado | 18 de 18 | 0 |
-| Tienda grande: 5.000 productos y 10.000 pedidos (guardado antiguo) | simulado | 28 de 28 | 0 |
+| Tienda grande: 5.000 productos y 10.000 pedidos (guardado antiguo) | simulado | 32 de 32 | 0 |
 | Tienda grande: aprendiendo el catálogo (guardado antiguo) | simulado | 3 de 3 | 0 |
-| Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 28 de 28 | 0 |
+| Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 32 de 32 | 0 |
 | Tienda grande: aprendiendo el catálogo | simulado | 3 de 3 | 0 |
 | Descargar pedidos en Excel (guardado antiguo) | simulado | 37 de 37 | 0 |
 | Descargar pedidos en Excel | simulado | 37 de 37 | 0 |
+| Ganancia: la cuenta (guardado antiguo) | simulado | 13 de 13 | 0 |
+| Ganancia: anotar costos (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Aspecto del panel (guardado antiguo) | simulado | 5 de 5 | 0 |
+| Ganancia: la cuenta | simulado | 13 de 13 | 0 |
+| Ganancia: anotar costos | simulado | 18 de 18 | 0 |
+| Aspecto del panel | simulado | 5 de 5 | 0 |
 | Hosting real: instalar, configurar y actualizar sin perder ajustes | hosting real, una pasada | 3 de 3 | 0 |
 | Hosting real: bot de clientes | hosting real, una pasada | 24 de 24 | 0 |
 | Hosting real: bot del dueño | hosting real, una pasada | 18 de 18 | 0 |
 | Hosting real: compra y agenda | hosting real, una pasada | 5 de 5 | 0 |
 | Hosting real: respaldo y salidas | hosting real, una pasada | 6 de 6 | 0 |
 | Instalación desde cero: express | simulado | 27 de 27 | 0 |
-| Instalación desde cero: pyme | simulado | 32 de 32 | 0 |
+| Instalación desde cero: pyme | simulado | 33 de 33 | 0 |
 | Instalación desde cero: tienda | simulado | 63 de 63 | 0 |
 | Revisión final: montos hablados completos (guardado antiguo) | simulado | 18 de 18 | 0 |
 | Revisión final: con dudas no propone nada (guardado antiguo) | simulado | 44 de 44 | 0 |
@@ -157,10 +179,12 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot de caja: anota y descuenta (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Bot de caja: cuál producto (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Bot de caja: avisos, informes y permisos (guardado antiguo) | simulado | 33 de 33 | 0 |
+| Bot de caja: harto léxico (guardado antiguo) | simulado | 51 de 51 | 0 |
 | Bot de caja: entiende la venta | simulado | 71 de 71 | 0 |
 | Bot de caja: anota y descuenta | simulado | 17 de 17 | 0 |
 | Bot de caja: cuál producto | simulado | 22 de 22 | 0 |
 | Bot de caja: avisos, informes y permisos | simulado | 33 de 33 | 0 |
+| Bot de caja: harto léxico | simulado | 51 de 51 | 0 |
 | WhatsApp válido (guardado antiguo) | simulado | 26 de 26 | 0 |
 | Ajustes: duración de los servicios (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Ajustes: avisa lo que no guardó (guardado antiguo) | simulado | 21 de 21 | 0 |
@@ -183,8 +207,8 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Correo por SMTP (servidor local) | simulado | 18 de 18 | 0 |
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
 | Núcleo: al desactivar no quedan tareas | simulado | 16 de 16 | 0 |
-| Panel del dueño en navegador real (guardado antiguo) | simulado | 27 de 27 | 0 |
-| Panel del dueño en navegador real | simulado | 27 de 27 | 0 |
+| Panel del dueño en navegador real (guardado antiguo) | simulado | 49 de 49 | 0 |
+| Panel del dueño en navegador real | simulado | 49 de 49 | 0 |
 | Planilla: anota los pedidos (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Planilla: dirección pegada (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Estado del pedido para el cliente (guardado antiguo) | simulado | 29 de 29 | 0 |
@@ -234,7 +258,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Widget en navegador real (guardado antiguo) | simulado | 35 de 35 | 0 |
 | Widget en navegador real | simulado | 35 de 35 | 0 |
 
-Total sin repetir: 2573 pruebas distintas. Además, 2361 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
+Total sin repetir: 3184 pruebas distintas. Además, 2874 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
 
 ## Fallas abiertas
 
@@ -264,3 +288,5 @@ Ninguna.
 - Restaurar en un hosting nuevo y vacío.
 - Muchas compras a la vez en un hosting de verdad. En el taller, 50 personas pagando a la vez por 10 unidades dio 10 ventas exactas, pero la velocidad allá será otra.
 - Las cuentas contra las de una tienda con historia real. Aquí se compararon con pedidos inventados al azar.
+
+**Ataque de seguridad a los bots** (31-12-2026, en el taller): 122 pruebas que atacan las puertas públicas del plugin por la red —inyección SQL, código en el chat, intentos de hacerse pasar por el dueño, ver pedidos de otros, carga de 300 pedidos a la vez, 50 personas por la misma hora o la última unidad— sin una sola fuga de datos, número malo ni fila basura. Revisor oficial de WordPress (Plugin Check) sin errores de código. Compatibilidad PHP 7.4 a 8.3 verificada con PHPCompatibility.
