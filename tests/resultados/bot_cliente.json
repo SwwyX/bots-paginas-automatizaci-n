@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T01:00:38+00:00",
+    "fecha": "2026-12-31T01:24:01+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -578,6 +578,11 @@
                 "caso": "no se guarda la IP",
                 "ok": true,
                 "error": ""
+            },
+            {
+                "caso": "muchos de distintas partes: todos al panel, no todos al correo",
+                "ok": true,
+                "error": ""
             }
         ],
         "Bot clientes: más formas de preguntar": [
@@ -925,6 +930,270 @@
             },
             {
                 "caso": "cuenta los dos temas",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: pide ayuda de verdad": [
+            {
+                "caso": "«me quiero matar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me voy a matar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me kiero matar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me quiero quitar la vida»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me voy a quitar la vida»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Me quiero morir»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola me quiero matar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ME VOY A MATAR!!»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me quiero suicidar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero matarme»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero quitarme la vida»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me dan ganas de morir»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero comprar café y me quiero matar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me voy a matar de una vez»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me quiero morir de risa» no lo activa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me voy a matar de la risa» no lo activa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me voy a morir de hambre, tienen colombia?» no lo activa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el café mata el sueño» no lo activa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me quiero llevar el colombia» no lo activa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me voy a tomar un café» no lo activa",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: té, jerga y palabras de más": [
+            {
+                "caso": "sin té en la tienda no inventa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«té» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen té» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen té?» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio del té» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen te» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio del te» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden te?» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vale el té» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«TÉ» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tés» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«busco un té» muestra los dos tés",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«te verde»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«te quiero preguntar algo» no es té",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«yo te aviso» no es té",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«te pasaste» no es té",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo te llamas» no es té",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tenis cafetra pa la pega»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafetra pa mi casa grande»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«weon tenis cafetra»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafetera pa la oficina»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ando buscando una cafetra wena»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen repuestos para bicicleta» no muestra otra cosa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«necesito un gasfiter pa mi casa» no muestra otra cosa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden zapatillas pal colegio» no muestra otra cosa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vale una guitarra electrica» no muestra otra cosa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«orario»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«donde kedan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dnd estan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«asetan mascotas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aseptan mascotas?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño también le dice té",
                 "ok": true,
                 "error": ""
             }

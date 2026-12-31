@@ -3,6 +3,8 @@ defined('ABSPATH') || exit;
 
 /** Reservas de horas. La base propia manda y evita choques; Google Calendar se mantiene igualado. */
 class LYB_Agenda {
+    const POR_HORA = 20; // reservas nuevas en todo el sitio
+    const POR_DIA = 60;
     const CELDA = 300; // cada reserva ocupa bloques de 5 minutos, únicos en la base
     const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
 
@@ -46,14 +48,63 @@ class LYB_Agenda {
         return $sale;
     }
 
-    /** Fechas sin atención: una por línea, "2026-09-18" o "2026-09-18 a 2026-09-21". */
+    /** Fechas sin atención, una por línea. Las que ya están guardadas vienen como "2026-09-18 a 2026-09-21". */
     public static function cerrado($fecha) {
         foreach (preg_split('/\R/', (string) LYB_Ajustes::ver('agenda_cerrado')) as $l) {
-            if (preg_match('/^\s*(\d{4}-\d\d-\d\d)(?:\s+a\s+(\d{4}-\d\d-\d\d))?/', $l, $m) && $fecha >= $m[1] && $fecha <= ($m[2] ?? $m[1])) {
+            if (($c = self::cierre($l)) && $fecha >= $c[0] && $fecha <= $c[1]) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * Entiende «2026-09-18», «18/09/2026», «18 de septiembre», «18 al 21 de septiembre» y rangos entre ellas, con una nota al final.
+     * Sin año, es la próxima vez que llegue esa fecha. @return array|null [desde, hasta, nota]
+     */
+    public static function cierre($linea, $hoy = null) {
+        $hoy = $hoy ?: wp_date('Y-m-d');
+        $mes = 'ene(?:ro)?|feb(?:rero)?|mar(?:zo)?|abr(?:il)?|mayo?|jun(?:io)?|jul(?:io)?|ago(?:sto)?|sept?(?:iembre)?|set(?:iembre)?|oct(?:ubre)?|nov(?:iembre)?|dic(?:iembre)?';
+        $f = "(?:\\d{4}[-\\/.]\\d{1,2}[-\\/.]\\d{1,2}|\\d{1,2}[-\\/.]\\d{1,2}(?:[-\\/.](?:\\d{4}|\\d\\d))?|\\d{1,2} (?:de )?(?:$mes)\\b(?:,? (?:del? )?\\d{4})?)(?!\\d)";
+        $l = trim(preg_replace(['/\s+/u', '/(\d)(?:º|°|ro)(?= )/u'], [' ', '$1'], (string) $linea));
+        if (!preg_match("/^(?:(?:del?|el|desde|desde el) )?($f|\\d{1,2}(?= ))(?: ?(?:al?|hasta|hasta el|-|–) ?($f))?(.*)$/iu", $l, $m)
+            || preg_match('/\d|^ ?(?:al?|hasta|y|e|-|–)(?: |$)|^[^\s,;:(.-]/iu', $m[3])) {
+            return null;
+        }
+        $leer = function ($t) use ($mes) {
+            $meses = ['ene' => 1, 'feb' => 2, 'mar' => 3, 'abr' => 4, 'may' => 5, 'jun' => 6, 'jul' => 7, 'ago' => 8, 'sep' => 9, 'set' => 9, 'oct' => 10, 'nov' => 11, 'dic' => 12];
+            if (preg_match('/^(\d{4})\D(\d+)\D(\d+)$/', $t, $x)) {
+                return [(int) $x[1], (int) $x[2], (int) $x[3]];
+            }
+            if (preg_match('/^(\d+)[-\/.](\d+)(?:[-\/.](\d+))?$/', $t, $x)) {
+                $a = (int) ($x[3] ?? 0);
+                return [$a && $a < 100 ? 2000 + $a : $a, (int) $x[2], (int) $x[1]];
+            }
+            return preg_match("/^(\\d+) (?:de )?($mes)(?:\\D*(\\d{4}))?$/i", $t, $x) ? [(int) ($x[3] ?? 0), $meses[strtolower(substr($x[2], 0, 3))], (int) $x[1]] : [0, 0, (int) $t];
+        };
+        $una = function ($a, $x) {
+            return checkdate($x[1], $x[2], $a) ? sprintf('%04d-%02d-%02d', $a, $x[1], $x[2]) : null;
+        };
+        $a = $leer($m[1]);
+        $b = $m[2] !== '' ? $leer($m[2]) : $a;
+        $a[1] = $a[1] ?: ($m[2] !== '' ? $b[1] : 0);
+        if (!$a[1] || !$b[1]) {
+            return null;
+        }
+        $este = (int) substr($hoy, 0, 4);
+        if ($b[0]) {
+            $hasta = $una($b[0], $b);
+        } elseif ($a[0]) {
+            $hasta = $una($a[0] + ([$b[1], $b[2]] < [$a[1], $a[2]] ? 1 : 0), $b);
+        } else {
+            $hasta = $una($este, $b);
+            $hasta = $hasta !== null && $hasta >= $hoy ? $hasta : $una($este + 1, $b);
+        }
+        if ($hasta === null) {
+            return null;
+        }
+        $desde = $una($a[0] ?: (int) substr($hasta, 0, 4) - ([$a[1], $a[2]] > [$b[1], $b[2]] ? 1 : 0), $a);
+        return $desde !== null && $desde <= $hasta ? [$desde, $hasta, trim($m[3], ' ,;:.-')] : null;
     }
 
     public static function servicio($nombre) {
@@ -189,6 +240,12 @@ class LYB_Agenda {
             } elseif ($g) {
                 return $no('Esa hora ya no está disponible. Elige otra.', 409);
             }
+        }
+        // Tope del sitio completo: ningún negocio con una sola agenda llega aquí con clientes de verdad.
+        $van = function ($s) use ($wpdb, $tabla) { return (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $tabla WHERE estado IN ('confirmada','cancelada') AND creado > %d", time() - $s)); };
+        if ($van(HOUR_IN_SECONDS) >= self::POR_HORA || $van(DAY_IN_SECONDS) >= self::POR_DIA) {
+            LYB_Avisos::dueno('agenda', 'agenda-tope-' . wp_date('Y-m-d'), 'La agenda se pausó por muchas reservas seguidas', '<p>Entraron más reservas de lo normal en poco tiempo y la agenda dejó de tomar nuevas por un rato. Puede ser alguien molestando.</p><p>Revisa las reservas y cancela las que no reconozcas.</p>', "La agenda se pausó: entraron demasiadas reservas seguidas. Revísalas en tu panel.");
+            return $no('En este momento no podemos tomar más reservas por aquí. Escríbenos y te ayudamos.', 429);
         }
         $codigo = bin2hex(random_bytes(16));
         $wpdb->insert($tabla, ['servicio' => $s['nombre'], 'inicio' => $inicio, 'fin' => $fin, 'nombre' => $nombre, 'correo' => $correo, 'telefono' => $fono ? "+$fono" : '', 'nota' => $t('nota', 500),

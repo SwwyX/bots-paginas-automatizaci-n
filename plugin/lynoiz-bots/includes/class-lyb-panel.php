@@ -94,6 +94,9 @@ class LYB_Panel {
         }
         echo '<div class="wrap"><h1>Ajustes y avisos</h1>';
         settings_errors(LYB_Ajustes::OPCION);
+        if (isset($_GET['settings-updated']) && get_settings_errors(LYB_Ajustes::OPCION)) {
+            echo '<div class="notice notice-info"><p>Lo demás quedó guardado.</p></div>';
+        }
         if (isset($_GET['settings-updated']) && !get_settings_errors(LYB_Ajustes::OPCION)) {
             echo '<div class="notice notice-success"><p>Cambios guardados.</p></div>';
         }
@@ -129,7 +132,7 @@ class LYB_Panel {
         self::campo('correo_dueno', 'Correo donde llegan los avisos', 'text', 'Puedes poner más de uno, separados por coma.');
         self::campo('horario', 'Horario', 'text', 'Ejemplo: lunes a viernes de 9:00 a 18:00.');
         self::campo('direccion', 'Dirección');
-        self::campo('servicios', 'Servicios', 'parrafo', 'Uno por línea: Nombre | precio | minutos | detalle. Ejemplo: Corte de pelo | $12.000 | 45 | Incluye lavado.');
+        self::campo('servicios', 'Servicios', 'parrafo', 'Uno por línea: Nombre | precio | duración | detalle. Ejemplo: Corte de pelo | $12.000 | 45 | Incluye lavado. La duración va en minutos, y también sirve «1 hora».');
         echo '</table><h2>Bot para clientes</h2><table class="form-table" role="presentation">';
         self::campo('bot_cliente', 'Mostrar en la página', 'si');
         self::campo('bot_saludo', 'Saludo', 'text', 'Si lo dejas vacío dice: Hola, ¿en qué te ayudo?');
@@ -160,7 +163,7 @@ class LYB_Panel {
         echo '<h2>Agenda de horas</h2><table class="form-table" role="presentation">';
         self::campo('agenda', 'Recibir reservas', 'si', 'Se agendan los servicios que tengan minutos en la lista de arriba.');
         self::campo('agenda_horas', 'Horario de atención', 'parrafo', 'Una línea por día o grupo. Ejemplo: lunes a viernes: 09:00-13:00, 15:00-18:00.');
-        self::campo('agenda_cerrado', 'Días sin atención', 'parrafo', 'Uno por línea: 2026-09-18, o un rango: 2026-09-18 a 2026-09-21.');
+        self::campo('agenda_cerrado', 'Días sin atención', 'parrafo', 'Uno por línea: 18/09/2026, o un rango: 18/09/2026 al 21/09/2026. También sirve «18 de septiembre».');
         self::campo('agenda_paso', 'Ofrecer horas cada (minutos)', 'number');
         self::campo('agenda_pausa', 'Descanso entre horas (minutos)', 'number');
         self::campo('agenda_anticipo', 'Anticipación mínima (horas)', 'number');
@@ -185,6 +188,7 @@ class LYB_Panel {
         self::campo('smtp_usuario', 'Usuario');
         self::campo('smtp_clave', 'Clave', 'secreto', 'Se guarda cifrada.');
         self::campo('smtp_remitente', 'Correo que aparece como remitente', 'email');
+        self::campo('correo_tope', 'Correos que permite tu plan al día', 'number', 'Brevo gratis: 300. Si contratas un plan sin tope diario, pon 0.' . (LYB_Correo::tope() ? ' Hoy han salido ' . LYB_Correo::usados() . '.' : ''));
         echo '</table><h2>Telegram (opcional)</h2><table class="form-table" role="presentation">';
         self::campo('telegram_token', 'Clave del bot', 'secreto', 'Te la entrega @BotFather al crear el bot. Se guarda cifrada.');
         self::campo('telegram_chat', 'Número de tu chat');

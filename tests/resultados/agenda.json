@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T01:00:03+00:00",
+    "fecha": "2026-12-31T01:23:33+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": null,
@@ -132,6 +132,213 @@
                 "error": ""
             }
         ],
+        "Agenda: días cerrados": [
+            {
+                "caso": "«2026-09-18»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-9-18»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18-09-2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18.9.26»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de septiembre de 2027»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 sept»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de Setiembre del 2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1º de mayo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el 25 de diciembre, Navidad»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«3 de enero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«10 de junio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«9 de junio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/9»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-09-18 a 2026-09-21»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-09-18 al 2026-09-21»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026 al 21/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026 - 21/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«del 18 al 21 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de septiembre hasta el 21 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«28 de diciembre al 3 de enero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«28/12/2026 al 3 de enero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 al 15 de febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-09-18 Fiestas Patrias»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«31/02/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-13-01»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«21/09/2026 al 18/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 y 19 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026, 20/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«feriado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lunes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026 al lunes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 al 21»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como d/m/Y no ofrece horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como d-m-Y no ofrece horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como Y-n-j no ofrece horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como j/n/y no ofrece horas",
+                "ok": true,
+                "error": ""
+            }
+        ],
         "Agenda: reservar sin choques": [
             {
                 "caso": "reserva, ocupa y avisa a ambos",
@@ -210,6 +417,11 @@
             },
             {
                 "caso": "máximo 5 por correo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tope por hora de todo el sitio, y avisa una vez",
                 "ok": true,
                 "error": ""
             },

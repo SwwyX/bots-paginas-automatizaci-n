@@ -6,13 +6,22 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 
 | Función | Tipo | Pasó | Falló |
 |---|---|---|---|
+| Agenda: horario y horas libres (guardado antiguo) | simulado | 25 de 25 | 0 |
+| Agenda: días cerrados (guardado antiguo) | simulado | 41 de 41 | 0 |
+| Agenda: reservar sin choques (guardado antiguo) | simulado | 19 de 19 | 0 |
+| Agenda: cancelar y recordar (guardado antiguo) | simulado | 19 de 19 | 0 |
+| Google Calendar (simulado) (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Agenda: página, bot y panel (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Agenda: horario y horas libres | simulado | 25 de 25 | 0 |
-| Agenda: reservar sin choques | simulado | 18 de 18 | 0 |
+| Agenda: días cerrados | simulado | 41 de 41 | 0 |
+| Agenda: reservar sin choques | simulado | 19 de 19 | 0 |
 | Agenda: cancelar y recordar | simulado | 19 de 19 | 0 |
 | Google Calendar (simulado) | simulado | 20 de 20 | 0 |
 | Agenda: página, bot y panel | simulado | 17 de 17 | 0 |
 | Aviso: pedido nuevo (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Pedido: también con WooCommerce antiguo (guardado antiguo) | simulado | 10 de 10 | 0 |
 | Aviso: pedido nuevo | simulado | 22 de 22 | 0 |
+| Pedido: también con WooCommerce antiguo | simulado | 10 de 10 | 0 |
 | Resumen de ventas (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Resumen de ventas | simulado | 19 de 19 | 0 |
 | Aviso: se está acabando (guardado antiguo) | simulado | 19 de 19 | 0 |
@@ -21,13 +30,24 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Aviso: se está acabando | simulado | 19 de 19 | 0 |
 | Aviso: agotado | simulado | 18 de 18 | 0 |
 | Aviso: volvió a tener stock | simulado | 16 de 16 | 0 |
+| Bot clientes: encuentra el producto (guardado antiguo) | simulado | 24 de 24 | 0 |
+| Bot clientes: precio y stock reales (guardado antiguo) | simulado | 19 de 19 | 0 |
+| Bot clientes: no inventa (guardado antiguo) | simulado | 24 de 24 | 0 |
+| Bot clientes: dudas y derivación (guardado antiguo) | simulado | 27 de 27 | 0 |
+| Bot clientes: aviso de interesado al dueño (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Bot clientes: más formas de preguntar (guardado antiguo) | simulado | 31 de 31 | 0 |
+| Bot clientes: con faltas y dos preguntas juntas (guardado antiguo) | simulado | 38 de 38 | 0 |
+| Bot clientes: pide ayuda de verdad (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Bot clientes: té, jerga y palabras de más (guardado antiguo) | simulado | 32 de 32 | 0 |
 | Bot clientes: encuentra el producto | simulado | 24 de 24 | 0 |
 | Bot clientes: precio y stock reales | simulado | 19 de 19 | 0 |
 | Bot clientes: no inventa | simulado | 24 de 24 | 0 |
 | Bot clientes: dudas y derivación | simulado | 27 de 27 | 0 |
-| Bot clientes: aviso de interesado al dueño | simulado | 19 de 19 | 0 |
+| Bot clientes: aviso de interesado al dueño | simulado | 20 de 20 | 0 |
 | Bot clientes: más formas de preguntar | simulado | 31 de 31 | 0 |
 | Bot clientes: con faltas y dos preguntas juntas | simulado | 38 de 38 | 0 |
+| Bot clientes: pide ayuda de verdad | simulado | 20 de 20 | 0 |
+| Bot clientes: té, jerga y palabras de más | simulado | 32 de 32 | 0 |
 | Bot dueño: quién puede ver (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Bot dueño: no modifica nada (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Bot dueño: qué falta y qué se acaba (guardado antiguo) | simulado | 16 de 16 | 0 |
@@ -41,16 +61,16 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Caja: el mismo stock que la web | simulado | 37 de 37 | 0 |
 | Caja: avisos e informes | simulado | 17 de 17 | 0 |
 | Cambiar escribiendo: entiende precios (guardado antiguo) | simulado | 36 de 36 | 0 |
-| Cambiar escribiendo: entiende stock (guardado antiguo) | simulado | 25 de 25 | 0 |
-| Cambiar escribiendo: confirmar y deshacer (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Cambiar escribiendo: entiende stock (guardado antiguo) | simulado | 30 de 30 | 0 |
+| Cambiar escribiendo: confirmar y deshacer (guardado antiguo) | simulado | 23 de 23 | 0 |
 | Cambiar escribiendo: cuál producto (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Cambiar escribiendo: permisos (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Bot dueño: preguntas escritas (guardado antiguo) | simulado | 26 de 26 | 0 |
 | Bot dueño: como escribe un dueño apurado (guardado antiguo) | simulado | 45 de 45 | 0 |
 | Actualizar desde la versión anterior (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Cambiar escribiendo: entiende precios | simulado | 36 de 36 | 0 |
-| Cambiar escribiendo: entiende stock | simulado | 25 de 25 | 0 |
-| Cambiar escribiendo: confirmar y deshacer | simulado | 22 de 22 | 0 |
+| Cambiar escribiendo: entiende stock | simulado | 30 de 30 | 0 |
+| Cambiar escribiendo: confirmar y deshacer | simulado | 23 de 23 | 0 |
 | Cambiar escribiendo: cuál producto | simulado | 17 de 17 | 0 |
 | Cambiar escribiendo: permisos | simulado | 22 de 22 | 0 |
 | Bot dueño: preguntas escritas | simulado | 26 de 26 | 0 |
@@ -58,33 +78,38 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Actualizar desde la versión anterior | simulado | 16 de 16 | 0 |
 | Carro abandonado: a quién se guarda (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Carro abandonado: cuándo se escribe (guardado antiguo) | simulado | 20 de 20 | 0 |
-| Carro abandonado: retomar, baja y recuperados (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Carro abandonado: retomar, baja y recuperados (guardado antiguo) | simulado | 24 de 24 | 0 |
 | Carro abandonado: página de pago (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Carro abandonado: a quién se guarda | simulado | 16 de 16 | 0 |
 | Carro abandonado: cuándo se escribe | simulado | 20 de 20 | 0 |
-| Carro abandonado: retomar, baja y recuperados | simulado | 17 de 17 | 0 |
+| Carro abandonado: retomar, baja y recuperados | simulado | 24 de 24 | 0 |
 | Carro abandonado: página de pago | simulado | 16 de 16 | 0 |
 | Avísame cuando vuelva (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Pedir comentario en Google (guardado antiguo) | simulado | 28 de 28 | 0 |
+| Producto que volvió: no se pierde si se corta (guardado antiguo) | simulado | 1 de 1 | 0 |
 | Avísame cuando vuelva | simulado | 22 de 22 | 0 |
 | Pedir comentario en Google | simulado | 28 de 28 | 0 |
+| Producto que volvió: no se pierde si se corta | simulado | 1 de 1 | 0 |
 | Compra por la web de punta a punta (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Compra por la web de punta a punta | simulado | 16 de 16 | 0 |
 | Cuentas: ventas contra un cálculo aparte (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Cuentas: la venta cuenta el día en que se paga (guardado antiguo) | simulado | 15 de 15 | 0 |
 | Cuentas: el Excel suma lo mismo que el informe (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Cuentas: si no cuadra, no da el número (guardado antiguo) | simulado | 18 de 18 | 0 |
 | Cuentas: fechas y cambio de hora (guardado antiguo) | simulado | 18 de 18 | 0 |
 | Cuentas: entiende la pregunta o no responde (guardado antiguo) | simulado | 45 de 45 | 0 |
 | Cuentas: stock contra una lista aparte (guardado antiguo) | simulado | 18 de 18 | 0 |
 | Cuentas: ventas contra un cálculo aparte | simulado | 20 de 20 | 0 |
+| Cuentas: la venta cuenta el día en que se paga | simulado | 15 de 15 | 0 |
 | Cuentas: el Excel suma lo mismo que el informe | simulado | 16 de 16 | 0 |
 | Cuentas: si no cuadra, no da el número | simulado | 18 de 18 | 0 |
 | Cuentas: fechas y cambio de hora | simulado | 18 de 18 | 0 |
 | Cuentas: entiende la pregunta o no responde | simulado | 45 de 45 | 0 |
 | Cuentas: stock contra una lista aparte | simulado | 18 de 18 | 0 |
+| Tienda grande: 5.000 productos y 10.000 pedidos (guardado antiguo) | simulado | 28 de 28 | 0 |
 | Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 28 de 28 | 0 |
-| Descargar pedidos en Excel (guardado antiguo) | simulado | 36 de 36 | 0 |
-| Descargar pedidos en Excel | simulado | 36 de 36 | 0 |
+| Descargar pedidos en Excel (guardado antiguo) | simulado | 37 de 37 | 0 |
+| Descargar pedidos en Excel | simulado | 37 de 37 | 0 |
 | Instalación desde cero: express | simulado | 25 de 25 | 0 |
 | Instalación desde cero: pyme | simulado | 30 de 30 | 0 |
 | Instalación desde cero: tienda | simulado | 61 de 61 | 0 |
@@ -102,11 +127,26 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot de caja: anota y descuenta | simulado | 17 de 17 | 0 |
 | Bot de caja: cuál producto | simulado | 22 de 22 | 0 |
 | Bot de caja: avisos, informes y permisos | simulado | 33 de 33 | 0 |
-| WhatsApp válido | simulado | 16 de 16 | 0 |
+| WhatsApp válido (guardado antiguo) | simulado | 26 de 26 | 0 |
+| Ajustes: duración de los servicios (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Ajustes: avisa lo que no guardó (guardado antiguo) | simulado | 21 de 21 | 0 |
+| Freno: reconoce a cada visita (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Ajustes por negocio (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Claves cifradas (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Cola de avisos sin duplicados (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Correos gratis del día: que no se pierda nada (guardado antiguo) | simulado | 19 de 19 | 0 |
+| Correo por SMTP (servidor local) (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Telegram (respuestas simuladas) (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Núcleo: al desactivar no quedan tareas (guardado antiguo) | simulado | 16 de 16 | 0 |
+| WhatsApp válido | simulado | 26 de 26 | 0 |
+| Ajustes: duración de los servicios | simulado | 22 de 22 | 0 |
+| Ajustes: avisa lo que no guardó | simulado | 21 de 21 | 0 |
+| Freno: reconoce a cada visita | simulado | 17 de 17 | 0 |
 | Ajustes por negocio | simulado | 22 de 22 | 0 |
 | Claves cifradas | simulado | 20 de 20 | 0 |
 | Cola de avisos sin duplicados | simulado | 18 de 18 | 0 |
-| Correo por SMTP (servidor local) | simulado | 17 de 17 | 0 |
+| Correos gratis del día: que no se pierda nada | simulado | 19 de 19 | 0 |
+| Correo por SMTP (servidor local) | simulado | 18 de 18 | 0 |
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
 | Núcleo: al desactivar no quedan tareas | simulado | 16 de 16 | 0 |
 | Planilla: anota los pedidos (guardado antiguo) | simulado | 19 de 19 | 0 |
@@ -117,13 +157,18 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Planilla: dirección pegada | simulado | 16 de 16 | 0 |
 | Estado del pedido para el cliente | simulado | 29 de 29 | 0 |
 | Bot dueño: para cuántos días queda | simulado | 17 de 17 | 0 |
+| Privacidad: ver y borrar datos (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Privacidad: ver y borrar datos | simulado | 17 de 17 | 0 |
+| Respaldo: detecta si hay problema (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Respaldo: avisos al dueño (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Recuperación completa (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Respaldo: detecta si hay problema | simulado | 17 de 17 | 0 |
 | Respaldo: avisos al dueño | simulado | 17 de 17 | 0 |
 | Recuperación completa | simulado | 19 de 19 | 0 |
+| Widget en navegador real (guardado antiguo) | simulado | 21 de 21 | 0 |
 | Widget en navegador real | simulado | 21 de 21 | 0 |
 
-Total: 2698 de 2698.
+Total sin repetir: 1895 pruebas distintas. Además, 1779 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
 
 ## Fallas abiertas
 

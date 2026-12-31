@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T01:02:03+00:00",
+    "fecha": "2026-12-31T01:46:59+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -103,6 +103,83 @@
             },
             {
                 "caso": "pedidos al azar n.º 20",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cuentas: la venta cuenta el día en que se paga": [
+            {
+                "caso": "bacs por web, processing: miércoles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs por web, completed: miércoles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "webpay por web, processing: miércoles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "webpay por web, completed: miércoles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": " por checkout, processing: miércoles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": " por checkout, completed: miércoles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cod por checkout, processing: lunes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cod por checkout, completed: lunes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs por admin, processing: lunes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bacs por admin, completed: lunes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin fecha de pago usa la del pedido: web",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin fecha de pago usa la del pedido: checkout",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "contra entrega no cambia de día al completarse",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pagado en el borde de la medianoche",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "creado y pagado el mismo día se cuenta una vez",
                 "ok": true,
                 "error": ""
             }

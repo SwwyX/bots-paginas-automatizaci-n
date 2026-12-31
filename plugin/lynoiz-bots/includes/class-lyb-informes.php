@@ -22,13 +22,19 @@ class LYB_Informes {
         $r = ['pedidos' => 0, 'total' => 0.0, 'caja' => 0.0, 'por_pagar' => 0, 'otra_moneda' => 0, 'sin_detalle' => 0.0, 'cuadra' => true, 'productos' => []];
         $moneda = get_woocommerce_currency();
         // Primero la lista completa: así, si un pedido cambia mientras se cuenta, ninguno se salta ni se repite.
-        $todos = wc_get_orders([
-            'type' => 'shop_order', 'status' => self::VENDIDO, 'limit' => -1, 'return' => 'ids',
-            'orderby' => 'ID', 'order' => 'ASC', 'date_created' => $desde . '...' . ($hasta - 1),
-        ]);
+        $todos = [];
+        foreach (['date_created', 'date_paid'] as $fecha) {
+            $todos = array_merge($todos, wc_get_orders(['type' => 'shop_order', 'status' => self::VENDIDO, 'limit' => -1, 'return' => 'ids', $fecha => $desde . '...' . ($hasta - 1)]));
+        }
+        $todos = array_values(array_unique(array_map('intval', $todos)));
+        sort($todos);
         foreach (array_chunk($todos, 200) as $ids) {
             $pedidos = wc_get_orders(['type' => 'shop_order', 'status' => self::VENDIDO, 'limit' => -1, 'post__in' => $ids, 'orderby' => 'ID', 'order' => 'ASC']);
             foreach ($pedidos as $p) {
+                $cuando = self::vendido_el($p);
+                if ($cuando < $desde || $cuando >= $hasta) {
+                    continue; // se creó en este tramo, pero se pagó en otro
+                }
                 if ($p->get_currency() !== $moneda) {
                     $r['otra_moneda']++;
                     continue;
@@ -68,6 +74,16 @@ class LYB_Informes {
         return $r;
     }
 
+    /**
+     * El momento de la venta: cuando se pagó, igual que en los informes de WooCommerce. Así, una transferencia que llega el miércoles es venta del miércoles.
+     * Contra entrega y los que se anotan a mano en el panel van por su fecha: WooCommerce les pone la de pago mucho después, y la venta cambiaría de día.
+     */
+    public static function vendido_el($p) {
+        $pago = $p->get_payment_method() === 'cod' || $p->get_created_via() === 'admin' ? null : $p->get_date_paid();
+        $d = $pago ?: $p->get_date_created();
+        return $d ? $d->getTimestamp() : 0;
+    }
+
     /** Lo devuelto de una línea, con su impuesto: WooCommerce los guarda aparte. */
     private static function devuelto($p, $item, $id) {
         $s = (float) $p->get_total_refunded_for_item($id);
@@ -86,12 +102,16 @@ class LYB_Informes {
         if (\Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled()) {
             $t = $wpdb->prefix . 'wc_orders';
             $f = $wpdb->get_row($wpdb->prepare("SELECT COUNT(*) n, COALESCE(SUM(o.total_amount),0) t, COALESCE(SUM((SELECT SUM(d.total_amount) FROM $t d WHERE d.parent_order_id=o.id AND d.type='shop_order_refund')),0) d
-                FROM $t o WHERE o.type='shop_order' AND o.status IN ($e) AND o.currency=%s AND o.date_created_gmt>=%s AND o.date_created_gmt<%s", $moneda, $a, $b));
+                FROM $t o LEFT JOIN {$wpdb->prefix}wc_order_operational_data x ON x.order_id=o.id
+                WHERE o.type='shop_order' AND o.status IN ($e) AND o.currency=%s AND ((o.date_created_gmt>=%s AND o.date_created_gmt<%s AND (x.date_paid_gmt IS NULL OR o.payment_method='cod' OR x.created_via='admin'))
+                OR (x.date_paid_gmt>=%s AND x.date_paid_gmt<%s AND COALESCE(o.payment_method,'')<>'cod' AND COALESCE(x.created_via,'')<>'admin'))", $moneda, $a, $b, $a, $b));
         } else {
             $m = $wpdb->postmeta;
             $f = $wpdb->get_row($wpdb->prepare("SELECT COUNT(*) n, COALESCE(SUM(t.meta_value+0),0) t, COALESCE(SUM((SELECT SUM(x.meta_value+0) FROM $wpdb->posts d JOIN $m x ON x.post_id=d.ID AND x.meta_key='_order_total' WHERE d.post_parent=o.ID AND d.post_type='shop_order_refund')),0) d
                 FROM $wpdb->posts o JOIN $m c ON c.post_id=o.ID AND c.meta_key='_order_currency' AND c.meta_value=%s LEFT JOIN $m t ON t.post_id=o.ID AND t.meta_key='_order_total'
-                WHERE o.post_type='shop_order' AND o.post_status IN ($e) AND o.post_date_gmt>=%s AND o.post_date_gmt<%s", $moneda, $a, $b));
+                LEFT JOIN $m y ON y.post_id=o.ID AND y.meta_key='_date_paid' LEFT JOIN $m z ON z.post_id=o.ID AND z.meta_key='_payment_method' LEFT JOIN $m v ON v.post_id=o.ID AND v.meta_key='_created_via'
+                WHERE o.post_type='shop_order' AND o.post_status IN ($e) AND ((o.post_date_gmt>=%s AND o.post_date_gmt<%s AND (COALESCE(y.meta_value,'')='' OR z.meta_value='cod' OR v.meta_value='admin'))
+                OR (y.meta_value+0>=%d AND y.meta_value+0<%d AND COALESCE(z.meta_value,'')<>'cod' AND COALESCE(v.meta_value,'')<>'admin'))", $moneda, $a, $b, $desde, $hasta));
         }
         return $f ? [(int) $f->n, (float) $f->t + (float) $f->d] : [-1, 0.0]; // las devoluciones se guardan en negativo
     }

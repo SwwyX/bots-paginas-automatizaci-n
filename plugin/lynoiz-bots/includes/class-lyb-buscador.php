@@ -5,7 +5,7 @@ defined('ABSPATH') || exit;
 class LYB_Buscador {
     const VACIAS = ['a', 'al', 'algun', 'alguna', 'algo', 'and', 'busco', 'buenas', 'buenos', 'como', 'con', 'cual', 'cuale', 'cuando', 'cuanto', 'cuanta', 'cuesta', 'cuestan', 'dame', 'de', 'del', 'dia', 'disponible', 'donde',
         'el', 'ella', 'en', 'e', 'es', 'esa', 'ese', 'eso', 'esta', 'estan', 'este', 'esto', 'favor', 'gracia', 'gustaria', 'hay', 'hola', 'info', 'informacion', 'la', 'le', 'lo', 'los', 'me', 'mi', 'mucho', 'muy', 'necesito', 'no', 'nos', 'o',
-        'para', 'pero', 'por', 'porfa', 'porfavor', 'precio', 'producto', 'puede', 'puedo', 'que', 'queda', 'quedan', 'quiero', 'quisiera', 'saber', 'se', 'si', 'sin', 'sobre', 'son', 'stock', 'su', 'su', 'tal', 'tarde', 'te', 'tendran', 'tendria', 'tiene',
+        'pa', 'pal', 'para', 'pero', 'por', 'porfa', 'porfavor', 'precio', 'producto', 'puede', 'puedo', 'que', 'queda', 'quedan', 'quiero', 'quisiera', 'saber', 'se', 'si', 'sin', 'sobre', 'son', 'stock', 'su', 'su', 'tal', 'tarde', 'te', 'tendran', 'tendria', 'tiene',
         'tienen', 'tenis', 'tienes', 'todavia', 'tu', 'u', 'un', 'una', 'uno', 'uste', 'ustede', 'vale', 'valen', 'valor', 'venden', 'vende', 'y', 'ya', 'yo', 'comprar', 'compro', 'llevar', 'cotizar', 'ver', 'q', 'x', 'k', 'kiero', 'consulta', 'pregunta', 'duda', 'agotado', 'noche'];
 
     public static function iniciar() {
@@ -19,6 +19,18 @@ class LYB_Buscador {
         }, 20, 3);
         add_action('deleted_post', [__CLASS__, 'sacar']);
         add_action('lyb_cola', [__CLASS__, 'tanda']);
+    }
+
+    /**
+     * «té» se escribe igual que «te» sin tilde. Aquí se marca cuando es la bebida, para no perderlo entre las palabras vacías.
+     * @param bool $nombre El texto es el nombre de un producto: ahí «te» siempre es la bebida.
+     */
+    public static function con_te($t, $nombre = false) {
+        $t = html_entity_decode((string) $t, ENT_QUOTES, 'UTF-8');
+        $t = preg_replace('/(?<!\p{L})t[éÉ]s?(?!\p{L})/iu', 'tte', $t) ?? $t;
+        $antes = $nombre ? '' : '(?:^\s*|(?<!\p{L})(?:tienen|tienes|tenis|hay|venden|vende|quedan?|del|de|el|un|unos|los|algun|busco|quiero|necesito|cajas?|bolsas?|sobres?)\s+)\K';
+        $despues = $nombre ? '' : '(?=\s*(?:$|[?!.,]|(?:verde|negro|rojo|blanco|chai|matcha|helado|de|en|con|y|a granel|frutal|organico|orgánico)(?!\p{L})))';
+        return preg_replace("/$antes(?<!\\p{L})tes?(?!\\p{L})$despues/iu", 'tte', $t) ?? $t;
     }
 
     public static function normal($t) {
@@ -71,8 +83,8 @@ class LYB_Buscador {
         foreach ($p->get_attributes() as $a) {
             $atributos .= ' ' . (is_object($a) ? implode(' ', $a->is_taxonomy() ? wp_list_pluck($a->get_terms() ?: [], 'name') : $a->get_options()) : $a);
         }
-        $nombre = ' ' . implode(' ', self::palabras($p->get_name() . ' ' . $p->get_sku())) . ' ';
-        $resto = ' ' . implode(' ', self::palabras("$cats $atributos " . mb_substr($p->get_short_description() . ' ' . $p->get_description(), 0, 1500))) . ' ';
+        $nombre = ' ' . implode(' ', self::palabras(self::con_te($p->get_name(), true) . ' ' . $p->get_sku())) . ' ';
+        $resto = ' ' . implode(' ', self::palabras(self::con_te("$cats $atributos ", true) . self::con_te(mb_substr(wp_strip_all_tags($p->get_short_description() . ' ' . $p->get_description()), 0, 1500)))) . ' ';
         $wpdb->replace(LYB_BD::tabla('indice'), ['producto' => $id, 'nombre' => mb_substr($nombre, 0, 250), 'resto' => $resto]);
     }
 
@@ -98,7 +110,10 @@ class LYB_Buscador {
         if (!get_option('lyb_indice_listo')) {
             self::tanda(300);
         }
-        $palabras = array_slice(self::palabras($texto), 0, 12);
+        $texto = self::con_te($texto);
+        // «para mi casa» dice dónde se va a usar, no qué producto es.
+        $sin_lugar = preg_replace('/(?<!\p{L})(?:para|pa|pal) (?:(?:mi|la|el|una?|nuestra|tu) )?(?:casa|kasa|hogar|oficina|pega|trabajo|depto|departamento)(?!\p{L})/iu', ' ', $texto) ?? $texto;
+        $palabras = array_slice(self::palabras($sin_lugar) ?: self::palabras($texto), 0, 12);
         if (!$palabras) {
             return [];
         }
@@ -107,7 +122,12 @@ class LYB_Buscador {
         if (!$r) {
             $corregidas = self::corregir($palabras);
             if ($corregidas && $corregidas !== $palabras) {
-                $r = self::puntuar(self::candidatos($corregidas), $corregidas, 0.5);
+                // Una palabra larga que se corrige con una letra es clara por sí sola: «cafetra pa mi casa grande».
+                $clara = false;
+                foreach ($corregidas as $i => $c) {
+                    $clara = $clara || (strlen($c) >= 6 && $c !== $palabras[$i] && levenshtein($c, $palabras[$i]) === 1);
+                }
+                $r = self::puntuar(self::candidatos($corregidas), $corregidas, $clara ? 0.0 : 0.5);
             }
         } elseif ($raras = self::sin_calce($palabras, $filas)) {
             // «cafetra verde»: el color calza, pero falta corregir la otra palabra.
@@ -150,7 +170,7 @@ class LYB_Buscador {
         $t = LYB_BD::tabla('indice');
         $o = [];
         foreach ($palabras as $p) {
-            $l = '% ' . $wpdb->esc_like(strlen($p) >= 5 ? substr($p, 0, max(4, strlen($p) - 1)) : $p) . '%';
+            $l = '% ' . $wpdb->esc_like(strlen($p) >= 5 ? substr($p, 0, max(4, strlen($p) - 1)) : $p) . (strlen($p) < 4 ? ' %' : '%');
             $o[] = $wpdb->prepare('(nombre LIKE %s)*3 + (resto LIKE %s)', $l, $l);
         }
         return $wpdb->get_results("SELECT * FROM (SELECT producto, nombre, resto, (" . implode(' + ', $o) . ") AS pts FROM $t) x WHERE pts > 0 ORDER BY pts DESC, producto LIMIT 100");

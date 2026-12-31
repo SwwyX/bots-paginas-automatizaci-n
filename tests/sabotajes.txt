@@ -30,10 +30,10 @@ respaldo|class-lyb-respaldo.php|!is_file($dir . basename($f))|false && !is_file(
 respaldo|class-lyb-respaldo.php|&& !$gracia|
 respaldo|class-lyb-respaldo.php|$e['mal'] = 0;|
 respaldo|class-lyb-respaldo.php|WHERE estado IN ('espera','enviando')|WHERE 0
-caja|class-lyb-pedidos.php|=== 'woocommerce-pos'|=== 'x'
+caja|class-lyb-pedidos.php|['woocommerce-pos', LYB_Mostrador::VIA]|['x', LYB_Mostrador::VIA]
 caja|class-lyb-caja.php|'prevent_overselling' => true|'prevent_overselling' => false
 caja|class-lyb-informes.php|$r['caja'] += LYB_Pedidos::de_caja($p) ? $neto : 0;|
-caja|class-lyb-caja.php|if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK|if (false && $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK
+caja|class-lyb-caja.php|return (bool) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', self::llave()));|return true;
 escala|class-lyb-buscador.php|elseif ($raras = self::sin_calce($palabras, $filas))|elseif ($raras = [])
 escala|class-lyb-informes.php|wp_cache_flush_runtime();|
 privacidad|class-lyb-privacidad.php|if (is_email($correo)) {|if (true) {
@@ -66,11 +66,15 @@ mostrador|class-lyb-mostrador.php|"woocommerce_email_enabled_$correo"|"nada_$cor
 cambios|class-lyb-cambios.php|if ($pregunta && !preg_match|if (false && !preg_match
 cuentas|class-lyb-preguntas.php|if ($d > $hoy && !$ano)|if (false)
 bot_cliente|class-lyb-bot-cliente.php|if (count($partes) < 2 |if (true 
-bot_cliente|class-lyb-bot-cliente.php|$n = self::arreglar(' ' . LYB_Buscador::normal($mensaje) . ' ');|$n = ' ' . LYB_Buscador::normal($mensaje) . ' ';
+bot_cliente|class-lyb-bot-cliente.php|$n = self::arreglar(' ' . LYB_Buscador::normal(LYB_Buscador::con_te($mensaje)) . ' ');|$n = ' ' . LYB_Buscador::normal($mensaje) . ' ';
 bot_cliente|class-lyb-bot-cliente.php|if (count($clases) < 2)|if (false)
 cuentas|class-lyb-informes.php|$n === $r['pedidos'] && abs|true || abs
 cuentas|class-lyb-informes.php|$s += (float) $p->get_tax_refunded_for_item|$s += 0 * $p->get_tax_refunded_for_item
 cuentas|class-lyb-informes.php|if ($p->get_currency() !== $moneda)|if (false)
 cuentas|class-lyb-preguntas.php|($salto ? $d->modify($salto) : $d)->setTime(0, 0)|($salto ? $d->modify($salto) : $d->setTime(0, 0))
 cuentas|class-lyb-preguntas.php|if (count($periodos) > 1)|if (false)
-cuentas|class-lyb-informes.php|($hasta - 1)|$hasta
+cuentas|class-lyb-informes.php|$cuando >= $hasta|$cuando > $hasta
+nucleo|class-lyb-avisos.php|&& LYB_Correo::cupo_justo()|&& false
+nucleo|class-lyb-correo.php|$veces >= 3|$veces >= 9
+nucleo|class-lyb-avisos.php|3600, 21600, 43200, 43200|3600
+nucleo|class-lyb-avisos.php|($a->tipo === 'reserva' ? 1 : 0)|0

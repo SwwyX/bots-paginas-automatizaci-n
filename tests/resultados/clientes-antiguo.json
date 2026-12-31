@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T00:58:08+00:00",
+    "fecha": "2026-12-31T01:20:10+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -255,6 +255,13 @@
             },
             {
                 "caso": "enlace de baja verdadero",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Producto que volvió: no se pierde si se corta (guardado antiguo)": [
+            {
+                "caso": "la espera se borra después de guardar el aviso",
                 "ok": true,
                 "error": ""
             }

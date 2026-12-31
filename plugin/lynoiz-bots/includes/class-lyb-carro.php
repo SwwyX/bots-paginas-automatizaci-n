@@ -249,15 +249,24 @@ class LYB_Carro {
             $n[$f->estado] = (int) $f->c;
         }
         $avisados = ($n['avisado'] ?? 0) + ($n['recuperado'] ?? 0);
-        $base['lineas'][] = $avisados ? "Recordatorios enviados: $avisados. Compras recuperadas: " . ($n['recuperado'] ?? 0) . '.' : 'Todavía no se ha enviado ningún recordatorio.';
         $total = 0.0;
-        foreach ($wpdb->get_col($wpdb->prepare("SELECT DISTINCT pedido FROM $t WHERE estado='recuperado' AND creado > %d ORDER BY pedido DESC LIMIT 200", time() - 30 * DAY_IN_SECONDS)) as $id) {
-            if ($p = wc_get_order($id)) {
-                $total += (float) $p->get_total() - (float) $p->get_total_refunded();
+        $pagadas = $faltan = 0;
+        foreach ($wpdb->get_col($wpdb->prepare("SELECT DISTINCT pedido FROM $t WHERE estado='recuperado' AND creado > %d ORDER BY pedido DESC", time() - 30 * DAY_IN_SECONDS)) as $id) {
+            $p = wc_get_order($id);
+            if ($p && $p->has_status(['pending', 'on-hold'])) {
+                $faltan++;
+            } elseif ($p && $p->has_status(['processing', 'completed']) && $p->get_currency() === get_woocommerce_currency()) {
+                $pagadas++;
+                $neto = (float) $p->get_total() - (float) $p->get_total_refunded();
+                $total += $neto;
                 if (count($base['filas']) < 20) {
-                    $base['filas'][] = LYB_Bot_Dueno::fila('#' . $p->get_order_number(), LYB_Informes::plata($p->get_total()), $p->get_edit_order_url());
+                    $base['filas'][] = LYB_Bot_Dueno::fila('#' . $p->get_order_number(), LYB_Informes::plata($neto), $p->get_edit_order_url());
                 }
             }
+        }
+        $base['lineas'][] = $avisados ? "Recordatorios enviados: $avisados. Compras recuperadas: $pagadas." : 'Todavía no se ha enviado ningún recordatorio.';
+        if ($faltan) {
+            $base['lineas'][] = $faltan === 1 ? 'Otra está sin pagar y no se suma.' : "Otras $faltan están sin pagar y no se suman.";
         }
         if ($total > 0) {
             $base['lineas'][] = 'Ventas recuperadas: ' . LYB_Informes::plata($total) . '.';

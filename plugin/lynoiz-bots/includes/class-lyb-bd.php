@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 6;
+    const VERSION = 7;
 
     public static function tabla($nombre) {
         global $wpdb;

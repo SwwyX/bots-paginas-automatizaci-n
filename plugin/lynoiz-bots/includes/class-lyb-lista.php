@@ -116,7 +116,7 @@ class LYB_Lista {
             }
             $q = self::NUMEROS[$m[1]] ?? (int) $m[1];
             $nombre = trim(preg_replace('/ (?:por favor|porfa|porfavor|gracias)\W*$/', '', ' ' . preg_replace('/^(?:(?:unidades|bolsas?|paquetes?|cajas?) )?(?:de )?(?:(?:el|la|los|las) )?/', '', $m[2])));
-            $ps = array_values(array_filter(array_map(['LYB_Bot_Cliente', 'visible'], LYB_Buscador::buscar($nombre))));
+            $ps = array_values(array_filter(array_map(['LYB_Bot_Cliente', 'visible'], LYB_Buscador::buscar(LYB_Buscador::con_te($nombre, true)))));
             $o = count($ps) === 1 ? self::opciones($ps[0]) : [];
             if (count($o) === 1 && $q > 0) {
                 $lista[] = ['id' => $o[0]['id'], 'q' => $q];

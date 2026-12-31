@@ -1,0 +1,280 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T01:21:03+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Respaldo: detecta si hay problema (guardado antiguo)": [
+            {
+                "caso": "al día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin ninguna copia",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "datos de hace 29 h",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "datos de hace 31 h",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cada 4 h: de hace 9 h",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cada 4 h: de hace 11 h",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "datos nuevos y archivos de ayer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "datos nuevos y archivos de hace 3 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "solo datos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "falta copiar las fotos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el archivo de datos ya no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "faltan los archivos nuevos, sirve la de ayer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la última falló",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guardada en Google Drive, sin archivo local",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mandada por correo no cuenta como guardada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "historial dañado: texto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "historial dañado: lista rara",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Respaldo: avisos al dueño (guardado antiguo)": [
+            {
+                "caso": "recién instalado: espera un día antes de reclamar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pasado el plazo sin copias: avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "problema seguido por 1 h: un solo aviso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "problema seguido por 24 h: un solo aviso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "problema seguido por 160 h: un solo aviso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sigue 3 semanas: uno por semana",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "se arregla: avisa que volvió, una vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve a fallar: avisa otra vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "todo bien 30 días: silencio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagado: no avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la primera copia falla: avisa sin esperar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "corre con el reloj de cada hora",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: al día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño pregunta: atrasado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "programar: diario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "programar: 4horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "programar no toca dónde se guardan",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Recuperación completa (guardado antiguo)": [
+            {
+                "caso": "hace la copia de verdad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el daño se nota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "restaura desde el panel",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: producto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: precio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: stock",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: pedido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: productos en total",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: nombre con ñ y comillas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: clave cifrada se sigue leyendo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: foto idéntica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: tema",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: archivos del plugin",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: WooCommerce",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: usuario admin",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: página de pago",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vuelve igual: reservas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "los mensajes viejos no salen de nuevo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la tienda abre después de recuperar",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

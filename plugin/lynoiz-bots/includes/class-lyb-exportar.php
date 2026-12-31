@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Descarga de pedidos para Excel, con el estado de este momento. */
 class LYB_Exportar {
-    const TITULOS = ['Pedido', 'Fecha', 'Estado', 'Cliente', 'Correo', 'Teléfono', 'Productos', 'Total', 'Devuelto', 'Pago', 'Envío', 'Dirección', 'Nota del cliente', 'Dónde'];
+    const TITULOS = ['Pedido', 'Fecha', 'Estado', 'Cliente', 'Correo', 'Teléfono', 'Productos', 'Total', 'Devuelto', 'Pago', 'Envío', 'Dirección', 'Nota del cliente', 'Dónde', 'Fecha de pago'];
     const PERIODOS = ['30' => 'Últimos 30 días', '365' => 'Últimos 12 meses', '0' => 'Todos'];
 
     public static function iniciar() {
@@ -30,6 +30,13 @@ class LYB_Exportar {
         if (!$archivo) {
             wp_die('No pude armar el archivo. Puede faltar espacio en el hosting.', '', ['response' => 500]);
         }
+        // El archivo lleva datos de clientes: se borra aunque la descarga se corte a la mitad.
+        ignore_user_abort(true);
+        register_shutdown_function(function () use ($archivo) {
+            if (is_file($archivo)) {
+                unlink($archivo);
+            }
+        });
         while (ob_get_level()) {
             ob_end_clean();
         }
@@ -40,7 +47,6 @@ class LYB_Exportar {
         header('X-Content-Type-Options: nosniff');
         header('Content-Length: ' . filesize($archivo));
         readfile($archivo);
-        unlink($archivo);
         exit;
     }
 
@@ -54,7 +60,7 @@ class LYB_Exportar {
         if (!$f) {
             return null;
         }
-        fwrite($f, $con_zip ? '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="10" customWidth="1"/><col min="2" max="6" width="20" customWidth="1"/><col min="7" max="7" width="45" customWidth="1"/><col min="8" max="9" width="12" customWidth="1"/><col min="10" max="14" width="22" customWidth="1"/></cols><sheetData>' : "\xEF\xBB\xBF");
+        fwrite($f, $con_zip ? '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="10" customWidth="1"/><col min="2" max="6" width="20" customWidth="1"/><col min="7" max="7" width="45" customWidth="1"/><col min="8" max="9" width="12" customWidth="1"/><col min="10" max="15" width="22" customWidth="1"/></cols><sheetData>' : "\xEF\xBB\xBF");
         $poner = function ($fila, $titulo = false) use ($f, $con_zip) {
             fwrite($f, $con_zip ? self::fila_xml($fila, $titulo) : self::fila_csv($fila));
         };
@@ -85,7 +91,7 @@ class LYB_Exportar {
         }
         return [(string) $p->get_order_number(), $p->get_date_created(), wc_get_order_status_name($p->get_status()), $t($p->get_formatted_billing_full_name()), $t($p->get_billing_email()), $t($p->get_billing_phone()),
             implode(', ', $items), (float) $p->get_total(), (float) $p->get_total_refunded(), $t($p->get_payment_method_title()), $t($p->get_shipping_method()),
-            $t($p->get_formatted_shipping_address() ?: $p->get_formatted_billing_address()), $t($p->get_customer_note()), LYB_Pedidos::de_caja($p) ? 'Local' : 'Web'];
+            $t($p->get_formatted_shipping_address() ?: $p->get_formatted_billing_address()), $t($p->get_customer_note()), LYB_Pedidos::de_caja($p) ? 'Local' : 'Web', $p->get_date_paid() ?: ''];
     }
 
     /** Todo texto va marcado como texto (inlineStr): Excel nunca lo ejecuta como fórmula. */

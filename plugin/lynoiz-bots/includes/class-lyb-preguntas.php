@@ -161,14 +161,14 @@ class LYB_Preguntas {
     private static function de_producto($queda, $desde, $hasta, $de, $ahora) {
         $claves = [];
         foreach (explode(' ', $queda) as $t) {
-            $w = LYB_Buscador::palabras($t);
+            $w = LYB_Buscador::palabras(LYB_Buscador::con_te($t, true));
             if (!$w) {
                 return self::no_seguro("No entendí «{$t}».");
             }
             $claves[] = $w[0];
         }
         $calza = function ($texto) use ($claves) {
-            $tiene = LYB_Buscador::palabras($texto);
+            $tiene = LYB_Buscador::palabras(LYB_Buscador::con_te($texto, true));
             foreach ($claves as $c) {
                 if (!array_filter($tiene, function ($w) use ($c) { return LYB_Buscador::parecidas($w, $c); })) {
                     return false;
@@ -191,7 +191,7 @@ class LYB_Preguntas {
             }
         }
         if (!$filas) {
-            foreach (array_filter(array_map('wc_get_product', LYB_Buscador::buscar($queda, 10))) as $p) {
+            foreach (array_filter(array_map('wc_get_product', LYB_Buscador::buscar(LYB_Buscador::con_te($queda, true), 10))) as $p) {
                 if ($calza($p->get_name() . ' ' . $p->get_sku())) {
                     return LYB_Cambios::decir(LYB_Stock::nombre($p) . ': ventas ' . $de, ['No se vendió ninguno.', LYB_Bot_Dueno::cuenta($desde, $hasta)]);
                 }

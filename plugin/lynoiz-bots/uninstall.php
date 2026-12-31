@@ -5,6 +5,6 @@ global $wpdb;
 foreach (['avisos', 'stock', 'indice', 'limites', 'interesados', 'reservas', 'celdas', 'carros', 'bajas', 'cambios', 'temas', 'esperas', 'comentarios'] as $lyb_t) {
     $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}lyb_$lyb_t");
 }
-foreach (['lyb_ajustes', 'lyb_bd', 'lyb_stock_base', 'lyb_ultimo_resumen', 'lyb_stock_va', 'lyb_stock_listo', 'lyb_indice_va', 'lyb_indice_listo', 'lyb_google_visto', 'lyb_google_error', 'lyb_respaldo'] as $lyb_o) {
+foreach (['lyb_ajustes', 'lyb_bd', 'lyb_stock_base', 'lyb_ultimo_resumen', 'lyb_stock_va', 'lyb_stock_listo', 'lyb_indice_va', 'lyb_indice_listo', 'lyb_google_visto', 'lyb_google_error', 'lyb_respaldo', 'lyb_correo_justo'] as $lyb_o) {
     delete_option($lyb_o);
 }

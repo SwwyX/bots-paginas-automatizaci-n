@@ -19,3 +19,11 @@ caso($P, 'Telegram no lleva datos del cliente', function () use ($pedido, $K) { 
 caso($P, 'gratis (total 0)', function () use ($pedido, $prod) { $g = $prod(9, ['regular_price' => 0]); vaciar_avisos(); $pedido([$g => 1]); igual(1, count(avisos())); });
 caso($P, '20 pedidos, 20 avisos', function () use ($pedido, $K) { vaciar_avisos(); for ($i = 0; $i < 20; $i++) $pedido([$K => 1]); igual(20, count(avisos())); });
 foreach (['processing' => 'completed', 'on-hold' => 'processing', 'completed' => 'processing'] as $de => $a) caso($P, "pedido anterior al plugin pasa de $de a $a: no es nuevo", function () use ($pedido, $K, $fin, $de, $a) { $o = $pedido([$K => 1], $de); $o = wc_get_order($o->get_id()); $o->delete_meta_data('_lyb_espera_pago'); $o->save(); vaciar_avisos(); $o->update_status($a); $fin(); igual(0, count(avisos())); });
+
+// WooCommerce 8.2 no entrega de dónde venía el pedido. Se imita quitando ese dato.
+$F = 'Pedido: también con WooCommerce antiguo';
+foreach ([['pending', 'processing', 1], ['pending', 'on-hold', 1], ['failed', 'processing', 1], ['processing', 'completed', 0], ['on-hold', 'completed', 0]] as [$de, $a, $n]) foreach ([true, false] as $antiguo) caso($F, "$de a $a" . ($antiguo ? ', sin el dato' : ', con el dato'), function () use ($de, $a, $n, $antiguo, $pedido, $fin, $K) {
+    ajustar(['aviso_pedido' => 1]); $o = $pedido([$K => 1], $de); vaciar_avisos(); $o = wc_get_order($o->get_id());
+    if ($antiguo) { do_action("woocommerce_order_status_$a", $o->get_id(), $o); do_action('woocommerce_order_status_changed', $o->get_id(), $de, $a, $o); $h = 'nada'; } else { $o->update_status($a); }
+    $x = (new ReflectionClass('LYB_Pedidos'))->getProperty('venia'); $x->setAccessible(true); igual($de, $x->getValue()[$o->get_id()]); $fin(); $o->delete(true); vaciar_avisos();
+});

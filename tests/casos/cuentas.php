@@ -17,7 +17,10 @@ $azar = function ($cuando) use ($P, $IVA) {
     $o->update_taxes(); $o->calculate_totals(false);
     if ((int) $o->get_total() !== $t) throw new Exception("la prueba armó mal el pedido: {$o->get_total()} y $t");
     $e = ['processing', 'completed', 'completed', 'on-hold', 'pending', 'cancelled', 'failed'][mt_rand(0, 6)];
-    $o->set_date_created($cuando); $o->set_status($e); $o->save();
+    // Un tercio se paga después; contra entrega y los anotados a mano van por la fecha del pedido.
+    $pago = mt_rand(0, 2) ? $cuando : min(time() - 1, $cuando + mt_rand(1, 5 * 86400)); $como = ['bacs', 'bacs', 'cod', 'admin'][mt_rand(0, 3)]; $como === 'admin' ? (!$local && $o->set_created_via('admin')) : $o->set_payment_method($como);
+    $o->set_date_created($cuando); in_array($e, ['processing', 'completed'], true) && $o->set_date_paid($pago); $o->set_status($e); $o->save();
+    if ($como !== 'cod' && $o->get_created_via() !== 'admin' && $o->get_date_paid()) $cuando = $pago;
     $vale = in_array($e, ['processing', 'completed'], true); $q = array_map(function ($x) { return $x[0]; }, $l); $m = array_map(function ($x) { return $x[1]; }, $l);
     if ($vale && ($d = mt_rand(0, 4)) < 3) {
         if ($d === 0) { $a = mt_rand(1, 9) * 100; wc_create_refund(['order_id' => $o->get_id(), 'amount' => $a]); $t -= $a; } // devolución sin decir de qué
@@ -44,6 +47,14 @@ foreach (range(1, 20) as $s) caso($F, "pedidos al azar n.º $s", function () use
     }
 });
 
+$F = 'Cuentas: la venta cuenta el día en que se paga';
+$lun = new DateTimeImmutable('2026-03-02 12:00', $tz); $mie = $lun->modify('+2 days'); $en = function ($d) { $v = LYB_Informes::ventas($d->setTime(0, 0)->getTimestamp(), $d->setTime(0, 0)->modify('+1 day')->getTimestamp()); return [$v['pedidos'], (int) round($v['total']), $v['cuadra']]; };
+foreach ([['bacs', 'web', 'miércoles'], ['webpay', 'web', 'miércoles'], ['', 'checkout', 'miércoles'], ['cod', 'checkout', 'lunes'], ['bacs', 'admin', 'lunes']] as [$m, $via, $e]) foreach (['processing', 'completed'] as $s) caso($F, "$m por $via, $s: $e", function () use ($m, $via, $e, $s, $borrar, $pedido, $P, $lun, $mie, $en) { $borrar(); $o = $pedido([$P['Zafiro'] => 1], 'on-hold'); $o->set_payment_method($m); $o->set_created_via($via); $o->set_date_created($lun->getTimestamp()); $o->save(); igual([[0, 0, true], [0, 0, true]], [$en($lun), $en($mie)]); $o->set_date_paid($mie->getTimestamp()); $o->set_status($s); $o->save(); $x = [1, (int) $o->get_total(), true]; igual($e === 'lunes' ? [$x, [0, 0, true]] : [[0, 0, true], $x], [$en($lun), $en($mie)]); });
+foreach (['web' => 'processing', 'checkout' => 'completed'] as $via => $s) caso($F, "sin fecha de pago usa la del pedido: $via", function () use ($via, $s, $borrar, $pedido, $P, $lun, $en) { $borrar(); $o = $pedido([$P['Zafiro'] => 1], $s); $o->set_created_via($via); $o->set_date_created($lun->getTimestamp()); $o->set_date_paid(null); $o->save(); if ($o->get_date_paid()) return; igual(1, $en($lun)[0]); });
+caso($F, 'contra entrega no cambia de día al completarse', function () use ($borrar, $pedido, $P, $lun, $en) { $borrar(); $o = $pedido([$P['Zafiro'] => 1]); $o->set_payment_method('cod'); $o->set_date_created($lun->getTimestamp()); $o->save(); $a = $en($lun); $o->update_status('completed'); igual($a, $en($lun)); igual(0, $en(new DateTimeImmutable('now', $lun->getTimezone()))[0]); });
+caso($F, 'pagado en el borde de la medianoche', function () use ($borrar, $pedido, $P, $mie, $en) { foreach ([0 => [0, 1], -1 => [1, 0]] as $s => $e) { $borrar(); $o = $pedido([$P['Zafiro'] => 1]); $o->set_date_created($mie->setTime(0, 0)->getTimestamp() - 600); $o->set_date_paid($mie->setTime(0, 0)->getTimestamp() + $s); $o->save(); igual($e, [$en($mie->modify('-1 day'))[0], $en($mie)[0]]); } });
+caso($F, 'creado y pagado el mismo día se cuenta una vez', function () use ($borrar, $pedido, $P, $mie, $en) { $borrar(); $o = $pedido([$P['Zafiro'] => 1]); $o->set_date_created($mie->getTimestamp()); $o->set_date_paid($mie->getTimestamp() + 60); $o->save(); igual(1, $en($mie)[0]); });
+
 $F = 'Cuentas: el Excel suma lo mismo que el informe';
 foreach (range(21, 36) as $s) caso($F, "pedidos al azar n.º $s", function () use ($s, $azar, $borrar, $dia) {
     $borrar(); mt_srand($s); foreach (range(1, 8) as $i) $azar(mt_rand($dia(-20)->getTimestamp(), time() - 5));
@@ -54,11 +65,11 @@ foreach (range(21, 36) as $s) caso($F, "pedidos al azar n.º $s", function () us
 });
 
 $F = 'Cuentas: si no cuadra, no da el número';
-$borrar(); mt_srand(99); $o = $pedido([$P['Zafiro'] => 3]); $o->set_date_created(time() - 60); $o->save();
+$borrar(); mt_srand(99); $o = $pedido([$P['Zafiro'] => 3]); $o->set_date_created(time() - 60); $o->set_date_paid(time() - 60); $o->save();
 $romper = function (callable $f) { $h = function ($t) { return (float) $t + 5000; }; add_filter('woocommerce_order_get_total', $h); try { return $f(); } finally { remove_filter('woocommerce_order_get_total', $h); } };
 foreach (['ventas de hoy', 'cuánto vendí esta semana', 'ventas del mes', 'últimos 7 días de ventas', 'cuantos zafiro vendí hoy', 'lo más vendido de hoy', 'cuánto gané hoy', 'stock del zafiro'] as $t) caso($F, "«{$t}»", function () use ($t, $romper) { $r = $romper(function () use ($t) { return LYB_Cambios::escribir($t); }); igual(['No te doy ese número', []], [$r['titulo'], $r['filas']]); cierto(!preg_match('/\$/', implode($r['lineas'])), 'mostró plata'); });
 foreach (['ventas-hoy', 'ventas-semana', 'ventas-mes', 'vendido-7', 'vendido-30', 'sin-venta', 'dias'] as $q) caso($F, "botón $q", function () use ($q, $romper) { igual('No te doy ese número', $romper(function () use ($q) { return LYB_Bot_Dueno::responder($q); })['titulo']); });
-foreach ([1 => 0, 7 => 1] as $h => $n) caso($F, "resumen diario, $h h después del corte", function () use ($h, $n, $romper, $hoy) { delete_option('lyb_ultimo_resumen'); update_option('lyb_stock_base', 1); vaciar_avisos(); ajustar(['nombre' => 'Café Cordillera', 'correo_dueno' => 'dueno@ejemplo.test', 'resumen' => 'diario', 'resumen_hora' => '0']); $o = wc_get_orders(['limit' => 1])[0]; $o->set_date_created($hoy->getTimestamp() - 3600); $o->save(); $romper(function () use ($hoy, $h) { LYB_Resumen::si_toca($hoy->modify("+$h hours")); }); $a = avisos(); igual($n, count($a)); $n && cierto(strpos(json_encode($a), 'no pude confirmar') !== false && strpos(json_encode($a), 'Resumen del d') === false, json_encode($a)); ajustar(['nombre' => 'Café Cordillera', 'correo_dueno' => 'dueno@ejemplo.test', 'resumen' => 'no']); });
+foreach ([1 => 0, 7 => 1] as $h => $n) caso($F, "resumen diario, $h h después del corte", function () use ($h, $n, $romper, $hoy) { delete_option('lyb_ultimo_resumen'); update_option('lyb_stock_base', 1); vaciar_avisos(); ajustar(['nombre' => 'Café Cordillera', 'correo_dueno' => 'dueno@ejemplo.test', 'resumen' => 'diario', 'resumen_hora' => '0']); $o = wc_get_orders(['limit' => 1])[0]; $o->set_date_created($hoy->getTimestamp() - 3600); $o->set_date_paid($hoy->getTimestamp() - 3600); $o->save(); $romper(function () use ($hoy, $h) { LYB_Resumen::si_toca($hoy->modify("+$h hours")); }); $a = avisos(); igual($n, count($a)); $n && cierto(strpos(json_encode($a), 'no pude confirmar') !== false && strpos(json_encode($a), 'Resumen del d') === false, json_encode($a)); ajustar(['nombre' => 'Café Cordillera', 'correo_dueno' => 'dueno@ejemplo.test', 'resumen' => 'no']); });
 caso($F, 'sin la falla vuelve a responder', function () { igual('Ventas de hoy', LYB_Cambios::escribir('ventas de hoy')['titulo']); });
 
 $F = 'Cuentas: fechas y cambio de hora';

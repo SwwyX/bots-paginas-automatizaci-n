@@ -6,7 +6,9 @@ defined('ABSPATH') || exit;
  * del correo no frena una compra. Cada aviso se guarda una sola vez y se reintenta si falla.
  */
 class LYB_Avisos {
-    const ESPERAS = [60, 300, 900, 3600]; // segundos antes de cada reintento
+    // Segundos antes de cada reintento. Los últimos alcanzan a pasar al día siguiente, por si se acabaron los correos del plan gratis.
+    const ESPERAS = [60, 300, 900, 3600, 21600, 43200, 43200];
+    const PUEDEN_ESPERAR = ['carro', 'comentario', 'volvio_cliente']; // si queda poco cupo, primero van los pedidos, las horas y los avisos al dueño
     const GUARDAR_DIAS = 60;
 
     public static function iniciar() {
@@ -65,6 +67,10 @@ class LYB_Avisos {
                 continue;
             }
             $a = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE id=%d", $id));
+            if ($a->canal === 'correo' && in_array($a->tipo, self::PUEDEN_ESPERAR, true) && LYB_Correo::cupo_justo()) {
+                $wpdb->update($t, ['estado' => 'espera', 'intentos' => $a->intentos - 1, 'proximo' => LYB_Correo::manana()], ['id' => $id]);
+                continue;
+            }
             if ($a->canal === 'telegram') {
                 $r = LYB_Telegram::enviar($a->destino, $a->cuerpo);
             } elseif ($a->canal === 'planilla') {
@@ -77,7 +83,8 @@ class LYB_Avisos {
                 $enviados++;
                 continue;
             }
-            $quedan = $a->intentos <= count(self::ESPERAS);
+            // Un recordatorio de hora no puede llegar después de la hora.
+            $quedan = $a->intentos <= count(self::ESPERAS) - ($a->tipo === 'reserva' ? 1 : 0);
             $wpdb->update($t, [
                 'estado' => $quedan ? 'espera' : 'fallo',
                 'proximo' => $quedan ? time() + self::ESPERAS[$a->intentos - 1] : 0,

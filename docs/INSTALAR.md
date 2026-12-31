@@ -62,7 +62,7 @@ Cada pedido nuevo se anota en una fila. Si después cambia de estado, la fila no
 - «¿Para cuántos días me queda?» es una cuenta con lo vendido en 30 días, no una predicción.
 - No reemplaza la contabilidad, la boleta ni el informe para impuestos.
 
-**Antes de entregar una tienda:** compara «ventas del mes pasado» con el informe de WooCommerce. Ese informe puede restar las devoluciones en el día en que se hicieron; el bot las resta en el día del pedido.
+**Antes de entregar una tienda:** compara «ventas del mes pasado» con el informe de WooCommerce. Los dos cuentan la venta el día en que se pagó. En pagos contra entrega y pedidos hechos a mano, el bot usa la fecha del pedido. Las devoluciones pueden calzar en días distintos: WooCommerce puede restarlas el día en que se hicieron, y el bot las resta el día de la venta.
 
 ## Comentarios en Google (opcional, solo tiendas)
 
@@ -103,6 +103,20 @@ Se paga aparte (WCPOS Pro) solo si se necesitan lectores de tarjeta conectados, 
 WordPress trabaja cuando alguien visita la página. Si tiene pocas visitas, un aviso puede atrasarse. En el panel del hosting (**cPanel → Tareas cron**), agrega una cada 5 minutos:
 
 `curl -s https://tupagina.cl/wp-cron.php?doing_wp_cron >/dev/null`
+
+## Si se llena un plan gratis
+
+Lo que se llena primero casi siempre es el correo.
+
+| Qué se llena | Qué hace la página | Qué hacer |
+| --- | --- | --- |
+| Correos del día | Sigue vendiendo y guarda los pedidos. Desde el 70 % deja para mañana los recordatorios de carro, comentarios y «ya volvió». Desde el 80 % avisa al dueño, una vez al día. Si un correo es rechazado, lo reintenta por más de un día | Una vez al mes: nada. Tres días o más en un mes: primero lo gratis (avisos del dueño por Telegram, menos correos no urgentes). Si no alcanza, contratar un plan sin tope diario y poner 0 en **Correos que permite tu plan al día**. Ojo: los planes pagados cuentan por mes, y el más chico puede traer menos correos al mes que el gratis |
+| Espacio en Google Drive | Las copias nuevas dejan de subir y el panel lo avisa | Guardar menos copias o usar otra cuenta. Si no alcanza, contratar más espacio |
+| Hosting | La página se pone lenta o el hosting avisa | Revisar fotos y plugins. Si las visitas crecieron de verdad, subir de plan |
+
+Lo que no se frena: la venta, el stock, la caja y el bot funcionan dentro de la página y no gastan de esos planes. El contador suma lo que envía esta página; si la misma cuenta de correo se usa en otro lado, Brevo contará más.
+
+Las cuentas van a nombre del cliente. No pongas a varios clientes en una misma cuenta gratis: se repartirían el mismo tope.
 
 ## Páginas que no son WordPress
 

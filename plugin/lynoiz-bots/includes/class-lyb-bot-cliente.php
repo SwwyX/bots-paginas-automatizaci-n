@@ -101,7 +101,7 @@ class LYB_Bot_Cliente {
 
     /** Como escribe la gente en el teléfono: «asen embios», «cuanto bale». Solo palabras que no se confunden con otra. */
     const FALTAS = ['asen|hasen|acen|aces' => 'hacen', 'e[mn][bv]i(os?|an?|ar)' => 'envi$1', 'bale(n?)' => 'vale$1', 'balor' => 'valor', 'q|k|ke|qe' => 'que', 'kiero|qiero|kero|quero' => 'quiero', 'kisiera' => 'quisiera',
-        'k?uanto|cuato|qanto|kuanto|cuantoo+' => 'cuanto', 'kuesta|cuezta' => 'cuesta', 'aki' => 'aqui', 'habren|avren|habre' => 'abren', 'sierran|zierran' => 'cierran', 'orarios?' => 'horario', 'direc+ion|direxion|direcsion' => 'direccion', 'dnd|adonde|dond' => 'donde',
+        'k?uanto|cuato|qanto|kuanto|cuantoo+' => 'cuanto', 'kuesta|cuezta' => 'cuesta', 'aki' => 'aqui', 'a[sc]etan|aseptan|azeptan|hacetan' => 'aceptan', 'keda(n?)' => 'queda$1', 'habren|avren|habre' => 'abren', 'sierran|zierran' => 'cierran', 'orarios?' => 'horario', 'direc+ion|direxion|direcsion' => 'direccion', 'dnd|adonde|dond' => 'donde',
         'transferensia|tranferencia|trasferencia|transferecia' => 'transferencia', 'efectibo' => 'efectivo', 'targeta|tarjetas|targetas' => 'tarjeta', 'tenes|teni|tenis' => 'tienes', 'resib(\\w+)' => 'recib$1', 'desp?achos?|despaxo' => 'despacho', 'xfa|xfavor|pls|plis|porfis' => 'porfa', 'wsap|whats|watsap|wathsapp|whatsap' => 'whatsapp'];
 
     private static function arreglar($n) {
@@ -162,12 +162,12 @@ class LYB_Bot_Cliente {
 
     private static function una($mensaje, $contexto) {
         LYB_Temas::empezar();
-        $n = self::arreglar(' ' . LYB_Buscador::normal($mensaje) . ' ');
+        $n = self::arreglar(' ' . LYB_Buscador::normal(LYB_Buscador::con_te($mensaje)) . ' ');
         $busca = $n;
         if (trim($n) === '') {
             return self::armar('Escríbeme tu pregunta y la busco.');
         }
-        if (preg_match('/ (?:suicid\w+|(?:quitar|arrancar|sacar)me la vida|(?:quiero|quisiera|voy a|pienso en|ganas de|kiero) (?:morir|matar)me|(?:quiero|quisiera|prefiero|kiero) morir(?! de)|no quiero (?:seguir )?(?:viviendo|vivir)(?! en| con| de)|acabar con mi vida|mi vida no tiene sentido) /', $n)) {
+        if (preg_match('/ (?:suicid\w+|(?:quitar|arrancar|sacar)me la vida|(?:quiero|quisiera|voy a|pienso en|ganas de|kiero) (?:morir|matar)me|(?:quiero|quisiera|prefiero|kiero) morir(?! de)|me (?:quiero|quisiera|voy a|vo a|pienso|gustaria|dan? ganas de|quero) (?:quitar la vida|suicidar|(?:matar|morir)(?! de (?:la |el )?(?:risa|hambre|sueno|calor|frio|sed|ganas|verguenza|amor|curiosidad) ))|(?:quitarme|sacarme|kitarme) la vida|no quiero (?:seguir )?(?:viviendo|vivir)(?! en| con| de)|acabar con mi vida|mi vida no tiene sentido) /', $n)) {
             return self::armar("Lamento mucho que estés pasando por esto. Yo soy un asistente automático y no puedo acompañarte como mereces, pero hay personas que sí.\n\nSi estás en Chile, llama ahora al *4141: es gratis y atienden psicólogos las 24 horas. Si estás en peligro, llama al 131 o pídele a alguien cercano que te acompañe.");
         }
         $es = function ($patron) use ($n) {
@@ -488,7 +488,7 @@ class LYB_Bot_Cliente {
         if ($numero === '' || !is_email($correo)) {
             return new WP_Error('lyb_pedido', 'Escribe el número de pedido y el correo con que compraste.', ['status' => 400]);
         }
-        if (!LYB_Limite::pasa('pedido', 10, HOUR_IN_SECONDS) || !LYB_Limite::pasa("pedido-$numero", 20, HOUR_IN_SECONDS, false)) {
+        if (!LYB_Limite::pasa('pedido', 10, HOUR_IN_SECONDS)) {
             return new WP_Error('lyb_limite', 'Son muchos intentos. Espera un rato o escríbenos por WhatsApp.', ['status' => 429]);
         }
         // El filtro es el de WooCommerce: lo usan los plugins que cambian la numeración.
@@ -543,7 +543,12 @@ class LYB_Bot_Cliente {
         $html = '<h2 style="margin:0 0 12px">' . esc_html($titulo) . '</h2><p>Nombre: ' . esc_html($nombre) . '<br>Contacto: ' . esc_html($correo ?: "+$fono")
             . ($mensaje ? '<br>Mensaje: ' . nl2br(esc_html($mensaje)) : '') . ($pagina ? '<br>Página: ' . esc_html($pagina) : '') . '</p>'
             . LYB_Correo::boton($correo ? "mailto:$correo" : "https://wa.me/$fono", $correo ? 'Responder por correo' : 'Responder por WhatsApp');
-        LYB_Avisos::dueno('interesado', "interesado-$id", $titulo, $html, "$titulo\nVer los datos: " . admin_url('admin.php?page=lyb-asistente'));
+        // Los datos siempre quedan en el panel. El tope es solo para no gastar los correos del día si alguien molesta.
+        if (LYB_Limite::pasa('interesados-correo', 20, HOUR_IN_SECONDS, false) && LYB_Limite::pasa('interesados-correo-dia', 80, DAY_IN_SECONDS, false)) {
+            LYB_Avisos::dueno('interesado', "interesado-$id", $titulo, $html, "$titulo\nVer los datos: " . admin_url('admin.php?page=lyb-asistente'));
+        } else {
+            LYB_Avisos::dueno('interesado', 'interesado-tope-' . wp_date('Y-m-d'), 'Están llegando muchos interesados', '<p>Hoy llegaron más de lo normal. Para no llenarte el correo, los siguientes quedan solo en tu panel, en «Quién quiere comprar o contratar».</p>', 'Están llegando muchos interesados. Los siguientes quedan solo en tu panel.');
+        }
         return ['ok' => true, 'texto' => 'Listo. El negocio ya recibió tus datos y te va a contactar.'];
     }
 

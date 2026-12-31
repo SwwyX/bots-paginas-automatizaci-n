@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T00:58:24+00:00",
+    "fecha": "2026-12-31T01:20:35+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -113,6 +113,58 @@
             },
             {
                 "caso": "pedido anterior al plugin pasa de completed a processing: no es nuevo",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Pedido: también con WooCommerce antiguo (guardado antiguo)": [
+            {
+                "caso": "pending a processing, sin el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pending a processing, con el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pending a on-hold, sin el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pending a on-hold, con el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "failed a processing, sin el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "failed a processing, con el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "processing a completed, sin el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "processing a completed, con el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "on-hold a completed, sin el dato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "on-hold a completed, con el dato",
                 "ok": true,
                 "error": ""
             }

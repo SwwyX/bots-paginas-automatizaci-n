@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lynoiz Bots
  * Description:       Avisos, bots y automatizaciones para el negocio, con su propio nombre y colores.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Lynoiz
@@ -12,7 +12,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('LYB_VERSION', '0.3.0');
+define('LYB_VERSION', '0.3.1');
 define('LYB_ARCHIVO', __FILE__);
 define('LYB_DIR', __DIR__ . '/');
 

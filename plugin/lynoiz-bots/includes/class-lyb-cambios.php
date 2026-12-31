@@ -42,7 +42,7 @@ class LYB_Cambios {
 
     /** Lo que no es un cambio ni una venta: consultas, y pedidos que se hacen en otra parte. */
     private static function otra_cosa($texto) {
-        $n = ' ' . LYB_Buscador::normal($texto) . ' ';
+        $n = ' ' . LYB_Buscador::normal(LYB_Buscador::con_te($texto)) . ' ';
         $es = function ($p) use ($n) { return (bool) preg_match("/ (?:$p)/", $n); };
         if ($es('devolvi|devolver|devolucion|devuelve')) {
             return self::decir('Devoluciones', ['Si la venta la anotaste aquí, anúlala en «Cambios hechos aquí»: las unidades vuelven solas.', 'Si fue un pedido de la página, devuélvelo desde ese pedido en WooCommerce, para que cuadren el stock y las ventas.']);
@@ -74,9 +74,9 @@ class LYB_Cambios {
             return null;
         }
         $n = preg_replace('/ (?:cuant\\w+|que|cual(?:es)?|como|vend\\w+|ventas?|tengo|tenemos|llevo|van|va|hoy|ayer|semana|mes|dias?|ultim\\w+|pasad\\w+|este|mas|menos|poco|falta\\w*|acab\\w+|unidad(?:es)?|total|\\d+)(?= )/', ' ', $n);
-        $claves = array_filter(LYB_Buscador::palabras($n), function ($w) { return strlen($w) > 2; });
+        $claves = array_filter(LYB_Buscador::palabras($n), function ($w) { return strlen($w) > 2 || $w === 'te'; });
         $ps = !$claves ? [] : array_filter(array_map('wc_get_product', LYB_Buscador::buscar($n, 21)), function ($p) use ($claves) {
-            foreach (LYB_Buscador::palabras($p->get_name() . ' ' . $p->get_sku()) as $w) {
+            foreach (LYB_Buscador::palabras(LYB_Buscador::con_te($p->get_name(), true) . ' ' . $p->get_sku()) as $w) {
                 foreach ($claves as $c) {
                     if (LYB_Buscador::parecidas($w, $c) || (strlen($c) >= 5 && levenshtein($w, $c) <= 1)) {
                         return true;
@@ -227,6 +227,9 @@ class LYB_Cambios {
                 if ($v === null || $v <= 0) {
                     return ['error' => 'Ese precio no me quedó claro. Escríbelo así: 6.490.'];
                 }
+                if (floor($v) !== $v && function_exists('wc_get_price_decimals') && wc_get_price_decimals() === 0) {
+                    return ['error' => 'Tus precios no llevan decimales. ¿Quisiste decir ' . number_format($v * 1000, 0, ',', '.') . '? Escríbelo así, con los miles completos.'];
+                }
                 $fijo = $m[1] === 'a' || !$signo;
                 $r = self::precio($fijo ? 'fijo' : 'suma', $fijo ? $v : $signo * $v, preg_replace('/' . preg_quote($m[0], '/') . '/', ' ', $t, 1), "$subir|$bajar|$poner");
                 return $r + ($fijo && $signo ? ['pidio' => $signo] : []);
@@ -258,11 +261,12 @@ class LYB_Cambios {
                 return self::decir('No hice ningún cambio', 'Ese producto no existe o no tienes permiso para cambiarlo.');
             }
         } else {
-            $lista = array_values(array_filter(array_map('wc_get_product', LYB_Buscador::buscar($o['nombre'], 9)), $puede));
+            $buscado = LYB_Buscador::con_te($o['nombre'], true);
+            $lista = array_values(array_filter(array_map('wc_get_product', LYB_Buscador::buscar($buscado, 9)), $puede));
             // «blend 250 g»: el tamaño lo tienen varios, pero el nombre dice cuál es.
-            $claves = array_filter(LYB_Buscador::palabras($o['nombre']), function ($w) { return strlen($w) > 2 && !preg_match('/\d/', $w); });
+            $claves = array_filter(LYB_Buscador::palabras($buscado), function ($w) { return strlen($w) > 2 && !preg_match('/\d/', $w); });
             $con_nombre = array_values(array_filter($lista, function ($p) use ($claves) {
-                foreach (LYB_Buscador::palabras($p->get_name()) as $w) {
+                foreach (LYB_Buscador::palabras(LYB_Buscador::con_te($p->get_name(), true)) as $w) {
                     foreach ($claves as $c) {
                         if (LYB_Buscador::parecidas($w, $c)) {
                             return true;
@@ -272,8 +276,8 @@ class LYB_Cambios {
                 return false;
             }));
             $lista = $con_nombre ?: $lista;
-            $exactos = array_values(array_filter($lista, function ($p) use ($o) {
-                return LYB_Buscador::palabras($p->get_name()) === LYB_Buscador::palabras($o['nombre']);
+            $exactos = array_values(array_filter($lista, function ($p) use ($buscado) {
+                return LYB_Buscador::palabras(LYB_Buscador::con_te($p->get_name(), true)) === LYB_Buscador::palabras($buscado);
             }));
             $lista = count($exactos) === 1 ? $exactos : $lista;
             if (!$lista) {
@@ -472,7 +476,11 @@ class LYB_Cambios {
             if ((int) $p->get_stock_quantity() + $mover < 0) {
                 return 'Se vendieron unidades mientras tanto y ya no alcanza. Quedan ' . (int) $p->get_stock_quantity() . '.';
             }
-            wc_update_product_stock($p, abs($mover), $mover > 0 ? 'increase' : 'decrease');
+            $queda = wc_update_product_stock($p, abs($mover), $mover > 0 ? 'increase' : 'decrease');
+            if ($mover < 0 && $queda !== false && $queda < 0) { // alguien compró en el mismo instante: se devuelve lo descontado
+                wc_update_product_stock($p, abs($mover), 'increase');
+                return 'Se vendieron unidades mientras tanto y ya no alcanza. Quedan ' . (int) wc_get_product($p->get_id())->get_stock_quantity() . '.';
+            }
             return '';
         }
         if ($campo === 'contar' && !$al_reves) {

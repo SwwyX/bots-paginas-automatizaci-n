@@ -165,7 +165,7 @@ class LYB_Bot_Dueno {
     public static function cuenta($desde, $hasta, $total = true) {
         $justo = $hasta->format('H:i:s') === '00:00:00';
         $fin = $justo ? $hasta->modify('-1 second') : $hasta;
-        return 'Contado desde el ' . $desde->format('d/m/Y H:i') . ' hasta el ' . $fin->format('d/m/Y H:i') . ', por fecha del pedido. '
+        return 'Contado desde el ' . $desde->format('d/m/Y H:i') . ' hasta el ' . $fin->format('d/m/Y H:i') . ', por fecha de pago (contra entrega y pedidos hechos a mano: fecha del pedido). '
             . ($total ? 'Incluye envío e impuestos, y ya descuenta las devoluciones.' : 'Incluye impuestos, sin envío, y ya descuenta las devoluciones.')
             . (get_option('timezone_string') ? '' : ' Ojo: falta elegir la ciudad en Ajustes → Generales → Zona horaria, y el día puede cortarse a otra hora.');
     }

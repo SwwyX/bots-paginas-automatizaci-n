@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/comun/tienda.php';
 $hoy = new DateTimeImmutable('today', wp_timezone());
-$en = function ($items, $cuando, $e = 'processing') use ($pedido) { $o = $pedido($items, $e); $o->set_date_created($cuando); $o->save(); return $o; };
+$en = function ($items, $cuando, $e = 'processing') use ($pedido) { $o = $pedido($items, $e); $o->set_date_created($cuando); $o->get_date_paid() && $o->set_date_paid($cuando); $o->save(); return $o; };
 $cero = function () { global $wpdb; foreach (wc_get_orders(['limit' => -1, 'type' => 'shop_order']) as $o) $o->delete(true); foreach (wc_get_products(['limit' => -1, 'status' => 'any']) as $p) $p->delete(true); $wpdb->query('DELETE FROM ' . LYB_BD::tabla('stock')); LYB_Stock::despachar(); LYB_Pedidos::despachar(); };
 $q = function ($p) { $r = LYB_Bot_Dueno::responder($p); return $r; };
 $rest = function ($p, $usuario, $metodo = 'GET') { wp_set_current_user($usuario); $r = new WP_REST_Request($metodo, '/lyb/v1/dueno'); $r->set_param('pregunta', $p); $x = rest_do_request($r); wp_set_current_user(0); return $x; };

@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T00:59:57+00:00",
+    "fecha": "2026-12-31T01:23:35+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": null,
@@ -82,7 +82,363 @@
                 "error": ""
             },
             {
+                "caso": "«32 212 3456»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+56 2 2345 6789»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«09 1234 5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«0056 9 1234 5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«0034 612 345 678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«56 9 1234 567»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+56 9 1234 56789»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«56 1 1234 5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«0»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+612345678»",
+                "ok": true,
+                "error": ""
+            },
+            {
                 "caso": "«<b>56912345678</b>»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ajustes: duración de los servicios": [
+            {
+                "caso": "«45»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«45 min»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«90»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«90 minutos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«una hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hora y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 hora y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«media hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1,5 horas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1.5 h»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1:30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1h 30m»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1h30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 horas y 15 minutos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 hora y cuarto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 hrs»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«un rato»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«depende»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«-30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 día»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ajustes: avisa lo que no guardó": [
+            {
+                "caso": "correo_dueno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_remitente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_servidor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_puerto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "telegram_chat",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "google_calendario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "resumen_hora",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_paso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_pausa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_anticipo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_dias",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "carro_horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "comentario_dias",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "color",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "whatsapp",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servicios",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "preguntas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_cerrado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "todo bueno: sin quejas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "todo vacío: sin quejas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo mal escrito no se borra, para corregirlo",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Freno: reconoce a cada visita": [
+            {
+                "caso": "directo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cabecera inventada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lista inventada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por Cloudflare",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borde de Cloudflare",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fuera por uno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "Cloudflare IPv6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servidor interno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno con lista inventada delante",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno y Cloudflare",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno con cabecera inventada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno sin lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "IPv6 de una casa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "IPv6 vecina, misma casa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin dirección",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambiar la cabecera en cada envío no sirve",
                 "ok": true,
                 "error": ""
             }
@@ -338,7 +694,7 @@
                 "error": ""
             },
             {
-                "caso": "cinco fallas y queda como fallo",
+                "caso": "ocho fallas y queda como fallo",
                 "ok": true,
                 "error": ""
             },
@@ -393,6 +749,103 @@
                 "error": ""
             }
         ],
+        "Correos gratis del día: que no se pierda nada": [
+            {
+                "caso": "con 0 de 100: todo normal",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 69 de 100: todo normal",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 70 de 100: cuida lo que queda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 100 de 100: cuida lo que queda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "carro espera a mañana y después sale",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "comentario espera a mañana y después sale",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "volvio_cliente espera a mañana y después sale",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "reserva sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interesado sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "resumen sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "avisa al dueño una vez al día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "al tercer día del mes recomienda agrandar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si contrata más, se cambia el número y listo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tope 0 no frena nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin cuenta propia no frena nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "rechazado todo el día, sale al siguiente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un recordatorio de hora no llega después de la hora",
+                "ok": true,
+                "error": ""
+            }
+        ],
         "Correo por SMTP (servidor local)": [
             {
                 "caso": "asunto simple llega igual",
@@ -421,6 +874,11 @@
             },
             {
                 "caso": "lleva marca, color y versión en texto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuenta cada correo que sale, y no los que fallan",
                 "ok": true,
                 "error": ""
             },

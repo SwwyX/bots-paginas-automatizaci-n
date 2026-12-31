@@ -11,6 +11,53 @@ class LYB_Correo {
         add_action('wp_mail_failed', function ($e) {
             self::$ultimo_error = $e->get_error_message();
         });
+        add_action('wp_mail_succeeded', [__CLASS__, 'contar']);
+    }
+
+    // ---- Cupo diario del servicio de correo. Se cuentan todos los que manda el sitio, también los de WooCommerce. ----
+
+    private static function clave() {
+        return hash('sha256', 'correos|' . wp_date('Y-m-d'));
+    }
+
+    /** @return int 0 si no hay tope que cuidar */
+    public static function tope() {
+        return LYB_Ajustes::ver('correo_via') === 'smtp' ? (int) LYB_Ajustes::ver('correo_tope') : 0;
+    }
+
+    public static function usados() {
+        global $wpdb;
+        return (int) $wpdb->get_var($wpdb->prepare('SELECT cuenta FROM ' . LYB_BD::tabla('limites') . ' WHERE clave=%s', self::clave()));
+    }
+
+    /** Desde aquí se guarda lo que queda para los pedidos y los avisos importantes. */
+    public static function cupo_justo() {
+        return self::tope() > 0 && self::usados() >= 0.7 * self::tope();
+    }
+
+    public static function manana() {
+        return (new DateTimeImmutable('tomorrow', wp_timezone()))->setTime(8, 0)->getTimestamp();
+    }
+
+    public static function contar($correo) {
+        global $wpdb;
+        $n = max(1, count((array) ($correo['to'] ?? [])));
+        $wpdb->query($wpdb->prepare('INSERT INTO ' . LYB_BD::tabla('limites') . ' (clave,cuenta,vence) VALUES (%s,%d,%d) ON DUPLICATE KEY UPDATE cuenta=cuenta+%d', self::clave(), $n, time() + 2 * DAY_IN_SECONDS, $n));
+        $tope = self::tope();
+        if (!$tope || ($van = self::usados()) < 0.8 * $tope) {
+            return;
+        }
+        $hoy = wp_date('Y-m-d');
+        $dias = array_values(array_filter((array) get_option('lyb_correo_justo', []), function ($d) { return $d > wp_date('Y-m-d', time() - 30 * DAY_IN_SECONDS); }));
+        if (in_array($hoy, $dias, true)) {
+            return;
+        }
+        $dias[] = $hoy;
+        update_option('lyb_correo_justo', $dias, false);
+        $veces = count($dias);
+        $que = $veces >= 3 ? "Ya pasó $veces días en el último mes: conviene pasar a un plan de correo más grande." : 'Si pasa solo de vez en cuando, no tienes que hacer nada.';
+        LYB_Avisos::dueno('correos', "correos-$hoy", "Hoy ya salieron $van de tus $tope correos", '<h2 style="margin:0 0 12px">Se están acabando los correos de hoy</h2><p>Tu página ya envió ' . "$van de los $tope" . ' correos que permite tu plan al día.</p>'
+            . '<p>Tu página sigue vendiendo normal y los pedidos quedan guardados. Los recordatorios de carro y otros correos menos urgentes esperan hasta mañana, para dejar espacio a los pedidos.</p><p>' . esc_html($que) . '</p>', "Hoy ya salieron $van de tus $tope correos. Tu página sigue vendiendo normal. $que");
     }
 
     public static function preparar($mail) {

@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T01:00:43+00:00",
+    "fecha": "2026-12-31T01:24:17+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -312,9 +312,39 @@
                 "caso": "«cambia el precio y el stock del colombia a 20» no cambia y explica",
                 "ok": true,
                 "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 6.49» pregunta por los miles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 8,99» pregunta por los miles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia a 9.5» pregunta por los miles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia vale 12.99» pregunta por los miles",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con centavos en la tienda sí se aceptan",
+                "ok": true,
+                "error": ""
             }
         ],
         "Cambiar escribiendo: confirmar y deshacer": [
+            {
+                "caso": "una compra en el mismo instante no deja stock negativo",
+                "ok": true,
+                "error": ""
+            },
             {
                 "caso": "proponer no cambia nada",
                 "ok": true,

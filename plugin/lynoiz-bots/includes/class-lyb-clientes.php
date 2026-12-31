@@ -102,13 +102,11 @@ class LYB_Clientes {
                 if ($n >= $quedan) {
                     return $n;
                 }
-                if (!$wpdb->delete($t, ['id' => $e->id])) {
-                    continue; // otro proceso ya lo tomó
-                }
                 $nombre = LYB_Stock::nombre($p);
-                LYB_Avisos::poner('volvio_cliente', "espera-$e->id", 'correo', $e->correo, "Volvió: $nombre", '<h2 style="margin:0 0 12px">' . esc_html("Volvió $nombre") . '</h2><p>Nos pediste que te avisáramos. Ya está disponible en ' . esc_html(LYB_Ajustes::ver('nombre')) . '.</p><p>No lo reservamos: se vende por orden de compra.</p>'
+                // Primero queda el aviso y después se borra la espera: si se corta entre medio, no se pierde ni se repite.
+                $n += LYB_Avisos::poner('volvio_cliente', "espera-$e->id", 'correo', $e->correo, "Volvió: $nombre", '<h2 style="margin:0 0 12px">' . esc_html("Volvió $nombre") . '</h2><p>Nos pediste que te avisáramos. Ya está disponible en ' . esc_html(LYB_Ajustes::ver('nombre')) . '.</p><p>No lo reservamos: se vende por orden de compra.</p>'
                     . LYB_Correo::boton($p->get_permalink(), 'Ver el producto') . self::pie($e->correo, 'Te escribimos solo por este aviso.'));
-                $n++;
+                $wpdb->delete($t, ['id' => $e->id]);
             }
         }
         return $n;

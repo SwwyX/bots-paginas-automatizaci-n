@@ -1,0 +1,1111 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T01:19:38+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": null,
+    "funciones": {
+        "WhatsApp válido": [
+            {
+                "caso": "«+56 9 1234 5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«912345678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«56912345678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«(56) 9-1234-5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+54 9 11 2345 6789»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+1 202 555 0143»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«  +56912345678  »",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«12»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1234567890123456»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+34 612 345 678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«56 2 2345 6789»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«912 345 678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«212345678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«32 212 3456»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+56 2 2345 6789»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«09 1234 5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«0056 9 1234 5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«0034 612 345 678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«56 9 1234 567»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+56 9 1234 56789»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«56 1 1234 5678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«0»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«+612345678»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«<b>56912345678</b>»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ajustes: duración de los servicios": [
+            {
+                "caso": "«45»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«45 min»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«90»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«90 minutos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«una hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hora y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 hora y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«media hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1,5 horas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1.5 h»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1:30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1h 30m»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1h30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 horas y 15 minutos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 hora y cuarto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 hrs»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«un rato»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«depende»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«-30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 día»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ajustes: avisa lo que no guardó": [
+            {
+                "caso": "correo_dueno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_remitente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_servidor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_puerto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "telegram_chat",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "google_calendario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "resumen_hora",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_paso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_pausa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_anticipo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_dias",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "carro_horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "comentario_dias",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "color",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "whatsapp",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servicios",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "preguntas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda_cerrado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "todo bueno: sin quejas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "todo vacío: sin quejas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo mal escrito no se borra, para corregirlo",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Freno: reconoce a cada visita": [
+            {
+                "caso": "directo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cabecera inventada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lista inventada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por Cloudflare",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borde de Cloudflare",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fuera por uno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "Cloudflare IPv6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servidor interno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno con lista inventada delante",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno y Cloudflare",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno con cabecera inventada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interno sin lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "IPv6 de una casa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "IPv6 vecina, misma casa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin dirección",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambiar la cabecera en cada envío no sirve",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ajustes por negocio": [
+            {
+                "caso": "nombre con HTML",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "nombre vacío usa el del sitio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "color malo conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "color con código conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "color corto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos correos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo repetido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un correo bueno y uno malo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "WhatsApp malo conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "aviso apagado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "aviso ausente conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "resumen inventado conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hora 25 conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hora 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "puerto raro conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servidor con inyección conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "chat de grupo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "chat con letras conserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "arreglo en vez de texto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada que no es formulario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "campo desconocido no entra",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Claves cifradas": [
+            {
+                "caso": "ida y vuelta 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 8",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta 9",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura 0 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura 1 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura 2 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura 3 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura 4 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "basura 5 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "manoseada no abre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos veces da distinto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vacía conserva, casilla borra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guardar dos veces no la cifra doble",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cola de avisos sin duplicados": [
+            {
+                "caso": "envía y marca",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mismo hecho 20 veces, un aviso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "repetido después de enviado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos dueños, dos correos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "falla y espera 1 minuto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no reintenta antes de tiempo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "se recupera al segundo intento",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ocho fallas y queda como fallo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "reintento a mano",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el correo explota y la cola sigue",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "proceso muerto se rescata a los 10 min",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "envío en curso no se toca",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "asunto larguísimo y con saltos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin correo de dueño no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "100 avisos salen por tandas y en orden",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "borra lo viejo y conserva lo pendiente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "deja programado el envío inmediato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "6 procesos a la vez, 30 avisos, 30 envíos",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Correos gratis del día: que no se pierda nada": [
+            {
+                "caso": "con 0 de 100: todo normal",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 69 de 100: todo normal",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 70 de 100: cuida lo que queda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 100 de 100: cuida lo que queda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "carro espera a mañana y después sale",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "comentario espera a mañana y después sale",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "volvio_cliente espera a mañana y después sale",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "reserva sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "interesado sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "resumen sale igual aunque quede poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "avisa al dueño una vez al día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "al tercer día del mes recomienda agrandar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si contrata más, se cambia el número y listo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tope 0 no frena nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin cuenta propia no frena nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "rechazado todo el día, sale al siguiente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un recordatorio de hora no llega después de la hora",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Correo por SMTP (servidor local)": [
+            {
+                "caso": "asunto simple llega igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "asunto tildes llega igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "asunto emoji llega igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "asunto largo llega igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "asunto símbolos llega igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lleva marca, color y versión en texto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuenta cada correo que sale, y no los que fallan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "remitente configurado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no filtra la clave en el correo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clave mala explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "casilla que rebota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "destinatario inválido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servidor caído",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "después de una caída vuelve a enviar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dirección con +",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuerpo de 200 KB",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "20 seguidos llegan 20",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recorrido completo por la cola",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Telegram (respuestas simuladas)": [
+            {
+                "caso": "texto corto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto tildes y emoji",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto símbolos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto vacío de formato",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "corta a 4000",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clave mala",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "chat no existe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "muchos envíos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "caído",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "respuesta vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "200 pero no ok",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "json roto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bloqueado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin red no muestra la clave",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin clave configurada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por la cola llega a correo y Telegram",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si Telegram falla, el correo igual sale",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Núcleo: al desactivar no quedan tareas": [
+            {
+                "caso": "con 1 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 2 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 3 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 4 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 5 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 6 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 7 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 8 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 9 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 10 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 11 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 12 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 13 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 14 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 15 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 16 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

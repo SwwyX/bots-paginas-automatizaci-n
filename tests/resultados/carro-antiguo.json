@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T00:58:44+00:00",
+    "fecha": "2026-12-31T01:20:56+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -247,6 +247,41 @@
             },
             {
                 "caso": "compra después del correo cuenta como recuperada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recuperada que queda en cancelled",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recuperada que queda en failed",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recuperada que queda en refunded",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recuperada que queda en on-hold",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recuperada que queda en pending",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recuperada que queda en completed",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recuperada que queda en processing",
                 "ok": true,
                 "error": ""
             },

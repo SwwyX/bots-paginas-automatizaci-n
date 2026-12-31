@@ -64,7 +64,7 @@ class LYB_Mostrador {
         }
         if (!$hay_numero) {
             // «vendí un colombia» y «vendí colombia» son una unidad, pero solo si de verdad es un producto.
-            return $t !== '' && LYB_Buscador::buscar($t) ? ['lineas' => [[1, self::nombre($t)]], 'pago' => $pago] : null;
+            return $t !== '' && LYB_Buscador::buscar(LYB_Buscador::con_te($t, true)) ? ['lineas' => [[1, self::nombre($t)]], 'pago' => $pago] : null;
         }
         $t = preg_replace("/^.*?(?=(?<![a-z\d])$num [a-z#])/", '', $t, 1);
         $lineas = [];
@@ -221,7 +221,7 @@ class LYB_Mostrador {
                 $p = wc_get_product($id);
                 if ($p->managing_stock()) {
                     $q = (int) $p->get_stock_quantity();
-                    $lineas[] = LYB_Stock::nombre($p) . ': ' . ($q > 0 ? "quedan $q." : 'quedó agotado en la página.');
+                    $lineas[] = LYB_Stock::nombre($p) . ': ' . ($q > 0 ? "quedan $q." : ($q < 0 && !$p->backorders_allowed() ? "quedó en $q. Se vendió a la vez en la web y falta para alguien: revisa los pedidos." : 'quedó agotado en la página.'));
                 }
             }
             return ['', $lineas, $pedido->get_id()];

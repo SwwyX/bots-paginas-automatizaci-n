@@ -1,0 +1,116 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T01:20:27+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Widget en navegador real (guardado antiguo)": [
+            {
+                "caso": "aparece el botón",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "abre y saluda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "usa el nombre y color del negocio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el foco queda para escribir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pregunta y muestra producto con precio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el producto enlaza a su página",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sigue el hilo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto con HTML no se ejecuta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "WhatsApp abre aparte y con número",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "formulario pide datos válidos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "formulario envía y confirma",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "Escape cierra y devuelve el foco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin conexión lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin errores de JavaScript",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cabe en pantalla de 320",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cabe en pantalla de 390",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cabe en pantalla de 768",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botones de al menos 44 px",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "funciona en página sin WordPress y no hereda sus estilos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "página ajena en otro origen (CORS)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el formulario enviado avisó al dueño",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

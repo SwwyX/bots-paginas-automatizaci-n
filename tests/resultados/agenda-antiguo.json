@@ -1,0 +1,726 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T01:19:39+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": null,
+    "funciones": {
+        "Agenda: horario y horas libres": [
+            {
+                "caso": "«lunes: 09:00-13:00»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Lunes a Miércoles: 9:00 - 10:30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sabado a lunes: 10:00-11:00»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«viernes: 10:00-24:00»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lunes: 13:00-09:00»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«feriado: 10:00-11:00»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cualquier cosa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lunes: 09:00-10:00 / lunes: 11:00-12:00»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "corte de 60 min",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "barba de 30 min cabe más tarde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servicio sin minutos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servicio inventado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ayer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "más allá del límite",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha mala «2026-02-30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha mala «2026-13-01»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha mala «mañana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha mala «»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fecha mala «2026-01-01' OR 1=1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "día cerrado y rango",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "anticipación mínima",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pausa entre horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambio de hora de otoño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambio de hora de primavera",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Agenda: días cerrados": [
+            {
+                "caso": "«2026-09-18»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-9-18»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18-09-2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18.9.26»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de septiembre de 2027»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 sept»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de Setiembre del 2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1º de mayo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el 25 de diciembre, Navidad»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«3 de enero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«10 de junio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«9 de junio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/9»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-09-18 a 2026-09-21»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-09-18 al 2026-09-21»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026 al 21/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026 - 21/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«del 18 al 21 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 de septiembre hasta el 21 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«28 de diciembre al 3 de enero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«28/12/2026 al 3 de enero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 al 15 de febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-09-18 Fiestas Patrias»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«31/02/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2026-13-01»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«21/09/2026 al 18/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 y 19 de septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026, 20/09/2026»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«feriado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lunes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18/09/2026 al lunes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«18 al 21»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«septiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como d/m/Y no ofrece horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como d-m-Y no ofrece horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como Y-n-j no ofrece horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "escrito como j/n/y no ofrece horas",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Agenda: reservar sin choques": [
+            {
+                "caso": "reserva, ocupa y avisa a ambos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "choque con 10:00 pidiendo 10:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "choque con 10:00 pidiendo 10:30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "choque con 10:00 pidiendo 09:30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pegadas sí se puede",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "fuera de horario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hora no ofrecida",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "teléfono malo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "servicio inventado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "inicio con texto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "inicio negativo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "datos en arreglo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin teléfono",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "máximo 5 por correo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tope por hora de todo el sitio, y avisa una vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agenda apagada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "10 personas a la vez por la misma hora: una gana",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Agenda: cancelar y recordar": [
+            {
+                "caso": "cancela cliente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancela dueno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancela google",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar dos veces",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "reservar de nuevo la hora liberada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar la que no existe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "código inventado 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "código inventado 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "código inventado 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "código inventado 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "código inventado 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "código inventado 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el enlace del correo encuentra la hora",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recordatorio: en 23 h, reservada hace 3 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recordatorio: en 25 h",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recordatorio: reservada recién para hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "recordatorio: ya pasó",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelada no se recuerda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "limpia reservas a medio hacer",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Google Calendar (simulado)": [
+            {
+                "caso": "sube la reserva",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "subir dos veces no duplica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ocupado en Google no se ofrece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "se ocupó mientras elegía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar borra en Google",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cancelar antes de subir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dueño la borra en Google: cancela y avisa al cliente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dueño la mueve en Google: cambia y avisa una vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin conexión: reserva igual, lo advierte y sube después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "error 500: reserva igual, lo advierte y sube después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin permiso: reserva igual, lo advierte y sube después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "demasiadas consultas: reserva igual, lo advierte y sube después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cinco fallas avisan al dueño una vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "token vencido se renueva solo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no pide token cada vez y lo guarda cifrado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "calendario no compartido lo explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clave de otra cuenta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pegar la clave en el formulario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "clave mal pegada no borra la buena",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin conectar no llama a Google",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Agenda: página, bot y panel": [
+            {
+                "caso": "consulta horas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "reserva por la web",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagada no responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "trampa de robots",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "freno de intentos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot: «quiero agendar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot: «tienen hora disponible»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot: «reservar para el sábado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot: «necesito pedir hora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot: servicio ofrece agendar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot: apagada no ofrece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot dueño: agenda-hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "bot dueño: agenda-semana",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "código corto escapa el servicio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin servicios agendables no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "horario mal escrito conserva el anterior",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "panel lista y el correo dice la hora local",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

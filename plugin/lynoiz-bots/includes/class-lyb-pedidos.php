@@ -5,15 +5,26 @@ defined('ABSPATH') || exit;
 class LYB_Pedidos {
     private static $vistos = [];
     private static $venia = []; // estado anterior a la primera novedad de esta visita
+    private static $cierto = []; // ya se confirmó de dónde venía
 
     public static function iniciar() {
+        // WooCommerce antiguo (8.2) no dice en el aviso de estado de dónde venía el pedido; este otro aviso sí.
+        add_action('woocommerce_order_status_changed', function ($id, $de) {
+            if (isset(self::$vistos[(int) $id]) && empty(self::$cierto[(int) $id])) {
+                self::$cierto[(int) $id] = true;
+                self::$venia[(int) $id] = self::$venia[(int) $id] ?: (string) $de;
+            }
+        }, 1, 2);
         foreach (['processing', 'completed', 'on-hold'] as $estado) {
             add_action("woocommerce_order_status_$estado", function ($id, $pedido = null, $paso = []) use ($estado) {
                 if (!self::$vistos) {
                     add_action('shutdown', [__CLASS__, 'despachar'], 5);
                 }
                 self::$vistos[(int) $id][] = $estado;
-                self::$venia[(int) $id] = self::$venia[(int) $id] ?? (string) ($paso['from'] ?? '');
+                if (!isset(self::$venia[(int) $id])) {
+                    self::$venia[(int) $id] = (string) ($paso['from'] ?? '');
+                    self::$cierto[(int) $id] = isset($paso['from']);
+                }
             }, 10, 3);
         }
     }
@@ -22,7 +33,7 @@ class LYB_Pedidos {
     public static function despachar() {
         $vistos = self::$vistos;
         $venia = self::$venia;
-        self::$vistos = self::$venia = [];
+        self::$vistos = self::$venia = self::$cierto = [];
         foreach ($vistos as $id => $estados) {
             try {
                 // Un pedido que ya estaba en curso no es nuevo, aunque el plugin se haya instalado después.
