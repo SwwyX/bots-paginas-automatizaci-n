@@ -208,7 +208,7 @@ class LYB_Carro {
     public static function enlaces() {
         if (isset($_GET['lyb_carro'])) {
             nocache_headers();
-            $c = self::por_codigo($_GET['lyb_carro']);
+            $c = self::por_codigo(is_string($_GET['lyb_carro']) ? sanitize_key(wp_unslash($_GET['lyb_carro'])) : '');
             if (!$c || !WC()->cart) {
                 wp_safe_redirect(wc_get_page_permalink('shop'));
                 exit;
@@ -223,7 +223,7 @@ class LYB_Carro {
         }
         if (isset($_GET['lyb_baja'])) {
             nocache_headers();
-            $c = self::por_codigo($_GET['lyb_baja']);
+            $c = self::por_codigo(is_string($_GET['lyb_baja']) ? sanitize_key(wp_unslash($_GET['lyb_baja'])) : '');
             $lista = $c && $_SERVER['REQUEST_METHOD'] === 'POST';
             if ($lista) {
                 self::dar_baja($c->correo);

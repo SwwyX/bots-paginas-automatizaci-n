@@ -25,7 +25,7 @@ class LYB_Exportar {
             wp_die('No tienes permiso para esto.', '', ['response' => 403]);
         }
         check_admin_referer('lyb_pedidos');
-        $dias = (string) ($_POST['dias'] ?? '30');
+        $dias = sanitize_key(wp_unslash($_POST['dias'] ?? '30'));
         $archivo = self::armar(isset(self::PERIODOS[$dias]) ? (int) $dias : 30);
         if (!$archivo) {
             wp_die('No pude armar el archivo. Puede faltar espacio en el hosting.', '', ['response' => 500]);
@@ -34,7 +34,7 @@ class LYB_Exportar {
         ignore_user_abort(true);
         register_shutdown_function(function () use ($archivo) {
             if (is_file($archivo)) {
-                unlink($archivo);
+                wp_delete_file($archivo);
             }
         });
         while (ob_get_level()) {

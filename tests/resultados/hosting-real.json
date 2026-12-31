@@ -1,0 +1,296 @@
+{
+ "tipo": "hosting real, una pasada",
+ "fecha": "2026-12-31T05:30:00+00:00",
+ "funciones": {
+  "Hosting real: instalar, configurar y actualizar sin perder ajustes": [
+   {
+    "caso": "instala el zip desde Plugins",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "carga la base de tienda y guarda ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "actualiza subiendo el zip encima y conserva todo",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Hosting real: bot de clientes": [
+   {
+    "caso": "cuanto cuesta el colombia",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cafe por menos de 10 lucas",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "tazas azules",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "prensa agotada",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "envios a concepcion",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dan boleta",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "a que hora abren",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "donde están",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "como puedo pagar",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "helicópteros",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "quiero tomar una hora",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "lo mas barato",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dos preguntas en una",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "necesito factura",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "2 colombia y 1 taza roja",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cabe en 320 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cabe en 768 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cabe en 1200 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "sin errores de JavaScript",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "arma el enlace de WhatsApp con el total",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "deja sus datos y el dueño lo ve",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "avísame cuando vuelva",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "estado del pedido propio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no muestra un pedido con otro correo",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Hosting real: bot del dueño": [
+   {
+    "caso": "ventas de hoy en cero",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cambia un precio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "deshace el cambio",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "anota venta del local",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "las ventas suman web y local",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no vende más de lo que hay",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "qué se está acabando",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "qué falta",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "pedidos por atender",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "horas de los próximos 7 días",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "lo que más preguntan",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "lo más vendido",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "para cuántos días queda",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "ventas de la semana",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "ventas del mes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "repone stock",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "Excel de pedidos",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "qué no se vende en una tienda nueva",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Hosting real: compra y agenda": [
+   {
+    "caso": "compra con pago de prueba",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "casilla del carro en el pago",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "reserva una hora",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "la hora tomada no se ofrece",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "5 personas a la vez, 1 sola hora",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Hosting real: respaldo y salidas": [
+   {
+    "caso": "avisa que falta UpdraftPlus",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "avisa que no hay copias",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "reconoce la copia hecha",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "guarda los avisos si el hosting no envía correo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "llega al servidor de Brevo por el puerto 587",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "llega a Telegram",
+    "ok": true,
+    "error": ""
+   }
+  ]
+ }
+}

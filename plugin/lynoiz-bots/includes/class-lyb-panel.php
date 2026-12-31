@@ -102,7 +102,7 @@ class LYB_Panel {
         if (isset($_GET['settings-updated']) && !get_settings_errors(LYB_Ajustes::OPCION)) {
             echo '<div class="notice notice-success"><p>Cambios guardados.</p></div>';
         }
-        $res = sanitize_key($_GET['res'] ?? '');
+        $res = sanitize_key(wp_unslash($_GET['res'] ?? ''));
         LYB_Base::aviso($res);
         if (strpos($res, 'respaldo') === 0) {
             echo '<div class="notice notice-' . ($res === 'respaldo' ? 'success' : 'error') . '"><p>' . ($res === 'respaldo' ? 'Copias programadas.' : 'No se pudieron programar las copias. Revisa UpdraftPlus.') . '</p></div>';

@@ -1,0 +1,191 @@
+{
+ "tipo": "simulado",
+ "fecha": "2026-12-31T06:00:00+00:00",
+ "nota": "Ataque por la red a los bots y puertas públicas, sin sesión y con sesión de otro usuario.",
+ "funciones": {
+  "Ataque: al bot por el chat": [
+   {
+    "caso": "mensaje $i: ",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "datos torcidos: $n",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "texto que no es JSON",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "letras rotas",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "JSON de 3.000 niveles",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "sigue respondiendo bien después de todo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "inundación: corta y no se salta cambiando cabeceras",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Ataque: hacerse pasar por el dueño": [
+   {
+    "caso": "control: el dueño de verdad sí entra",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "$q: $r",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "$q: panel $ac",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Ataque: datos de otros y datos falsos": [
+   {
+    "caso": "adivinar pedidos: corta a los 10",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no dice si el pedido existe",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "pedido: $n",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "lista de compra: $n",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "correo con líneas escondidas no agrega destinatarios",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "código en el nombre llega como texto al correo del dueño",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "fórmula escondida en el nombre no se ejecuta en Excel",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "interesados: corta a los 5",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "avísame: $n",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Ataque: agenda, enlaces y archivos": [
+   {
+    "caso": "reservar: $n",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "enlace $r",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "no se da de baja a otra persona con firma falsa",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "abrir los archivos del plugin directo no muestra nada",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "la página pública no lleva claves ni correo del dueño",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "las claves quedan cifradas en la base",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Ataque 2: carga y concurrencia": [
+   {
+    "caso": "300 preguntas al bot a la vez: el sitio aguanta y corta de a 40",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "después de la lluvia responde bien y con el precio real",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "50 clientes agendan la misma hora a la vez: 0 o 1, nunca 2",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "50 compras del único producto (stock 1): el stock nunca queda negativo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "muchos «avísame» a la vez no superan el tope por hora",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Ataque 2: números del dueño bajo presión": [
+   {
+    "caso": "ventas del día = suma exacta aunque haya cancelados, fallidos y devoluciones",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "ese total no cambia si se pregunta 20 veces seguidas",
+    "ok": true,
+    "error": ""
+   }
+  ],
+  "Ataque 2: no queda basura": [
+   {
+    "caso": "carros a medio guardar sin permiso no dejan filas",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "reservas «tomando» que no se confirmaron se limpian",
+    "ok": true,
+    "error": ""
+   }
+  ]
+ }
+}

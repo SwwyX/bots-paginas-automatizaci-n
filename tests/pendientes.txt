@@ -1,4 +1,6 @@
-**Con cuentas reales no se ha probado nada todavía:**
+**Ya se instaló en un hosting real gratis** (31-12-2026, WordPress 7.2, WooCommerce 11.4.2). Ahí cada caso se probó una vez, con una tienda inventada. Ese hosting no envía correos por sí solo: el plugin guardó los avisos en espera. Con credenciales inventadas se comprobó que se llega a Brevo y a Telegram, pero no que un mensaje llegue.
+
+**Con cuentas reales todavía falta:**
 
 - Correo por Brevo a una bandeja verdadera.
 - Google Calendar con un calendario verdadero.
@@ -9,7 +11,6 @@
 - El correo que pide comentario, con el enlace de un perfil de Google verdadero.
 - Copia guardada en Google Drive. Sí se probó respaldar, dañar y restaurar en el taller, con la copia guardada en el mismo servidor.
 - Compra final, poco stock y carro abandonado, con los correos del dueño y del comprador.
-- Instalación en un hosting de verdad.
 
 **No se pudo revisar en el taller:**
 
@@ -19,3 +20,5 @@
 - Restaurar en un hosting nuevo y vacío.
 - Muchas compras a la vez en un hosting de verdad. En el taller, 50 personas pagando a la vez por 10 unidades dio 10 ventas exactas, pero la velocidad allá será otra.
 - Las cuentas contra las de una tienda con historia real. Aquí se compararon con pedidos inventados al azar.
+
+**Ataque de seguridad a los bots** (31-12-2026, en el taller): 122 pruebas que atacan las puertas públicas del plugin por la red —inyección SQL, código en el chat, intentos de hacerse pasar por el dueño, ver pedidos de otros, carga de 300 pedidos a la vez, 50 personas por la misma hora o la última unidad— sin una sola fuga de datos, número malo ni fila basura. Revisor oficial de WordPress (Plugin Check) sin errores de código. Compatibilidad PHP 7.4 a 8.3 verificada con PHPCompatibility.

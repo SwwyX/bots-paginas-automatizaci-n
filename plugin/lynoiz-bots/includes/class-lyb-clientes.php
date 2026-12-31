@@ -182,7 +182,7 @@ class LYB_Clientes {
             return;
         }
         nocache_headers();
-        $correo = self::leer_firma($_GET['lyb_no_mas']);
+        $correo = self::leer_firma(is_string($_GET['lyb_no_mas']) ? sanitize_text_field(wp_unslash($_GET['lyb_no_mas'])) : '');
         $lista = $correo && $_SERVER['REQUEST_METHOD'] === 'POST';
         if ($lista) {
             LYB_Carro::dar_baja($correo);

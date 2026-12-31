@@ -74,7 +74,7 @@ class LYB_Agenda_Web {
         $a = LYB_Ajustes::todo();
         $r = null;
         if (isset($_GET['codigo'])) {
-            $r = LYB_Agenda::por_codigo(is_string($_GET['codigo']) ? $_GET['codigo'] : '');
+            $r = LYB_Agenda::por_codigo(is_string($_GET['codigo']) ? sanitize_key(wp_unslash($_GET['codigo'])) : '');
             // Cancela solo con el botón: los antivirus de correo abren los enlaces por su cuenta.
             if ($r && $_SERVER['REQUEST_METHOD'] === 'POST' && $r->estado === 'confirmada' && $r->inicio > time()) {
                 LYB_Agenda::cancelar($r->id, 'cliente');

@@ -14,7 +14,7 @@ Las claves se escriben solo en la página del cliente. Nunca en un chat ni en Gi
 
 ## 2. Correo (Brevo, plan gratis)
 
-Sin esto los correos salen por el hosting y suelen caer en spam.
+Sin esto los correos salen por el hosting y suelen caer en spam. Algunos hosting gratis no envían ninguno: en **Últimos avisos** se ven «En espera» y salen solos cuando el correo queda bien configurado.
 
 1. Crea una cuenta en brevo.com. El plan gratis tiene un tope de correos al día (300 la última vez que lo vimos; confírmalo al registrarte).
 2. En **Remitentes y dominios**, agrega el correo del negocio y confírmalo. Lo ideal es validar también el dominio.

@@ -18,6 +18,13 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Agenda: cancelar y recordar | simulado | 19 de 19 | 0 |
 | Google Calendar (simulado) | simulado | 20 de 20 | 0 |
 | Agenda: página, bot y panel | simulado | 17 de 17 | 0 |
+| Ataque: al bot por el chat | simulado | 7 de 7 | 0 |
+| Ataque: hacerse pasar por el dueño | simulado | 3 de 3 | 0 |
+| Ataque: datos de otros y datos falsos | simulado | 9 de 9 | 0 |
+| Ataque: agenda, enlaces y archivos | simulado | 6 de 6 | 0 |
+| Ataque 2: carga y concurrencia | simulado | 5 de 5 | 0 |
+| Ataque 2: números del dueño bajo presión | simulado | 2 de 2 | 0 |
+| Ataque 2: no queda basura | simulado | 2 de 2 | 0 |
 | Aviso: pedido nuevo (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Pedido: también con WooCommerce antiguo (guardado antiguo) | simulado | 10 de 10 | 0 |
 | Aviso: pedido nuevo | simulado | 22 de 22 | 0 |
@@ -118,6 +125,11 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Tienda grande: aprendiendo el catálogo | simulado | 3 de 3 | 0 |
 | Descargar pedidos en Excel (guardado antiguo) | simulado | 37 de 37 | 0 |
 | Descargar pedidos en Excel | simulado | 37 de 37 | 0 |
+| Hosting real: instalar, configurar y actualizar sin perder ajustes | hosting real, una pasada | 3 de 3 | 0 |
+| Hosting real: bot de clientes | hosting real, una pasada | 24 de 24 | 0 |
+| Hosting real: bot del dueño | hosting real, una pasada | 18 de 18 | 0 |
+| Hosting real: compra y agenda | hosting real, una pasada | 5 de 5 | 0 |
+| Hosting real: respaldo y salidas | hosting real, una pasada | 6 de 6 | 0 |
 | Instalación desde cero: express | simulado | 27 de 27 | 0 |
 | Instalación desde cero: pyme | simulado | 32 de 32 | 0 |
 | Instalación desde cero: tienda | simulado | 63 de 63 | 0 |
@@ -222,7 +234,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Widget en navegador real (guardado antiguo) | simulado | 35 de 35 | 0 |
 | Widget en navegador real | simulado | 35 de 35 | 0 |
 
-Total sin repetir: 2483 pruebas distintas. Además, 2361 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
+Total sin repetir: 2573 pruebas distintas. Además, 2361 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
 
 ## Fallas abiertas
 
@@ -230,7 +242,9 @@ Ninguna.
 
 ## Lo que falta
 
-**Con cuentas reales no se ha probado nada todavía:**
+**Ya se instaló en un hosting real gratis** (31-12-2026, WordPress 7.2, WooCommerce 11.4.2). Ahí cada caso se probó una vez, con una tienda inventada. Ese hosting no envía correos por sí solo: el plugin guardó los avisos en espera. Con credenciales inventadas se comprobó que se llega a Brevo y a Telegram, pero no que un mensaje llegue.
+
+**Con cuentas reales todavía falta:**
 
 - Correo por Brevo a una bandeja verdadera.
 - Google Calendar con un calendario verdadero.
@@ -241,7 +255,6 @@ Ninguna.
 - El correo que pide comentario, con el enlace de un perfil de Google verdadero.
 - Copia guardada en Google Drive. Sí se probó respaldar, dañar y restaurar en el taller, con la copia guardada en el mismo servidor.
 - Compra final, poco stock y carro abandonado, con los correos del dueño y del comprador.
-- Instalación en un hosting de verdad.
 
 **No se pudo revisar en el taller:**
 

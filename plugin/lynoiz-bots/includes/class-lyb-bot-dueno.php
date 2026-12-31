@@ -160,7 +160,9 @@ class LYB_Bot_Dueno {
                 foreach (array_slice($quietos, 0, 20) as $p) {
                     $r['filas'][] = self::fila(LYB_Stock::nombre($p), $p->managing_stock() ? "Hay {$p->get_stock_quantity()}" : 'Disponible', self::editar($p->get_id()));
                 }
-                $r['lineas'][] = $quietos ? 'Con stock, publicados hace más de 30 días y sin ventas en ese tiempo.' : 'Todo lo publicado hace más de 30 días tuvo ventas o está agotado.';
+                $viejo = $quietos || wc_get_products(['limit' => 1, 'return' => 'ids', 'status' => 'publish', 'date_created' => '<' . ($hoy->getTimestamp() - 30 * DAY_IN_SECONDS)]);
+                $r['lineas'][] = $quietos ? 'Con stock, publicados hace más de 30 días y sin ventas en ese tiempo.'
+                    : ($viejo ? 'Todo lo publicado hace más de 30 días tuvo ventas o está agotado.' : 'Todavía no se puede saber: ningún producto lleva más de 30 días publicado.');
                 return $r;
         }
         return self::ventas($q, new DateTimeImmutable('now', wp_timezone()), $r);
