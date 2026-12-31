@@ -1,0 +1,191 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T00:20:43+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Descargar pedidos en Excel": [
+            {
+                "caso": "tienda sin pedidos: solo títulos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo completo y legible",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "estado al día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la fecha es fecha, en hora del negocio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no corre como fórmula: =HYPERLINK(\"http://malo.test\",\"ver\")",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tampoco en la versión simple: =HYPERLINK(\"http://malo.test\",\"ver\")",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no corre como fórmula: +56 9 1234",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tampoco en la versión simple: +56 9 1234",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no corre como fórmula: -1+1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tampoco en la versión simple: -1+1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no corre como fórmula: @SUM(A1)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tampoco en la versión simple: @SUM(A1)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no corre como fórmula: =1+1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tampoco en la versión simple: =1+1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no corre como fórmula: =cmd|' /C calc'!A0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tampoco en la versión simple: =cmd|' /C calc'!A0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no corre como fórmula: |x",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tampoco en la versión simple: |x",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro: a·b·c",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro: 🙂 ñ 日本",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro: </t></is></c><c><f>1+1</f></c>",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro: línea 1·línea 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro: \"comillas\" & 'otras'",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "devolución parcial",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "incluye cancelados y por pagar, no borradores ni papelera",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período: Últimos 30 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período: Últimos 12 meses",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "período: Todos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "los más nuevos primero",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "marca las ventas de la caja",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido sin datos del comprador",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no deja archivos sueltos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "600 pedidos sin repetir ni saltar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "customer no puede descargar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "subscriber no puede descargar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "editor no puede descargar",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

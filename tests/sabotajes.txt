@@ -43,3 +43,19 @@ planilla|class-lyb-bot-cliente.php|&& hash_equals(strtolower($p->get_billing_ema
 planilla|class-lyb-bot-cliente.php|$p->get_type() === 'shop_order' &&|
 planilla|class-lyb-informes.php|$p->get_stock_managed_by_id()|$id
 avisos_pedidos|class-lyb-pedidos.php|if (!$nuevo) {|if (false) {
+cambios|class-lyb-cambios.php|$mover = (int) $a - (int) $de;|$mover = (int) $a - (int) $p->get_stock_quantity();
+cambios|class-lyb-cambios.php|(int) $p->get_stock_quantity() + $mover < 0|false
+cambios|class-lyb-cambios.php|$oferta !== '' && $v <= (float) $oferta|false
+cambios|class-lyb-cambios.php|'permission_callback' => ['LYB_Bot_Dueno', 'puede']|'permission_callback' => '__return_true'
+exportar|class-lyb-exportar.php|, ['wc-checkout-draft'])|, [])
+exportar|class-lyb-exportar.php|"'", (string) $v))|'', (string) $v))
+exportar|class-lyb-exportar.php| + $v->getOffset()|
+lista|class-lyb-lista.php|$hay = $quedan[$fuente] ?? (int)|$hay = (int)
+lista|class-lyb-lista.php|LYB_Bot_Cliente::visible($papa->get_id()) && |
+lista|class-lyb-temas.php|WHERE dia > %d GROUP|WHERE dia > 0*%d GROUP
+clientes|class-lyb-clientes.php|if ($n >= $quedan) {|if (false) {
+clientes|class-lyb-clientes.php|&& !LYB_Carro::de_baja($p->get_billing_email())|
+clientes|class-lyb-clientes.php|(float) $p->get_total_refunded() <= 0 && |
+clientes|class-lyb-clientes.php|hash_equals(self::firma($correo), $f)|true
+bot_cliente|class-lyb-bot-cliente.php|return $p && $p->is_in_stock(); });|return (bool) $p; });
+cambios|class-lyb-cambios.php|(int) $c->usuario !== get_current_user_id()|false

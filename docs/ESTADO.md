@@ -26,18 +26,33 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot clientes: no inventa | simulado | 24 de 24 | 0 |
 | Bot clientes: dudas y derivación | simulado | 27 de 27 | 0 |
 | Bot clientes: aviso de interesado al dueño | simulado | 19 de 19 | 0 |
+| Bot clientes: más formas de preguntar | simulado | 31 de 31 | 0 |
 | Bot dueño: quién puede ver (guardado antiguo) | simulado | 17 de 17 | 0 |
-| Bot dueño: no modifica nada (guardado antiguo) | simulado | 19 de 19 | 0 |
+| Bot dueño: no modifica nada (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Bot dueño: qué falta y qué se acaba (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Bot dueño: ventas y más vendido (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Bot dueño: quién puede ver | simulado | 17 de 17 | 0 |
-| Bot dueño: no modifica nada | simulado | 19 de 19 | 0 |
+| Bot dueño: no modifica nada | simulado | 22 de 22 | 0 |
 | Bot dueño: qué falta y qué se acaba | simulado | 16 de 16 | 0 |
 | Bot dueño: ventas y más vendido | simulado | 19 de 19 | 0 |
 | Caja: el mismo stock que la web (guardado antiguo) | simulado | 37 de 37 | 0 |
-| Caja: avisos e informes (guardado antiguo) | simulado | 15 de 15 | 0 |
+| Caja: avisos e informes (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Caja: el mismo stock que la web | simulado | 37 de 37 | 0 |
-| Caja: avisos e informes | simulado | 15 de 15 | 0 |
+| Caja: avisos e informes | simulado | 17 de 17 | 0 |
+| Cambiar escribiendo: entiende precios (guardado antiguo) | simulado | 36 de 36 | 0 |
+| Cambiar escribiendo: entiende stock (guardado antiguo) | simulado | 25 de 25 | 0 |
+| Cambiar escribiendo: confirmar y deshacer (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Cambiar escribiendo: cuál producto (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Cambiar escribiendo: permisos (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Bot dueño: preguntas escritas (guardado antiguo) | simulado | 27 de 27 | 0 |
+| Actualizar desde la versión anterior (guardado antiguo) | simulado | 16 de 16 | 0 |
+| Cambiar escribiendo: entiende precios | simulado | 36 de 36 | 0 |
+| Cambiar escribiendo: entiende stock | simulado | 25 de 25 | 0 |
+| Cambiar escribiendo: confirmar y deshacer | simulado | 22 de 22 | 0 |
+| Cambiar escribiendo: cuál producto | simulado | 17 de 17 | 0 |
+| Cambiar escribiendo: permisos | simulado | 22 de 22 | 0 |
+| Bot dueño: preguntas escritas | simulado | 27 de 27 | 0 |
+| Actualizar desde la versión anterior | simulado | 16 de 16 | 0 |
 | Carro abandonado: a quién se guarda (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Carro abandonado: cuándo se escribe (guardado antiguo) | simulado | 20 de 20 | 0 |
 | Carro abandonado: retomar, baja y recuperados (guardado antiguo) | simulado | 17 de 17 | 0 |
@@ -46,12 +61,24 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Carro abandonado: cuándo se escribe | simulado | 20 de 20 | 0 |
 | Carro abandonado: retomar, baja y recuperados | simulado | 17 de 17 | 0 |
 | Carro abandonado: página de pago | simulado | 16 de 16 | 0 |
+| Avísame cuando vuelva (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Pedir comentario en Google (guardado antiguo) | simulado | 28 de 28 | 0 |
+| Avísame cuando vuelva | simulado | 22 de 22 | 0 |
+| Pedir comentario en Google | simulado | 28 de 28 | 0 |
 | Compra por la web de punta a punta (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Compra por la web de punta a punta | simulado | 16 de 16 | 0 |
 | Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 28 de 28 | 0 |
+| Descargar pedidos en Excel (guardado antiguo) | simulado | 36 de 36 | 0 |
+| Descargar pedidos en Excel | simulado | 36 de 36 | 0 |
 | Instalación desde cero: express | simulado | 25 de 25 | 0 |
 | Instalación desde cero: pyme | simulado | 30 de 30 | 0 |
-| Instalación desde cero: tienda | simulado | 35 de 35 | 0 |
+| Instalación desde cero: tienda | simulado | 53 de 53 | 0 |
+| Pedido por WhatsApp: la lista (guardado antiguo) | simulado | 27 de 27 | 0 |
+| Pedido por WhatsApp: escrito de una vez (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Lo que más preguntan (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Pedido por WhatsApp: la lista | simulado | 27 de 27 | 0 |
+| Pedido por WhatsApp: escrito de una vez | simulado | 18 de 18 | 0 |
+| Lo que más preguntan | simulado | 22 de 22 | 0 |
 | WhatsApp válido | simulado | 16 de 16 | 0 |
 | Ajustes por negocio | simulado | 22 de 22 | 0 |
 | Claves cifradas | simulado | 20 de 20 | 0 |
@@ -72,7 +99,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Recuperación completa | simulado | 19 de 19 | 0 |
 | Widget en navegador real | simulado | 21 de 21 | 0 |
 
-Total: 1297 de 1297.
+Total: 1992 de 1992.
 
 ## Fallas abiertas
 
@@ -86,6 +113,9 @@ Ninguna.
 - Google Calendar con un calendario verdadero.
 - Planilla de pedidos en Google Sheets.
 - Telegram.
+- Abrir en un WhatsApp de verdad el pedido de varios productos.
+- Abrir en Excel y en Google Sheets el archivo de pedidos. Aquí se revisó su contenido con un programa.
+- El correo que pide comentario, con el enlace de un perfil de Google verdadero.
 - Copia guardada en Google Drive. Sí se probó respaldar, dañar y restaurar en el taller, con la copia guardada en el mismo servidor.
 - Compra final, poco stock y carro abandonado, con los correos del dueño y del comprador.
 - Instalación en un hosting de verdad.

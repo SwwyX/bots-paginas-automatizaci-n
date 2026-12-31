@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lynoiz Bots
  * Description:       Avisos, bots y automatizaciones para el negocio, con su propio nombre y colores.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Lynoiz
@@ -12,11 +12,11 @@
  */
 defined('ABSPATH') || exit;
 
-define('LYB_VERSION', '0.1.0');
+define('LYB_VERSION', '0.2.0');
 define('LYB_ARCHIVO', __FILE__);
 define('LYB_DIR', __DIR__ . '/');
 
-foreach (['cripto', 'ajustes', 'bd', 'correo', 'telegram', 'avisos', 'panel', 'informes', 'pedidos', 'stock', 'resumen', 'bot-dueno', 'limite', 'buscador', 'bot-cliente', 'google', 'planilla', 'agenda', 'agenda-web', 'carro', 'respaldo', 'caja', 'privacidad'] as $lyb_clase) {
+foreach (['cripto', 'ajustes', 'bd', 'correo', 'telegram', 'avisos', 'panel', 'informes', 'pedidos', 'stock', 'resumen', 'bot-dueno', 'limite', 'buscador', 'temas', 'lista', 'cambios', 'exportar', 'clientes', 'bot-cliente', 'google', 'planilla', 'agenda', 'agenda-web', 'carro', 'respaldo', 'caja', 'privacidad'] as $lyb_clase) {
     require_once LYB_DIR . "includes/class-lyb-$lyb_clase.php";
 }
 
@@ -38,6 +38,7 @@ add_action('plugins_loaded', function () {
     LYB_Avisos::iniciar();
     LYB_Bot_Dueno::iniciar();
     LYB_Bot_Cliente::iniciar();
+    LYB_Temas::iniciar();
     LYB_Agenda::iniciar();
     LYB_Agenda_Web::iniciar();
     LYB_Respaldo::iniciar();
@@ -50,5 +51,9 @@ add_action('plugins_loaded', function () {
         LYB_Buscador::iniciar();
         LYB_Carro::iniciar();
         LYB_Caja::iniciar();
+        LYB_Lista::iniciar();
+        LYB_Cambios::iniciar();
+        LYB_Exportar::iniciar();
+        LYB_Clientes::iniciar();
     }
 }, 20);

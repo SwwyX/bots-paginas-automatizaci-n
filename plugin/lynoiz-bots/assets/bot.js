@@ -9,7 +9,7 @@
 
   function partir(C) {
     if (!document.body) return document.addEventListener('DOMContentLoaded', function () { partir(C); });
-    var casa = document.createElement('div'), sombra = casa.attachShadow({ mode: 'open' }), producto = 0, saludo = false, ocupado = false;
+    var casa = document.createElement('div'), sombra = casa.attachShadow({ mode: 'open' }), producto = 0, lista = [], saludo = false, ocupado = false;
     casa.id = 'lyb-bot';
     document.body.appendChild(casa);
     function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; }
@@ -28,12 +28,14 @@
       '.bs{display:flex;flex-wrap:wrap;gap:8px}.bs button,a.b{min-height:44px;padding:10px 14px;border:1px solid #8a8a86;border-radius:22px;background:#fff;color:#1c1c1c;text-decoration:none;text-align:left}.bs button:hover,a.b:hover{border-color:var(--c)}' +
       'form.f{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid #d9d9d6;border-radius:12px}label{display:block;font-size:14px;font-weight:600}input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid #8a8a86;border-radius:8px;font-size:16px;color:#1c1c1c;background:#fff}textarea{height:72px;resize:vertical}' +
       '.ok{min-height:44px;border:0;border-radius:8px;padding:10px 16px;background:var(--c);color:var(--t);font-weight:600}.ok[disabled]{opacity:.6}.nota{margin:0;font-size:13px;color:#555}.nota a{color:inherit}.err{margin:0;color:#a4161a;font-size:14px}.err:empty{display:none}.t{position:absolute;left:-9999px}' +
+      '.ag{display:flex;flex-wrap:wrap;gap:8px;margin-top:-2px}.ag button,.li button{min-height:44px;padding:8px 14px;border:1px solid #8a8a86;border-radius:22px;background:#fff;color:#1c1c1c;text-align:left}.ag button:hover,.li button:hover{border-color:var(--c)}' +
+      '.li{border-top:1px solid #e3e3e0;padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-height:45%;overflow-y:auto}.li:empty{display:none}.li .fi{display:flex;align-items:center;gap:8px}.li .fi span{flex:1;font-size:14px;overflow-wrap:anywhere}.li .fi button{min-width:44px;padding:0;text-align:center;font-size:18px}.li a.b{background:var(--c);color:var(--t);border-color:var(--c);text-align:center;font-weight:600}' +
       '.pie{display:flex;gap:8px;padding:12px;border-top:1px solid #e3e3e0}.pie input{margin:0}.pie label{flex:1}.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}' +
       // En carro y pago no flota: taparía el botón de pagar.
       '.quieto.todo:not(.abierto){position:static;padding:16px;text-align:center}' +
       '@media(max-width:480px){.abierto.todo{inset:0;bottom:0}.panel{width:100%;height:100%;height:100dvh;border-radius:0}}';
     var todo = el('div', 'todo'), abrir = el('button', 'abrir', '¿Tienes dudas?'), panel = el('div', 'panel'), cab = el('div', 'cab'), cerrar = el('button', 'cerrar', 'Cerrar'),
-      charla = el('div', 'charla'), pie = el('form', 'pie'), etiqueta = el('label'), campo = el('input'), enviar = el('button', 'ok', 'Enviar');
+      charla = el('div', 'charla'), cesta = el('div', 'li'), pie = el('form', 'pie'), etiqueta = el('label'), campo = el('input'), enviar = el('button', 'ok', 'Enviar');
     todo.style.setProperty('--c', C.color); todo.style.setProperty('--t', C.colorTexto);
     if (/\bwoocommerce-(cart|checkout)\b/.test(document.body.className)) todo.classList.add('quieto');
     abrir.type = cerrar.type = 'button';
@@ -41,7 +43,7 @@
     charla.setAttribute('role', 'log'); charla.setAttribute('aria-live', 'polite');
     campo.maxLength = 500; campo.placeholder = 'Escribe tu pregunta'; campo.autocomplete = 'off'; campo.enterKeyHint = 'send';
     etiqueta.append(el('span', 'oculto', 'Tu pregunta'), campo);
-    cab.append(el('span', '', C.nombre), cerrar); pie.append(etiqueta, enviar); panel.append(cab, charla, pie); todo.append(abrir, panel); sombra.append(css, todo);
+    cab.append(el('span', '', C.nombre), cerrar); pie.append(etiqueta, enviar); panel.append(cab, charla, cesta, pie); todo.append(abrir, panel); sombra.append(css, todo);
 
     function poner(e) { charla.appendChild(e); charla.scrollTop = charla.scrollHeight; return e; }
     function decir(t, mio) { return poner(el('div', 'm ' + (mio ? 'yo' : 'bot'), t)); }
@@ -51,7 +53,7 @@
       bs.forEach(function (b) {
         var x;
         if (b.tipo === 'enlace') { x = el('a', 'b', b.texto); x.href = b.url; if (/^https:\/\/wa\.me\//.test(b.url)) { x.target = '_blank'; x.rel = 'noopener'; } }
-        else { x = el('button', '', b.texto); x.type = 'button'; x.onclick = function () { b.tipo === 'enviar' ? preguntar(b.texto) : b.tipo === 'interesado' ? formulario(b.sobre) : b.tipo === 'pedido' ? verPedido() : C.acciones && C.acciones[b.tipo] && C.acciones[b.tipo](b); }; }
+        else { x = el('button', '', b.texto); x.type = 'button'; x.onclick = function () { b.tipo === 'enviar' ? preguntar(b.texto) : b.tipo === 'interesado' ? formulario(b.sobre) : b.tipo === 'pedido' ? verPedido() : b.tipo === 'avisame' ? avisame(b.producto) : C.acciones && C.acciones[b.tipo] && C.acciones[b.tipo](b); }; }
         if (b.tipo === 'agenda') { x.onclick = function () { location.href = b.url; }; }
         caja.appendChild(x);
       });
@@ -72,11 +74,58 @@
         d.productos.forEach(function (p) {
           var a = el('a', 'p'), i, tx = el('span'); a.href = p.url;
           if (p.foto) { i = el('img'); i.src = p.foto; i.alt = ''; a.appendChild(i); }
-          tx.append(el('b', '', p.nombre), el('span', 'pr', p.precio), el('span', 'st', p.stock)); a.appendChild(tx); poner(a);
+          tx.append(el('b', '', p.nombre), el('span', 'pr', p.precio), el('span', 'st', p.stock)); a.appendChild(tx); poner(a); agregar(p);
         });
+        if (d.lista && d.lista.length) revisar(lista.concat(d.lista));
         if (d.producto) producto = d.producto;
         botones(d.botones);
       }).catch(function (e) { espera.textContent = falla(e); botones(C.whatsapp ? [{ tipo: 'enlace', texto: 'Hablar por WhatsApp', url: C.whatsapp }] : []); }).then(function () { ocupado = false; });
+    }
+    // Lista para pedir por WhatsApp. Se guarda solo en esta pestaña; el precio y el stock los dice siempre la tienda.
+    var guardada = 'lybLista:' + C.api;
+    function agregar(p) {
+      if (!C.lista || !p.agregar || !p.agregar.length) return;
+      var caja = el('div', 'ag');
+      function sumar(o) { revisar(lista.concat([{ id: o.id, q: 1 }])); }
+      var x = el('button', '', 'Agregar a mi lista'); x.type = 'button'; x.setAttribute('aria-label', 'Agregar ' + p.nombre + ' a mi lista');
+      x.onclick = function () {
+        if (p.agregar.length === 1) return sumar(p.agregar[0]);
+        x.remove();
+        p.agregar.forEach(function (o, i) { var y = el('button', '', o.nombre); y.type = 'button'; y.onclick = function () { sumar(o); }; caja.appendChild(y); if (!i) y.focus(); });
+      };
+      caja.appendChild(x); poner(caja);
+    }
+    function revisar(nueva, callado) {
+      if (!nueva.length) return pintar([], '', '');
+      cesta.setAttribute('aria-busy', 'true');
+      pedir('lista', { items: nueva.map(function (i) { return { id: i.id, q: i.q }; }) }).then(function (d) {
+        pintar(d.items, d.total, d.url);
+        if (d.avisos.length && !callado) decir(d.avisos.join('\n'));
+      }).catch(function (e) { if (!callado) decir(falla(e)); }).then(function () { cesta.removeAttribute('aria-busy'); });
+    }
+    function pintar(items, total, url) {
+      lista = items;
+      try { sessionStorage.setItem(guardada, JSON.stringify(items.map(function (i) { return { id: i.id, q: i.q }; }))); } catch (e) {}
+      cesta.replaceChildren();
+      if (!items.length) return;
+      items.forEach(function (i, n) {
+        var f = el('div', 'fi'), menos = el('button', '', '−'), mas = el('button', '', '+');
+        menos.type = mas.type = 'button'; menos.setAttribute('aria-label', 'Quitar uno de ' + i.nombre); mas.setAttribute('aria-label', 'Agregar uno de ' + i.nombre);
+        function mover(d) { revisar(lista.map(function (x, m) { return { id: x.id, q: x.q + (m === n ? d : 0) }; }).filter(function (x) { return x.q > 0; })); }
+        menos.onclick = function () { mover(-1); }; mas.onclick = function () { mover(1); };
+        f.append(el('span', '', i.q + ' × ' + i.nombre + ' · ' + i.precio), menos, mas); cesta.appendChild(f);
+      });
+      var a = el('a', 'b', 'Pedir por WhatsApp · ' + total); a.href = url; a.target = '_blank'; a.rel = 'noopener'; cesta.appendChild(a);
+      charla.scrollTop = charla.scrollHeight;
+    }
+    function avisame(id) {
+      var f = el('form', 'f'), l = el('label', '', 'Tu correo'), i = el('input'), err = el('p', 'err'), ok = el('button', 'ok', 'Avísame');
+      f.noValidate = true; err.setAttribute('role', 'alert'); i.type = 'email'; i.name = 'correo'; i.autocomplete = 'email'; i.maxLength = 120; l.appendChild(i);
+      f.append(l, err, ok, el('p', 'nota', 'Te escribiremos una sola vez, cuando vuelva.')); poner(f); i.focus();
+      f.onsubmit = function (ev) {
+        ev.preventDefault(); ok.disabled = true; err.textContent = '';
+        pedir('avisame', { producto: id, correo: i.value }).then(function (d) { f.remove(); decir(d.texto); campo.focus(); }).catch(function (e) { ok.disabled = false; err.textContent = falla(e); });
+      };
     }
     function verPedido() {
       var f = el('form', 'f'), err = el('p', 'err'), ok = el('button', 'ok', 'Ver estado'), campos = {};
@@ -108,7 +157,7 @@
     }
     function mostrar(si) {
       todo.classList.toggle('abierto', si);
-      if (si) { if (!saludo) { saludo = true; decir(C.saludo); botones(C.sugerencias.map(function (s) { return { tipo: 'enviar', texto: s }; })); } campo.focus(); } else abrir.focus();
+      if (si) { if (!saludo) { saludo = true; if (C.lista) { try { revisar(JSON.parse(sessionStorage.getItem(guardada)) || [], true); } catch (e) {} } decir(C.saludo); botones(C.sugerencias.map(function (s) { return { tipo: 'enviar', texto: s }; })); } campo.focus(); } else abrir.focus();
     }
     abrir.onclick = function () { mostrar(true); }; cerrar.onclick = function () { mostrar(false); };
     panel.onkeydown = function (e) { if (e.key === 'Escape') mostrar(false); };

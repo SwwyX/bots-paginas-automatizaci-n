@@ -4,7 +4,7 @@ set -uo pipefail; cd "$(dirname "$0")/.."; export LAB="${LAB:-$PWD/.lab}"; L=tes
 uno(){ local n=$1 p=$2 woo=${3:-}; local d="$LAB/sitios/i$n"; export BUZON="$LAB/buzon-i$n" PUERTO_SMTP=$((p+1000)); rm -rf "$BUZON"
   { $L sitio "i$n" "$p" $woo && mkdir -p "$d/wp-content/mu-plugins" && cp tests/lab/mu-lab.php "$d/wp-content/mu-plugins/"; [ -z "$woo" ] || SIN_BOTS=1 php tests/lab/tienda.php "$d"; } >"$LAB/i$n.log" 2>&1
   python3 tests/lab/correo_falso.py $PUERTO_SMTP "$BUZON" & local s=$!; $L servir "i$n" "$p"
-  timeout 170 node tests/instalacion.js "$n" "http://127.0.0.1:$p" "$d" >>"$LAB/i$n.log" 2>&1; kill $s; pkill -P "$(cat "$LAB/web-i$n.pid")"; kill "$(cat "$LAB/web-i$n.pid")"; tail -1 "$LAB/i$n.log" >"$LAB/i$n.json"; }
+  timeout 260 node tests/instalacion.js "$n" "http://127.0.0.1:$p" "$d" >>"$LAB/i$n.log" 2>&1; kill $s; pkill -P "$(cat "$LAB/web-i$n.pid")"; kill "$(cat "$LAB/web-i$n.pid")"; tail -1 "$LAB/i$n.log" >"$LAB/i$n.json"; }
 uno express 8500 & a=$!; uno pyme 8501 & b=$!; uno tienda 8502 woo & c=$!; wait $a $b $c
 python3 -I - "$LAB" <<'P'
 import json,sys,datetime

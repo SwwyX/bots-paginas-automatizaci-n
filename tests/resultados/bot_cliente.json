@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-30T23:26:16+00:00",
+    "fecha": "2026-12-31T00:19:51+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -576,6 +576,163 @@
             },
             {
                 "caso": "no se guarda la IP",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: más formas de preguntar": [
+            {
+                "caso": "«a cuánto está el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«q vale el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tení café colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que sale el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola buenas tardes, cuánto cuesta el colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sigue disponible el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«les queda colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo llego»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dónde los encuentro»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«en qué comuna están»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen tienda física»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hasta qué hora atienden»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«abren los sábados»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aceptan mercadopago»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se puede pagar con tarjeta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me llegó malo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegó roto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vino quebrada»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dan boleta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen factura»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen instagram»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo compro»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero hacer un pedido»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«wena»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ola»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«puedo ir a buscarlo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen ofertas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ofertas reales",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "oferta agotada no se muestra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo más barato, de menor a mayor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo más vendido, con ventas reales",
                 "ok": true,
                 "error": ""
             }

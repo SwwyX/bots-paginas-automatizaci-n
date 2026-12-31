@@ -1,0 +1,263 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T00:21:44+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Avísame cuando vuelva (guardado antiguo)": [
+            {
+                "caso": "se anota y avisa una vez al reponer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "se puede pedir de nuevo después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedirlo dos veces es un solo correo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «x»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «a@b»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «<script>@x.cl»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «a@b.cl Bcc: x@y.cl»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo malo «aaaaaaaaaaaaaaaaaaaaaaaaa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto disponible, inexistente o escondido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "robot en la casilla trampa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "límite por visita",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagado no recibe ni se muestra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el bot lo ofrece en un agotado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "variación agotada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "avisa aunque el aviso al dueño esté apagado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tope diario: el resto sale al otro día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto borrado limpia la espera",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "después de 180 días se olvida",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el dueño ve cuántos esperan, sin correos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "privacidad: exporta y borra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por la conexión pública",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Pedir comentario en Google (guardado antiguo)": [
+            {
+                "caso": "enlace «https://g.page/r/AbC/review»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «https://search.google.com/local/writereview?placeid=X»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «https://maps.app.goo.gl/abc»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «https://www.google.cl/maps/place/x»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «http://g.page/r/x»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «https://malo.test/g.page»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «https://google.com.malo.test/x»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «https://fakegoogle.com/x»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «https://g.page@malo.test/»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace «javascript:alert(1)»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "llega a los 3 días, una vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un pedido solo pagado todavía no",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "misma persona: no antes de 180 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "devuelto o cancelado no recibe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin enlace está apagado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagarlo después detiene los pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta sin correo (mostrador)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedido antiguo completado hoy no recibe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sitio caído dos semanas: ya no viene al caso",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quien pidió no recibir más, no recibe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no guarda el correo, solo una huella",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace de baja falso 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace de baja falso 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace de baja falso 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace de baja falso 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace de baja falso 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "enlace de baja verdadero",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

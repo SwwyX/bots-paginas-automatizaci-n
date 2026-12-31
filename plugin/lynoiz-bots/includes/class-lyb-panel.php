@@ -132,6 +132,9 @@ class LYB_Panel {
         self::campo('bot_saludo', 'Saludo', 'text', 'Si lo dejas vacío dice: Hola, ¿en qué te ayudo?');
         self::campo('bot_lado', 'Lado de la pantalla', 'lista', '', ['derecha' => 'Derecha', 'izquierda' => 'Izquierda']);
         self::campo('preguntas', 'Preguntas frecuentes', 'parrafo', 'Una por línea: ¿Pregunta? = Respuesta. El bot responde con tu texto tal cual. Lo que no esté aquí ni en la tienda, lo deriva a una persona.');
+        if (class_exists('WooCommerce')) {
+            self::campo('pedido_whatsapp', 'Pedir varios productos por WhatsApp', 'si', 'El cliente arma su lista en el chat y te llega escrita. Necesita tu número de WhatsApp.');
+        }
         echo '</table><h2>Avisos</h2>';
         if (!class_exists('WooCommerce')) {
             echo '<p>Los avisos de pedidos, stock y ventas necesitan WooCommerce, que no está activo en este sitio.</p>';
@@ -148,6 +151,9 @@ class LYB_Panel {
             self::campo('resumen_hora', 'Hora del resumen', 'lista', 'Hora del sitio: ' . wp_timezone_string() . '.', $horas);
             self::campo('carro', 'Recordar carros abandonados', 'si', 'Agrega una casilla en el pago. Solo le escribe, una vez, a quien la marque.');
             self::campo('carro_horas', 'Enviar el recordatorio después de (horas)', 'number');
+            self::campo('avisame', '«Avísame cuando vuelva» en productos agotados', 'si', 'El cliente deja su correo y le llega un solo aviso cuando repones.');
+            self::campo('comentario_url', 'Enlace para comentar en Google', 'text', 'Opcional. Está en tu perfil de empresa de Google, en «Pedir opiniones». Si lo pones, cada comprador recibe un solo correo pidiendo su opinión.');
+            self::campo('comentario_dias', 'Pedir el comentario después de completar el pedido (días)', 'number');
             echo '</table>';
         }
         echo '<h2>Agenda de horas</h2><table class="form-table" role="presentation">';
@@ -162,7 +168,7 @@ class LYB_Panel {
         self::campo('google_clave', 'Clave de Google', 'secreto', 'El contenido completo del archivo .json. Se guarda cifrada.' . (LYB_Google::correo_servicio() ? ' Comparte tu calendario y tu planilla con: ' . LYB_Google::correo_servicio() : ''));
         self::campo('google_calendario', 'ID del calendario de Google', 'text', 'Normalmente es tu correo de Gmail. Está en la configuración del calendario.');
         if (class_exists('WooCommerce')) {
-            self::campo('planilla', 'Planilla de pedidos', 'text', 'Pega la dirección de tu planilla de Google Sheets. Cada pedido nuevo se anota ahí.');
+            self::campo('planilla', 'Planilla de pedidos (opcional)', 'text', 'Déjalo vacío si no la usas: tus pedidos ya están aquí y se descargan en Excel desde Asistente. Si pegas la dirección de una planilla de Google Sheets, cada pedido nuevo se copia ahí.');
         }
         echo '</table>';
         if ($e = get_option('lyb_google_error')) {

@@ -1,0 +1,848 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T00:24:49+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Cambiar escribiendo: entiende precios": [
+            {
+                "caso": "«sube el café colombia a 6.490»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Sube el Colombia a $6.490»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia huila 250 g a 6490»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cambia el precio del colombia a 7000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio del colombia a 12.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el precio del colombia en 7.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon el colombia a 8 mil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«deja el colombia en 8,5 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon a $7.990 el café colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«súbele 500 al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia en 500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja 990 pesos el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia un 10%»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia 10 por ciento»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aumenta 10% el precio del colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«rebaja el colombia un 50%»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«porfa sube el colonbia a 6490»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«SUBE EL COLOMBIA A 11.990!!»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia precio 7500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero que el colombia quede a 7500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia ahora cuesta... pon 7500 pesos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«actualiza colombia huila 250 g a 10.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia de 9990 a 10500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube a 6490» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 6.49.0» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 0» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a -500» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 9990» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia un 100%» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja 20000 pesos el colombia» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 6490 y el etiopía a 7000» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon el colombia en oferta a 5000» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el helicóptero a 500» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cambia el colombia 10%» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 99999999999» no cambia y explica",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cambiar escribiendo: entiende stock": [
+            {
+                "caso": "«stock del colombia en 20»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon 20 de stock al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon el stock del colombia a 20»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 10 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 10 bolsas de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 5 unidades al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«suma 5 al stock del colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita 2 unidades del colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«resta 2 al stock del colombia huila 250 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quedan 7 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hay 30 colombia huila»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«marca el colombia como agotado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«deja el colombia agotado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia tiene 15 unidades»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon 1.000 unidades de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el stock del colombia a 25»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el stock del colombia en 3»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«repuse 6 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock colombia 9»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita 50 unidades del colombia» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock del colombia en 12» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon 2,5 unidades de colombia» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon 9999999 unidades de colombia» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 5 filtros» no cambia y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cambia el precio y el stock del colombia a 20» no cambia y explica",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cambiar escribiendo: confirmar y deshacer": [
+            {
+                "caso": "proponer no cambia nada",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "confirmar cambia el precio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el bot de clientes dice el precio nuevo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "confirmar dos veces cambia una",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "deshacer dos veces deshace una",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una venta entre proponer y confirmar no se pierde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una venta antes de deshacer no se pierde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no deja stock negativo al deshacer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio cambiado por otro lado: no lo pisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la propuesta vence",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "otra persona no confirma mi propuesta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto que no cuenta unidades pasa a contar, y vuelve",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotar uno que no cuenta unidades, y volver",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "reponer un agotado lo vuelve a vender y avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con oferta: avisa y no la toca",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una oferta puesta después impide confirmar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 6490» advierte",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia a 12000» advierte",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 99900» advierte",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia a 999» advierte",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "queda anotado quién y se deshace desde la lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "las propuestas sin confirmar no salen en la lista",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cambiar escribiendo: cuál producto": [
+            {
+                "caso": "si hay varios, pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "elegir uno sigue con el mismo cambio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con variaciones, pregunta el tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el blend de 1 kg a 31000» elige la variación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el blend 250 g a 9500» elige la variación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 3 blend de la casa 1 kg» elige la variación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cambia la variación y el precio del producto padre se actualiza",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "variaciones que comparten stock mueven el del producto",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "nombre exacto gana aunque haya parecidos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube los filtros de papel a 6500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja la prensa francesa a 19.990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«prensa a 22000 pesos precio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el brasil santos molido 500 g a 13.990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el yirgacheffe a 12.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el GRANO-COL a 12.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "id que no es producto (999999)",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "id que no es producto (1)",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cambiar escribiendo: permisos": [
+            {
+                "caso": "administrator",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "shop_manager",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "editor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "author",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "customer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "subscriber",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin sesión: escribir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cliente no puede: escribir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "GET escribir no existe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin sesión: confirmar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cliente no puede: confirmar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "GET confirmar no existe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin sesión: deshacer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cliente no puede: deshacer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "GET deshacer no existe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por la conexión: propone, confirma y deshace",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 0 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 1 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 2 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 3 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 4 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 5 no rompe",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot dueño: preguntas escritas": [
+            {
+                "caso": "«qué falta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«¿qué se está acabando?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que me queda poco»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que tengo que reponer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«productos agotados»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«para cuantos días me alcanza»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo voy hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vendi ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de la semana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto llevo este mes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí el mes pasado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que es lo mas vendido»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lo más vendido de la semana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué se vende más»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que no se vende»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tengo pedidos pendientes?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quién quiere comprar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué preguntan los clientes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cambios hechos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«está respaldado mi sitio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí hoy» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«asdf qwer» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«borra todos los productos» responde",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Actualizar desde la versión anterior": [
+            {
+                "caso": "crea las tablas nuevas y conserva los ajustes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de fábrica: planilla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de fábrica: comentario_url",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de fábrica: pedido_whatsapp",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de fábrica: avisame",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "de fábrica: comentario_dias",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guarda el enlace «https://g.page/r/x/review»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guarda el enlace «https://malo.test»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "guarda el enlace «»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "días para pedir comentario «0»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "días para pedir comentario «30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "días para pedir comentario «31»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "días para pedir comentario «-1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "días para pedir comentario «x»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagar y prender avísame «0»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "apagar y prender avísame «1»",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

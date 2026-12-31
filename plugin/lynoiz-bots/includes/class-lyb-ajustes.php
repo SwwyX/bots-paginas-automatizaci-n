@@ -32,6 +32,10 @@ class LYB_Ajustes {
             'google_calendario' => '',
             'google_clave' => '',
             'planilla' => '',
+            'pedido_whatsapp' => 1,
+            'avisame' => 1,
+            'comentario_url' => '',
+            'comentario_dias' => 3,
             'aviso_pedido' => 1,
             'aviso_caja' => 0,
             'aviso_stock_bajo' => 1,
@@ -111,7 +115,7 @@ class LYB_Ajustes {
         if (in_array($texto('bot_lado'), ['derecha', 'izquierda'], true)) {
             $sale['bot_lado'] = $texto('bot_lado');
         }
-        foreach (['aviso_pedido', 'aviso_caja', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio', 'bot_cliente', 'agenda', 'carro'] as $k) {
+        foreach (['aviso_pedido', 'aviso_caja', 'aviso_stock_bajo', 'aviso_agotado', 'aviso_volvio', 'bot_cliente', 'agenda', 'carro', 'pedido_whatsapp', 'avisame'] as $k) {
             if (array_key_exists($k, $entra)) {
                 $sale[$k] = empty($entra[$k]) ? 0 : 1;
             }
@@ -148,7 +152,7 @@ class LYB_Ajustes {
             }
             $sale['agenda_horas'] = $v;
         }
-        foreach (['agenda_paso' => [5, 240], 'agenda_pausa' => [0, 240], 'agenda_anticipo' => [0, 720], 'agenda_dias' => [1, 365], 'carro_horas' => [1, 48]] as $k => [$min, $max]) {
+        foreach (['agenda_paso' => [5, 240], 'agenda_pausa' => [0, 240], 'agenda_anticipo' => [0, 720], 'agenda_dias' => [1, 365], 'carro_horas' => [1, 48], 'comentario_dias' => [0, 30]] as $k => [$min, $max]) {
             if (($v = $texto($k)) !== null && ctype_digit($v) && (int) $v >= $min && (int) $v <= $max) {
                 $sale[$k] = (int) $v;
             }
@@ -156,6 +160,14 @@ class LYB_Ajustes {
         if (($v = $texto('google_calendario')) !== null) {
             $sale['google_calendario'] = $v === '' || is_email($v) ? $v : $antes['google_calendario'];
             delete_transient('lyb_google_token');
+        }
+        if (($v = $texto('comentario_url')) !== null) {
+            $u = LYB_Clientes::leer_enlace($v);
+            if ($u === null) {
+                self::error('comentario_url', 'Ese enlace no es de Google. Cópialo desde tu perfil de empresa, en "Pedir opiniones".');
+            } else {
+                $sale['comentario_url'] = $u;
+            }
         }
         if (($v = $texto('planilla')) !== null) {
             $id = LYB_Planilla::leer_id($v);

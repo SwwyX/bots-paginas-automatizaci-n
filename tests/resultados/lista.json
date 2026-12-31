@@ -1,0 +1,350 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T00:24:48+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Pedido por WhatsApp: la lista": [
+            {
+                "caso": "dos productos, total y mensaje",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el precio del navegador se ignora",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "usa el precio de oferta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "repetido se suma",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no pasa del stock y lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado sale de la lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin contar unidades acepta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "variación con su nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto con tamaños sin elegir no entra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "variaciones que comparten stock no pasan del total",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "draft no se puede pedir ni revela el nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "private no se puede pedir ni revela el nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hidden no se puede pedir ni revela el nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 0",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "entrada rara 7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tope de productos distintos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "se vende de a uno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin whatsapp no aparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin pedido_whatsapp no aparece",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "opciones: simple, con tamaños y agotado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por la conexión, y con límite",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Pedido por WhatsApp: escrito de una vez": [
+            {
+                "caso": "«quiero 2 colombia y 1 etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 colombia, 3 etiopía»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola, necesito dos colombia y un etiopia por favor»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 colombia huila 250 g + 1 filtros v60»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me das 3 bolsas de colombia, 1 brasil y 2 etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«una docena de colombia y media docena de etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«kiero 3 colonbia y 2 etiopa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 cajas de filtros y 1 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola!! 1 etiopia, 1 colombia, 1 brasil porfa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Quisiera pedir 4 Colombia Huila y 2 Etiopía Yirgacheffe, gracias»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo que no encuentra lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con tamaños, pide elegir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado: lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto cuesta el colombia» no arma lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero 2 colombia» no arma lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«atienden de 9 a 18 y los sábados?» no arma lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia y etiopia» no arma lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tengo 2 hijos y 1 perro» no arma lista",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Lo que más preguntan": [
+            {
+                "caso": "«cuánto cuesta el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«prensa francesa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo puedo pagar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«a qué hora abren»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dónde están ubicados»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero hablar con una persona»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dónde está mi pedido»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero devolver mi compra»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué productos tienen»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dan boleta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«taller de barismo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden motos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio de iphone 15»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero comprar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "suma y ordena",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no guarda lo que escriben",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una crisis no se cuenta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "saludos no se cuentan",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "más de 30 días no sale, más de 90 se borra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto borrado no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sale en el resumen del dueño",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

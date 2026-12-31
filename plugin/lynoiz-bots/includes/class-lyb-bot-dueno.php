@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-/** Bot del dueño: preguntas con botones, solo lectura. Nada de aquí modifica la tienda. */
+/** Bot del dueño: preguntas con botones o escritas. Nada de aquí modifica la tienda: los cambios los hace LYB_Cambios, siempre con confirmación. */
 class LYB_Bot_Dueno {
     public static function iniciar() {
         add_action('rest_api_init', function () {
@@ -58,6 +58,43 @@ class LYB_Bot_Dueno {
             'sin-venta' => '¿Qué no se vende?',
         ] : [];
         return apply_filters('lyb_preguntas_dueno', $p);
+    }
+
+    /** Qué pregunta de los botones corresponde a lo que escribió. @return string|null */
+    public static function que_pregunta($texto) {
+        $n = ' ' . LYB_Buscador::normal($texto) . ' ';
+        $hay = self::preguntas();
+        foreach ($hay as $k => $t) {
+            if (trim($n) === LYB_Buscador::normal($t)) {
+                return (string) $k;
+            }
+        }
+        $vendi = '(?:ventas?|vend\w*|gan[eo]\w*|ingres\w*|factur\w*|entro|llevo|voy)';
+        foreach ([
+            'sin-venta' => 'no se (?:vend|mueve)|sin ventas?|no (?:he )?vend\w+ nada de|pegad[oa]s|menos vendid',
+            'dias' => 'cuantos dias|para cuant|cuanto (?:me )?(?:dura|alcanza)|me alcanza',
+            'por-atender' => 'por (?:atender|preparar|despachar|enviar|entregar)|pedidos? pendientes?|pedidos? nuev|que pedidos|tengo pedidos|hay pedidos|pendientes',
+            'interesados' => 'interesad|contactar|quien quiere|dejaron sus datos|clientes nuevos',
+            'poco' => 'acab|qued\w* poco|poco stock|por agotar|bajo stock|stock bajo|se me esta',
+            'falta' => 'falta|agotad|sin stock|se agoto|reponer|comprar|no queda|no hay',
+            'esperan' => 'esperan|esperando',
+            'preguntan' => 'preguntan|preguntaron|preguntas|consultan|dudas',
+            'carros' => 'carros?|carritos?|abandon',
+            'cambios' => 'cambios|deshacer|que cambie|historial',
+            'respaldo' => 'respald|copia|backup',
+            'vendido-7' => '(?:mas vendid|se vende mas|vendo mas|top|estrella|mejor).*(?:semana|7 dias)',
+            'vendido-30' => 'mas vendid|se vende mas|vendo mas|top |estrella|mejor producto',
+            'ventas-mes-pasado' => "$vendi.*mes (?:pasado|anterior)|mes (?:pasado|anterior).*$vendi",
+            'ventas-ayer' => 'ayer',
+            'ventas-semana' => "$vendi.*semana|semana.*$vendi",
+            'ventas-mes' => "$vendi.* mes |mes.*$vendi",
+            'ventas-hoy' => "$vendi",
+        ] as $k => $patron) {
+            if (isset($hay[$k]) && preg_match("/ (?:$patron)/", $n)) {
+                return $k;
+            }
+        }
+        return null;
     }
 
     /** @return array|null titulo, lineas[], filas[] (texto, dato, url), nota */
@@ -175,12 +212,22 @@ class LYB_Bot_Dueno {
 
     public static function caja() {
         $a = LYB_Ajustes::todo();
+        $tienda = class_exists('WooCommerce');
+        $aviso = $tienda ? 'Escribe o elige una pregunta. Antes de cambiar algo, siempre te pido confirmar.' : (self::preguntas() ? 'Elige una pregunta.' : 'Todavía no hay informes para este sitio.');
         echo '<div class="lyb-dueno" style="--lyb:' . esc_attr($a['color']) . ';--lyb-t:' . esc_attr($a['color_texto']) . '">';
-        echo '<div class="lyb-botones">';
+        if ($tienda) {
+            echo '<form class="lyb-escribir"><label>Pregunta o cambia algo<input type="text" maxlength="300" autocomplete="off" placeholder="Ej: sube el café Colombia a 6.490"></label><button>Enviar</button></form>';
+        }
+        // La respuesta va arriba de los botones: en el teléfono, abajo no se vería.
+        echo '<div class="lyb-resp" aria-live="polite"><p>' . esc_html($aviso) . '</p></div><div class="lyb-botones">';
         foreach (self::preguntas() as $k => $t) {
             echo '<button type="button" data-q="' . esc_attr($k) . '">' . esc_html($t) . '</button>';
         }
-        echo '</div><div class="lyb-resp" aria-live="polite"><p>' . (self::preguntas() ? 'Elige una pregunta.' : 'Todavía no hay informes para este sitio.') . '</p></div></div>';
+        echo '</div>';
+        if ($tienda) {
+            LYB_Exportar::formulario();
+        }
+        echo '</div>';
     }
 
     public static function pantalla() {

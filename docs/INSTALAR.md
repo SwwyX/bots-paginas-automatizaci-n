@@ -29,7 +29,9 @@ Sin esto los correos salen por el hosting y suelen caer en spam.
 6. La página te mostrará un correo que termina en `iam.gserviceaccount.com`. En calendar.google.com, abre **Configuración** de tu calendario, **Compartir con determinadas personas**, agrega ese correo con permiso para **hacer cambios en eventos**.
 7. En **ID del calendario** va normalmente el mismo Gmail. Guarda y aprieta **Probar Google Calendar**.
 
-### Planilla de pedidos (solo tiendas, misma cuenta de Google)
+### Planilla de pedidos (opcional, solo tiendas)
+
+No hace falta: los pedidos están en WooCommerce y se descargan en Excel desde **Asistente**. Úsala solo si quieres una copia en Google Sheets, con la misma cuenta de Google.
 
 1. En el mismo proyecto de Google Cloud, busca **Google Sheets API** y aprieta **Habilitar**.
 2. En sheets.google.com crea una planilla vacía. Aprieta **Compartir** y agrega el correo que termina en `iam.gserviceaccount.com`, como **Editor**.
@@ -42,6 +44,19 @@ Cada pedido nuevo se anota en una fila. Si después cambia de estado, la fila no
 1. En Telegram, busca **@BotFather**, escribe `/newbot` y sigue los pasos. Te da una clave: pégala en **Clave del bot**.
 2. Abre tu bot nuevo y escríbele «hola».
 3. Para saber tu número de chat, abre en el navegador `https://api.telegram.org/bot` seguido de tu clave y `/getUpdates`. Es el número que sale después de `"chat":{"id":`.
+
+## Lo que el dueño puede hacer desde Asistente (solo tiendas)
+
+- **Cambiar precio o stock escribiendo:** «sube el café Colombia a 6.490», «baja los filtros un 10%», «llegaron 10 filtros», «stock de la prensa en 5». Muestra el antes y el después, y no cambia nada hasta apretar **Sí, cambiar**. Se puede deshacer en **Cambios hechos aquí**. Las ofertas se cambian dentro del producto.
+- **Descargar los pedidos en Excel**, con el estado de ese momento.
+- **Ver lo que más preguntan** en el chat. Solo cuenta temas: no guarda lo que escriben ni quién fue.
+
+## Comentarios en Google (opcional, solo tiendas)
+
+1. Entra al perfil de empresa del negocio en Google y busca **Pedir opiniones**. Copia ese enlace.
+2. Pégalo en **Asistente → Ajustes y avisos → Enlace para comentar en Google** y guarda.
+
+Cada comprador recibe un solo correo, 3 días después de que marques su pedido como completado, y no se le vuelve a pedir en 6 meses. Se le pide a todos por igual y sin ofrecer nada a cambio, porque Google no permite premiar comentarios.
 
 ## 5. Respaldo (UpdraftPlus, gratis)
 

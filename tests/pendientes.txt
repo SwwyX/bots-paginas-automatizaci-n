@@ -4,6 +4,9 @@
 - Google Calendar con un calendario verdadero.
 - Planilla de pedidos en Google Sheets.
 - Telegram.
+- Abrir en un WhatsApp de verdad el pedido de varios productos.
+- Abrir en Excel y en Google Sheets el archivo de pedidos. Aquí se revisó su contenido con un programa.
+- El correo que pide comentario, con el enlace de un perfil de Google verdadero.
 - Copia guardada en Google Drive. Sí se probó respaldar, dañar y restaurar en el taller, con la copia guardada en el mismo servidor.
 - Compra final, poco stock y carro abandonado, con los correos del dueño y del comprador.
 - Instalación en un hosting de verdad.

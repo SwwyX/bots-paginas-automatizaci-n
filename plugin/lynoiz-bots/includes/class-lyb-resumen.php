@@ -64,6 +64,9 @@ class LYB_Resumen {
                 $listas[$nombre][] = $p['nombre'] . ($estado === 'poco' ? " (quedan {$p['quedan']})" : '');
             }
         }
+        foreach (LYB_Temas::mas($cada === 'semanal' ? 7 : 1, 5) as $x) {
+            $listas['Lo que más preguntaron en el chat'][] = $x['nombre'] . ' (' . $x['veces'] . ')';
+        }
         $html = '<h2 style="margin:0 0 12px">' . esc_html($titulo) . '</h2><p>' . implode('<br>', array_map('esc_html', $lineas)) . '</p>';
         $corto = $titulo . "\n" . implode("\n", $lineas);
         foreach ($listas as $nombre => $items) {

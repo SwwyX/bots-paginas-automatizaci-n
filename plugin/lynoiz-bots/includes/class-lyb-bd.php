@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 4;
+    const VERSION = 5;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -137,6 +137,43 @@ class LYB_BD {
         dbDelta("CREATE TABLE " . self::tabla('bajas') . " (
   huella char(64) NOT NULL,
   PRIMARY KEY  (huella)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('cambios') . " (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  usuario bigint(20) unsigned NOT NULL,
+  producto bigint(20) unsigned NOT NULL,
+  campo varchar(12) NOT NULL,
+  antes varchar(40) NOT NULL,
+  despues varchar(40) NOT NULL,
+  estado varchar(12) NOT NULL,
+  creado bigint(20) unsigned NOT NULL,
+  hecho bigint(20) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (id),
+  KEY estado (estado,hecho)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('temas') . " (
+  dia int(10) unsigned NOT NULL,
+  tema varchar(150) NOT NULL,
+  n int(10) unsigned NOT NULL,
+  PRIMARY KEY  (dia,tema)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('esperas') . " (
+  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  producto bigint(20) unsigned NOT NULL,
+  correo varchar(120) NOT NULL,
+  creado bigint(20) unsigned NOT NULL,
+  PRIMARY KEY  (id),
+  UNIQUE KEY uno (producto,correo),
+  KEY correo (correo)
+) $juego;");
+        dbDelta("CREATE TABLE " . self::tabla('comentarios') . " (
+  pedido bigint(20) unsigned NOT NULL,
+  huella char(64) NOT NULL,
+  cuando bigint(20) unsigned NOT NULL,
+  estado varchar(8) NOT NULL,
+  PRIMARY KEY  (pedido),
+  KEY pendiente (estado,cuando),
+  KEY huella (huella)
 ) $juego;");
         delete_option('lyb_indice_listo'); // el índice se rehace si cambió la forma de buscar
         update_option('lyb_bd', self::VERSION);

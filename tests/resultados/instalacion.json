@@ -1,6 +1,6 @@
 {
  "tipo": "simulado",
- "fecha": "2026-12-30T23:27:23.026149+00:00",
+ "fecha": "2026-12-31T00:17:44.542238+00:00",
  "funciones": {
   "Instalación desde cero: express": [
    {
@@ -378,6 +378,91 @@
     "error": ""
    },
    {
+    "caso": "dueño: cambia un precio escribiendo, con confirmación",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: deshacer",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: en el teléfono la respuesta queda a la vista",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: decir que no, no cambia",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: si hay varios, elige cuál",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: pregunta escrita y lista de cambios",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: descarga los pedidos en Excel",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: su panel cabe en 390 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "dueño: su panel cabe en 768 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cliente: arma su lista y la envía por WhatsApp",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cliente: la lista sigue al cambiar de página, y se vacía",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cliente: escribe varios productos de una vez",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cliente: la lista cabe en 320 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cliente: la lista cabe en 1200 px",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cliente: avísame en la página del agotado",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "el dueño repone escribiendo y al cliente le llega el correo",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "la baja del correo funciona con un clic y confirmación",
+    "ok": true,
+    "error": ""
+   },
+   {
     "caso": "aviso de poco stock tras la compra",
     "ok": true,
     "error": ""
@@ -389,6 +474,11 @@
    },
    {
     "caso": "bot del dueño: ¿Qué falta?",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "bot del dueño: Lo que más preguntan (30 días)",
     "ok": true,
     "error": ""
    },
