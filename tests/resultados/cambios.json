@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T00:24:49+00:00",
+    "fecha": "2026-12-31T01:00:43+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -657,56 +657,6 @@
                 "error": ""
             },
             {
-                "caso": "«cuánto vendí hoy»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«ventas»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«cómo voy hoy»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«cuanto vendi ayer»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«ventas de la semana»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«cuánto llevo este mes»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«cuánto vendí el mes pasado»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«que es lo mas vendido»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«lo más vendido de la semana»",
-                "ok": true,
-                "error": ""
-            },
-            {
-                "caso": "«qué se vende más»",
-                "ok": true,
-                "error": ""
-            },
-            {
                 "caso": "«que no se vende»",
                 "ok": true,
                 "error": ""
@@ -742,6 +692,51 @@
                 "error": ""
             },
             {
+                "caso": "«ventas» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo voy hoy» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vendi ayer» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de la semana» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto llevo este mes» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí el mes pasado» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que es lo mas vendido» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lo más vendido de la semana» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué se vende más» responde",
+                "ok": true,
+                "error": ""
+            },
+            {
                 "caso": "«hola» responde",
                 "ok": true,
                 "error": ""
@@ -758,6 +753,233 @@
             },
             {
                 "caso": "«borra todos los productos» responde",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot dueño: como escribe un dueño apurado": [
+            {
+                "caso": "«baja a 5 lukas el filtro»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«subele mil pesos al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 8990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia vale 8990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stok del colombia en 30»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«subele 2 mil al colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 10 colombia y 5 etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se me quebro 1 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita 2 colombia que se quebraron»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se quebraron 3 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube todo un 10%»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube todos los cafes un 10%»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto bendi oy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«q se esta acavando»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stok del colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto stock tengo de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantos colombia quedan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«a cuanto tengo el etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cual es el precio del blend de 250»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio del colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantos colombia vendi»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«borra el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«crea un producto nuevo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«devolvieron 1 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«anula la ultima venta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«borra la venta de 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me equivoque»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«deshacer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ayuda»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«descargar excel»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vendi en efectivo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pedidos de hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de los ultimos 7 dias»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vendi en 15 dias»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del 31 de febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas del día de la semana, hace 1 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas del día de la semana, hace 3 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas del día de la semana, hace 6 días",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas de un mes, hace 2 meses",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas de un mes, hace 5 meses",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas de un mes, hace 11 meses",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la consulta muestra precio, stock y vendidos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la consulta de un producto con tamaños los muestra todos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "preguntar no cambia nada",
                 "ok": true,
                 "error": ""
             }

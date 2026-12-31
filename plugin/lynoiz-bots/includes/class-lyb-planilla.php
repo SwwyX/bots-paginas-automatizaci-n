@@ -41,7 +41,7 @@ class LYB_Planilla {
             $limpio($p->get_payment_method_title()),
             $limpio($p->get_shipping_method()),
             wc_get_order_status_name($p->get_status()),
-            LYB_Pedidos::de_caja($p) ? 'Caja' : 'Web',
+            LYB_Pedidos::de_caja($p) ? 'Local' : 'Web',
         ];
         LYB_Avisos::poner('planilla', 'planilla-' . $p->get_id(), 'planilla', LYB_Ajustes::ver('planilla'),
             "Pedido #{$p->get_order_number()} a la planilla", wp_json_encode($fila, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

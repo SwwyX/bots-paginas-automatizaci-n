@@ -4,21 +4,24 @@
     function el(tag, texto) { var e = document.createElement(tag); if (texto) e.textContent = texto; return e; }
     function boton(texto, hacer) { var b = el('button', texto); b.type = 'button'; b.onclick = function () { b.disabled = true; hacer(); }; return b; }
     function mostrar(d) {
-      var t = el('table'), cuerpo = t.appendChild(el('tbody')), bs = el('div');
+      var t = el('table'), cuerpo = t.appendChild(el('tbody')), bs = el('div'), si;
       bs.className = 'lyb-botones';
       d.filas.forEach(function (f) {
         var tr = cuerpo.appendChild(el('tr')), td = tr.appendChild(el('td')), dato = tr.appendChild(el('td', f.dato));
         if (f.url) { var a = td.appendChild(el('a', f.texto)); a.href = f.url; } else td.textContent = f.texto;
         if (f.deshacer) { var x = boton('Deshacer', function () { pedir('/deshacer', { id: f.deshacer }); }); x.setAttribute('aria-label', 'Deshacer: ' + f.texto); dato.append(' ', x); }
       });
-      (d.opciones || []).forEach(function (o) { bs.appendChild(boton(o.texto, function () { pedir('/escribir', { texto: d.frase, producto: o.producto }); })); });
+      (d.opciones || []).forEach(function (o) { bs.appendChild(boton(o.texto, function () { pedir('/escribir', o.frase ? { texto: o.frase } : { texto: d.frase, producto: o.producto }); })); });
       if (d.confirmar) {
-        var si = boton('Sí, cambiar', function () { pedir('/confirmar', { id: d.confirmar }); }); si.className = 'lyb-si';
-        bs.append(si, boton('No', function () { turno++; resp.replaceChildren(el('p', 'No cambié nada.')); }));
+        si = boton(d.boton || 'Sí, cambiar', function () { pedir('/confirmar', { id: d.confirmar }); }); si.className = 'lyb-si';
+        bs.append(si, boton('No', function () { turno++; resp.replaceChildren(el('p', d.boton ? 'No anoté nada.' : 'No cambié nada.')); }));
       }
       if (d.deshacer) bs.appendChild(boton('Deshacer', function () { pedir('/deshacer', { id: d.deshacer }); }));
       resp.replaceChildren.apply(resp, [el('h3', d.titulo)].concat(d.lineas.map(function (l) { return el('p', l); }), d.filas.length ? [t] : [], bs.childNodes.length ? [bs] : []));
       if (resp.getBoundingClientRect().top < 50) resp.scrollIntoView({ block: 'start' });
+      // Con el foco en «Sí», una venta se anota con dos Enter.
+      if (si && d.boton) si.focus({ preventScroll: true });
+      if (d.titulo === 'Venta anotada') frase.querySelector('input').value = '';
     }
     // Sin «datos» es una lectura; con «datos» se envía al bot.
     function pedir(ruta, datos, pregunta) {

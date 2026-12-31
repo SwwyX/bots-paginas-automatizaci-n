@@ -34,20 +34,102 @@ class LYB_Cambios {
         });
     }
 
-    private static function decir($titulo, $lineas = [], $mas = []) {
+    public static function decir($titulo, $lineas = [], $mas = []) {
         return $mas + ['titulo' => $titulo, 'lineas' => (array) $lineas, 'filas' => []];
+    }
+
+    const FALTAS = ['bend([ei]\\w*)' => 'vend$1', 'oy' => 'hoy', 'stok|estok|stoc|estock' => 'stock', 'acav(\\w+)' => 'acab$1', 'lukas?|luquitas?|luca' => 'lucas', 'q|ke|qe' => 'que', 'kuant(\\w+)' => 'cuant$1', 'xfa|xfavor|plis' => 'porfa', '(?<!\\d )(?<!\\d)mil pesos' => '1.000 pesos'];
+
+    /** Lo que no es un cambio ni una venta: consultas, y pedidos que se hacen en otra parte. */
+    private static function otra_cosa($texto) {
+        $n = ' ' . LYB_Buscador::normal($texto) . ' ';
+        $es = function ($p) use ($n) { return (bool) preg_match("/ (?:$p)/", $n); };
+        if ($es('devolvi|devolver|devolucion|devuelve')) {
+            return self::decir('Devoluciones', ['Si la venta la anotaste aquí, anúlala en «Cambios hechos aquí»: las unidades vuelven solas.', 'Si fue un pedido de la página, devuélvelo desde ese pedido en WooCommerce, para que cuadren el stock y las ventas.']);
+        }
+        if ($es('(?:anul|borr|elimin|deshac|deshag|cancel)\\w* (?:\\w+ ){0,3}(?:venta|cambio)|deshacer|me equivoque')) {
+            return LYB_Bot_Dueno::responder('cambios');
+        }
+        if ($es('(?:borr|elimin|crea|crear|agreg|nuevo)\\w* ') && !$es('pedidos')) {
+            return self::decir('Eso se hace en Productos', ['Crear o borrar productos se hace en el menú Productos de WordPress.', 'Si solo quieres dejar de vender uno, escribe por ejemplo «marca la prensa como agotada».']);
+        }
+        if ($es('descarg|export|excel')) {
+            return self::decir('Tus pedidos en Excel', 'Usa el botón «Descargar», al final de este cuadro.');
+        }
+        if ($es('(?:vend|venta)') && $es('efectivo|tarjeta|transferencia|debito|credito')) {
+            return self::decir('Todavía no separo las ventas por forma de pago', 'Descarga tus pedidos en Excel, al final de este cuadro: trae una columna con el pago.');
+        }
+        if ($es('(?:hola|buenas|gracias|ayuda|que puedes|que sabes|como funciona|ok|listo|dale) ')) {
+            return self::decir('¿Qué necesitas?', ['Anotar una venta del local: «vendí 2 filtros».', 'Cambiar un precio: «sube el café Colombia a 6.490».', 'Cambiar el stock: «llegaron 10 filtros».', 'Preguntar: «cuánto vendí ayer» o «stock del Colombia».']);
+        }
+        if (LYB_Bot_Dueno::es_boton($n) || preg_match('/ (?:no se (?:vend|mueve)\w*|sin ventas?|menos vendid\w*|cuantos dias (?:me|dura|alcanza|queda)\w*|para cuant\w*|alcanza) /', $n)) {
+            return null;
+        }
+        return LYB_Preguntas::ventas($n) ?? self::consulta($n) ?? ($es('(?:ventas?|vend\w+) ') ? LYB_Preguntas::no_seguro('No entendí toda la pregunta.') : null);
+    }
+
+    /** «stock del colombia», «a cuánto tengo el etiopía», «cuántos colombia vendí»: todo lo de ese producto. */
+    private static function consulta($n) {
+        if (LYB_Bot_Dueno::es_boton($n) || !preg_match('/ (?:stock|cuant\\w+|precio|quedan?|hay|tengo|vale|cuesta|vend\\w+|venta) /', $n)) {
+            return null;
+        }
+        $n = preg_replace('/ (?:cuant\\w+|que|cual(?:es)?|como|vend\\w+|ventas?|tengo|tenemos|llevo|van|va|hoy|ayer|semana|mes|dias?|ultim\\w+|pasad\\w+|este|mas|menos|poco|falta\\w*|acab\\w+|unidad(?:es)?|total|\\d+)(?= )/', ' ', $n);
+        $claves = array_filter(LYB_Buscador::palabras($n), function ($w) { return strlen($w) > 2; });
+        $ps = !$claves ? [] : array_filter(array_map('wc_get_product', LYB_Buscador::buscar($n, 21)), function ($p) use ($claves) {
+            foreach (LYB_Buscador::palabras($p->get_name() . ' ' . $p->get_sku()) as $w) {
+                foreach ($claves as $c) {
+                    if (LYB_Buscador::parecidas($w, $c) || (strlen($c) >= 5 && levenshtein($w, $c) <= 1)) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        });
+        if (!$ps) {
+            return null;
+        }
+        $vendidos = [];
+        $ventas = LYB_Informes::ventas(time() - 30 * DAY_IN_SECONDS, time() + 1);
+        if (!$ventas['cuadra']) {
+            return LYB_Preguntas::no_cuadra();
+        }
+        $mas = count($ps) > 20;
+        $ps = array_slice($ps, 0, 20);
+        foreach ($ventas['productos'] as $id => $v) {
+            if (is_int($id)) {
+                $vendidos[$id] = $v['cantidad'];
+            }
+        }
+        $r = self::decir(count($ps) === 1 ? LYB_Stock::nombre(reset($ps)) : 'Esto encontré');
+        foreach ($ps as $p) {
+            foreach ($p->is_type('variable') ? array_slice(array_filter(array_map('wc_get_product', $p->get_children())), 0, 20) : [$p] as $x) {
+                $hay = $x->managing_stock() ? ((int) $x->get_stock_quantity() > 0 ? 'quedan ' . (int) $x->get_stock_quantity() : 'agotado') : ($x->is_in_stock() ? 'disponible' : 'agotado');
+                $r['filas'][] = LYB_Bot_Dueno::fila(LYB_Stock::nombre($x), LYB_Bot_Cliente::precio($x) . " · $hay · " . ($vendidos[$x->get_id()] ?? 0) . ' vendidos', admin_url('post.php?action=edit&post=' . $p->get_id()));
+            }
+        }
+        $r['lineas'][] = 'Precio, stock de ahora y vendidos en los últimos 30 días.' . ($mas ? ' Hay más productos parecidos: escribe el nombre más completo.' : '');
+        return $r;
     }
 
     /** Una frase del dueño: una pregunta que ya existe, o un cambio que se propone. */
     public static function escribir($texto, $producto = 0) {
         $texto = trim(mb_substr(wp_strip_all_tags($texto), 0, 300));
+        foreach (self::FALTAS as $mal => $bien) {
+            $texto = preg_replace("/(?<![\\p{L}\\d])(?:$mal)(?![\\p{L}\\d])/iu", $bien, $texto) ?? $texto;
+        }
+        if (!$producto && ($venta = LYB_Mostrador::leer($texto))) {
+            return LYB_Mostrador::proponer($venta);
+        }
         $o = self::entender($texto);
         if (isset($o['error'])) {
             return self::decir('No hice ningún cambio', $o['error']);
         }
         if (!$o) {
+            if ($x = self::otra_cosa($texto)) {
+                return $x;
+            }
             $q = LYB_Bot_Dueno::que_pregunta($texto);
-            return $q ? LYB_Bot_Dueno::responder($q) : self::decir('No entendí', ['Escríbelo así: «sube el café Colombia a 6.490», «llegaron 10 filtros» o «stock de la prensa en 5».', 'También puedes apretar una de las preguntas.']);
+            return $q ? LYB_Bot_Dueno::responder($q) : self::decir('No entendí', ['Escríbelo así: «vendí 2 filtros», «sube el café Colombia a 6.490», «llegaron 10 filtros» o «stock de la prensa en 5».', 'También puedes apretar una de las preguntas.']);
         }
         $p = self::elegir($o, $producto);
         return is_array($p) ? $p : self::proponer($p, $o);
@@ -76,10 +158,19 @@ class LYB_Cambios {
         $subir = '(?:sub[ei]\w*|aument\w*|increment\w*)';
         $bajar = '(?:baj[ae]\w*|rebaj\w*|disminu\w*|reduc\w*|descont\w*|descuent\w*)';
         $sumar = '(?:llego|llegaron|agreg\w*|sum[ae]\w*|repuse|repon\w*|recibi|ingres\w*|anad\w*)';
-        $restar = '(?:quita\w*|rest[ae]\w*|saca\w*|descont\w*|descuent\w*|perdi|se rompi\w*|se perdi\w*)';
+        $restar = '(?:quita\w*|rest[ae]\w*|saca\w*|descont\w*|descuent\w*|perdi|se rompi\w*|se perdi\w*|se quebr\w*|se venci\w*)';
         $poner = '(?:pon\w*|deja\w*|cambi\w*|actualiz\w*|fij\w*|que quede|quede|tiene|tenga|ajust\w*|corrig\w*|modific\w*)';
-        $de_stock = (bool) preg_match('/ (?:stock|unidad(?:es)?|uds?|inventario|existencias?|agotad[oa]s?|quedan?|hay) /', $t) || preg_match("/ (?:llego|llegaron|repuse|repon\w*|recibi|ingres\w*|agreg\w*) \d/", $t);
+        // «se me quebró 1» y «quita 2 que se quebraron» bajan unidades, no el precio.
+        $t = preg_replace('/ (?:(?:un|una|uno) )?(\d+ .*) que se (?:quebr|rompi|venci|perdi)\w* /', ' $1 se rompio ', $t);
+        $t = preg_replace('/ (?:quita\w*|saca\w*|resta\w*) (\d+ .*) se rompio /', ' se rompio $1 ', $t);
+        $de_stock = (bool) preg_match('/ (?:stock|unidad(?:es)?|uds?|inventario|existencias?|agotad[oa]s?|quedan?|hay) /', $t) || preg_match("/ (?:llego|llegaron|repuse|repon\w*|recibi|ingres\w*|agreg\w*|se rompi\w*|se quebr\w*|se venci\w*|se perdi\w*) \d/", $t);
         $orden = (bool) preg_match("/ (?:$subir|$bajar|$sumar|$restar|$poner|precio|stock|marca\w*) /", $t);
+        $pregunta = (bool) preg_match('/^ (?:(?:y|a|hola) )*(?:que(?!.* (?:quede|valga|cueste|tenga) )|cual(?:es)?|como|quien) | cuant[oa]s? /', $t);
+        // «colombia a 8.990» y «el colombia vale 8.990» también son una orden.
+        $orden = $orden || (!$pregunta && !$de_stock && preg_match('/^ (?!ventas? )[a-z].* (?:a|vale|cuesta|valga|cueste) \$? ?\d[\d.,]* ?(?:mil|lucas?|k|pesos)? $/', $t));
+        if ($pregunta && !preg_match("/ (?:$subir|$bajar|$sumar|$restar|pon\w*|deja\w*|cambi\w*) /", $t)) {
+            return []; // «a cuánto está el blend de 250»
+        }
         if (!preg_match('/\d/', $t)) {
             if (preg_match('/ agotad[oa]s? /', $t) && preg_match("/ (?:marca\w*|$poner) /", $t)) {
                 return self::listo('stock', 'fijo', 0.0, preg_replace("/ (?:marca\w*|$poner|agotad[oa]s?|como) /", ' ', str_replace(' ', '  ', $t)));
@@ -96,6 +187,12 @@ class LYB_Cambios {
             return ['error' => 'No uso números negativos.'];
         }
         if (preg_match_all("/ (?:a|en|por) $num(?! ?" . self::MEDIDAS . ')/', $t) > 1 || ($de_stock && strpos($t, ' precio ') !== false)) {
+            return ['error' => 'Hagámoslo de a un cambio. Escribe solo el primero.'];
+        }
+        if (preg_match("/ (?:$sumar|$restar|$subir|$bajar|$poner)(?: \w+){0,2} (?:todo|todos|todas) /", $t)) {
+            return ['error' => 'Cambio de a un producto, para que revises cada uno antes de confirmar.'];
+        }
+        if ($de_stock && preg_match('/ \d[\d.]* .*[a-z].*(?:,| y) \d+(?! ?' . self::MEDIDAS . ') [a-z]/', $t)) {
             return ['error' => 'Hagámoslo de a un cambio. Escribe solo el primero.'];
         }
         if ($de_stock) {
@@ -124,7 +221,7 @@ class LYB_Cambios {
             return self::precio('porcentaje', $signo * $v, str_replace($m[0], ' ', $t), "$subir|$bajar|$poner");
         }
         $medida = '(?! ?' . self::MEDIDAS . ')';
-        foreach (["/ (a|en|por) $num$medida(?: pesos)?(?= $)/", "/ (a|en|por) $num$medida(?: pesos)?(?= )/", "/ (?:$subir|$bajar)()  ?$num$medida(?: pesos)?(?= )/", "/ ()$num pesos(?= )/", "/ ()\\$ ?(\d[\d.,]*) ?(mil|lucas?|k)?(?= )/", "/ (?:$poner|precio)() $num$medida(?= )/", "/ ()$num$medida(?= $)/"] as $patron) {
+        foreach (["/ (a|en|por) $num$medida(?: pesos)?(?= $)/", "/ (a|en|por) $num$medida(?: pesos)?(?= )/", "/ (?:$subir|$bajar)()  ?$num$medida(?: pesos)?(?= )/", "/ ()$num pesos(?= )/", "/ ()\\$ ?(\d[\d.,]*) ?(mil|lucas?|k)?(?= )/", "/ (?:$poner|precio|vale|cuesta|valga|cueste)() $num$medida(?= )/", "/ ()$num$medida(?= $)/"] as $patron) {
             if (preg_match($patron, $t, $m)) {
                 $v = self::numero($m[2], $m[3] ?? '');
                 if ($v === null || $v <= 0) {
@@ -134,6 +231,9 @@ class LYB_Cambios {
                 $r = self::precio($fijo ? 'fijo' : 'suma', $fijo ? $v : $signo * $v, preg_replace('/' . preg_quote($m[0], '/') . '/', ' ', $t, 1), "$subir|$bajar|$poner");
                 return $r + ($fijo && $signo ? ['pidio' => $signo] : []);
             }
+        }
+        if (preg_match("/ $restar /", $t)) {
+            return ['error' => 'Para bajar unidades, escribe cuántas quedan. Ejemplo: «stock del café Colombia en 20».'];
         }
         return ['error' => 'No me quedó claro el precio. Ejemplo: «sube el café Colombia a 6.490».'];
     }
@@ -148,7 +248,7 @@ class LYB_Cambios {
     }
 
     /** @return WC_Product|array el producto, o la pregunta para elegir uno */
-    private static function elegir($o, $id) {
+    public static function elegir($o, $id) {
         $puede = function ($p) {
             return $p && in_array($p->get_status(), ['publish', 'private'], true) && current_user_can('edit_product', $p->get_parent_id() ?: $p->get_id());
         };
@@ -184,7 +284,7 @@ class LYB_Cambios {
             }
             $p = $lista[0];
         }
-        if ($p->is_type('variable') && ($o['campo'] === 'precio' || !$p->managing_stock())) {
+        if ($p->is_type('variable') && ($o['campo'] !== 'stock' || !$p->managing_stock())) {
             $hijos = array_values(array_filter(array_map('wc_get_product', $p->get_children()), $puede));
             $dicho = ' ' . LYB_Buscador::normal($o['nombre']) . ' ';
             $calzan = array_values(array_filter($hijos, function ($v) use ($dicho) {
@@ -288,8 +388,9 @@ class LYB_Cambios {
         global $wpdb;
         $t = LYB_BD::tabla('cambios');
         $c = $wpdb->get_row($wpdb->prepare("SELECT * FROM $t WHERE id=%d AND estado=%s", $id, $de));
-        $p = $c ? wc_get_product($c->producto) : null;
-        if (!$p || !current_user_can('edit_product', $p->get_parent_id() ?: $p->get_id())
+        $venta = $c && $c->campo === 'venta';
+        $p = $c && !$venta ? wc_get_product($c->producto) : null;
+        if (!($venta ? LYB_Bot_Dueno::puede() : $p && current_user_can('edit_product', $p->get_parent_id() ?: $p->get_id()))
             || ($de === 'propuesto' && ((int) $c->usuario !== get_current_user_id() || $c->creado < time() - self::VALE))
             || !$wpdb->query($wpdb->prepare("UPDATE $t SET estado=%s, hecho=%d WHERE id=%d AND estado=%s", $a, time(), $id, $de))) {
             return null;
@@ -308,6 +409,15 @@ class LYB_Cambios {
             return self::decir('No hice ningún cambio', 'Esa propuesta ya se usó o venció. Escríbela de nuevo.');
         }
         [$c, $p] = $x;
+        if ($c->campo === 'venta') {
+            [$error, $lineas, $pedido] = LYB_Mostrador::vender($c);
+            if ($error) {
+                self::volver($id, 'vencido');
+                return self::decir('No anoté la venta', $error);
+            }
+            $GLOBALS['wpdb']->update(LYB_BD::tabla('cambios'), ['despues' => (string) $pedido], ['id' => $id]);
+            return self::decir('Venta anotada', $lineas, ['deshacer' => (int) $id]);
+        }
         $error = self::aplicar($p, $c->campo, $c->antes, $c->despues);
         if ($error) {
             self::volver($id, 'vencido');
@@ -322,10 +432,13 @@ class LYB_Cambios {
             return self::decir('No hice ningún cambio', 'Ese cambio ya se había deshecho.');
         }
         [$c, $p] = $x;
-        $error = self::aplicar($p, $c->campo, $c->despues, $c->antes, true);
+        $error = $c->campo === 'venta' ? LYB_Mostrador::anular($c) : self::aplicar($p, $c->campo, $c->despues, $c->antes, true);
         if ($error) {
             self::volver($id, 'hecho');
             return self::decir('No lo deshice', $error);
+        }
+        if ($c->campo === 'venta') {
+            return self::decir('Venta anulada', 'Las unidades volvieron al stock.');
         }
         return self::decir('Deshecho: ' . LYB_Stock::nombre($p), self::como_quedo($c));
     }
@@ -382,13 +495,14 @@ class LYB_Cambios {
             return $r;
         }
         foreach ($wpdb->get_results('SELECT * FROM ' . LYB_BD::tabla('cambios') . " WHERE estado IN ('hecho','deshecho') ORDER BY hecho DESC, id DESC LIMIT 30") as $c) {
-            $p = wc_get_product($c->producto);
+            $venta = $c->campo === 'venta';
+            $p = $venta ? null : wc_get_product($c->producto);
             $u = get_userdata($c->usuario);
-            $f = LYB_Bot_Dueno::fila(($p ? LYB_Stock::nombre($p) : 'Producto borrado') . ' · ' . self::frase($c->campo, $c->antes, $c->despues) . ($u ? " · $u->display_name" : ''),
+            $f = LYB_Bot_Dueno::fila(($venta ? LYB_Mostrador::contar($c) . '.' : ($p ? LYB_Stock::nombre($p) : 'Producto borrado') . ' · ' . self::frase($c->campo, $c->antes, $c->despues)) . ($u ? " · $u->display_name" : ''),
                 $c->estado === 'deshecho' ? 'Deshecho' : wp_date('d/m H:i', $c->hecho), '');
-            $base['filas'][] = $f + ($p && $c->estado === 'hecho' ? ['deshacer' => (int) $c->id] : []);
+            $base['filas'][] = $f + (($p || $venta) && $c->estado === 'hecho' ? ['deshacer' => (int) $c->id] : []);
         }
-        $base['lineas'][] = $base['filas'] ? 'Los más nuevos primero.' : 'Todavía no has cambiado nada desde aquí.';
+        $base['lineas'][] = $base['filas'] ? 'Los más nuevos primero.' : 'Todavía no has anotado ni cambiado nada desde aquí.';
         return $base;
     }
 }

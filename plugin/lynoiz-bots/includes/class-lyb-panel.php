@@ -101,6 +101,9 @@ class LYB_Panel {
         if (strpos($res, 'respaldo') === 0) {
             echo '<div class="notice notice-' . ($res === 'respaldo' ? 'success' : 'error') . '"><p>' . ($res === 'respaldo' ? 'Copias programadas.' : 'No se pudieron programar las copias. Revisa UpdraftPlus.') . '</p></div>';
         }
+        if (!get_option('timezone_string')) {
+            echo '<div class="notice notice-warning"><p>Falta elegir la ciudad del negocio en <a href="' . esc_url(admin_url('options-general.php')) . '">Ajustes → Generales → Zona horaria</a>. Sin eso, la agenda y las ventas del día pueden quedar a otra hora.</p></div>';
+        }
         if (LYB_Caja::activa() && !LYB_Caja::con_tope()) {
             echo '<div class="notice notice-warning"><div style="padding:8px 0">La caja puede vender productos sin stock. ';
             self::boton('caja', 'Impedir ventas sin stock');
@@ -141,9 +144,7 @@ class LYB_Panel {
         } else {
             echo '<table class="form-table" role="presentation">';
             self::campo('aviso_pedido', 'Pedido nuevo', 'si');
-            if (LYB_Caja::activa() || LYB_Ajustes::ver('aviso_caja')) {
-                self::campo('aviso_caja', 'Avisar también las ventas de la caja', 'si');
-            }
+            self::campo('aviso_caja', 'Avisar también las ventas del local', 'si');
             self::campo('aviso_stock_bajo', 'Producto que se está acabando', 'si', 'El mínimo se define en WooCommerce, general o por producto.');
             self::campo('aviso_agotado', 'Producto agotado', 'si');
             self::campo('aviso_volvio', 'Producto que volvió a tener stock', 'si');

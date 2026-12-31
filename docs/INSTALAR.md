@@ -7,7 +7,8 @@ Las claves se escriben solo en la página del cliente. Nunca en un chat ni en Gi
 1. Entra a `tupagina.cl/wp-admin`.
 2. **Plugins → Añadir nuevo → Subir plugin**, elige `lynoiz-bots.zip`, **Instalar** y **Activar**.
 3. Abre **Asistente → Ajustes y avisos**. Llena nombre, color, WhatsApp, correo del dueño, horario y dirección. **Guardar cambios**.
-4. Si es tienda, WooCommerce tiene que estar instalado y activo.
+4. En **Ajustes → Generales → Zona horaria** elige **Santiago** (la ciudad, no «UTC-4»). De eso dependen la agenda y las ventas del día.
+5. Si es tienda, WooCommerce tiene que estar instalado y activo.
 
 ## 2. Correo (Brevo, plan gratis)
 
@@ -47,9 +48,21 @@ Cada pedido nuevo se anota en una fila. Si después cambia de estado, la fila no
 
 ## Lo que el dueño puede hacer desde Asistente (solo tiendas)
 
-- **Cambiar precio o stock escribiendo:** «sube el café Colombia a 6.490», «baja los filtros un 10%», «llegaron 10 filtros», «stock de la prensa en 5». Muestra el antes y el después, y no cambia nada hasta apretar **Sí, cambiar**. Se puede deshacer en **Cambios hechos aquí**. Las ofertas se cambian dentro del producto.
+- **Anotar una venta del local:** «vendí 5 cafés» o «vendí 2 filtros y 1 prensa en efectivo». Muestra el total y, al apretar **Sí, anotar venta**, baja el stock de la página. Más detalles en la sección 6.
+- **Preguntar:** «stock del Colombia», «cuánto vendí el lunes», «cuántos Colombia vendí ayer», «ventas de marzo», «qué se está acabando». Si no entiende toda la pregunta, lo dice y no da un número.
+- **Revisar un número:** cada respuesta dice desde cuándo y hasta cuándo contó, y qué incluye. Cada total se cuenta de dos maneras; si no coinciden, no se muestra.
+- **Cambiar precio o stock escribiendo:** «sube el café Colombia a 6.490», «baja los filtros un 10%», «llegaron 10 filtros», «se quebró 1 prensa», «stock de la prensa en 5». Muestra el antes y el después, y no cambia nada hasta apretar **Sí, cambiar**. Se puede deshacer en **Cambios hechos aquí**. Las ofertas se cambian dentro del producto.
 - **Descargar los pedidos en Excel**, con el estado de ese momento.
 - **Ver lo que más preguntan** en el chat. Solo cuenta temas: no guarda lo que escriben ni quién fue.
+
+### Qué no hace, y hay que decírselo al cliente
+
+- «Ventas» no es ganancia: el bot no conoce los costos.
+- Solo sabe lo que está en la página. Lo que se vendió y nadie anotó no aparece.
+- «¿Para cuántos días me queda?» es una cuenta con lo vendido en 30 días, no una predicción.
+- No reemplaza la contabilidad, la boleta ni el informe para impuestos.
+
+**Antes de entregar una tienda:** compara «ventas del mes pasado» con el informe de WooCommerce. Ese informe puede restar las devoluciones en el día en que se hicieron; el bot las resta en el día del pedido.
 
 ## Comentarios en Google (opcional, solo tiendas)
 
@@ -67,7 +80,18 @@ Cada comprador recibe un solo correo, 3 días después de que marques su pedido 
 
 **Para recuperar:** UpdraftPlus → **Copias existentes → Restaurar**, marca todo y sigue. Se pierde lo que entró después de esa copia.
 
-## 6. Caja (WCPOS, gratis)
+## 6. Caja
+
+**Con el bot (ya viene, no se instala nada).** Cada vez que se vende algo en el local, se escribe en **Asistente**: «vendí 5 cafés». Baja el stock de la página y, si llega a 0, queda agotado. La venta aparece en los informes, separada de las de la web.
+
+- Si hay varios productos parecidos, pregunta cuál. No deja vender más de lo que hay.
+- Usa el precio de la tienda. Una rebaja hecha a mano no se puede anotar.
+- Si se equivocan, se anula en **Cambios hechos aquí** y las unidades vuelven.
+- Una venta que nadie escribe no se descuenta: la página no puede enterarse sola.
+- Cada persona que venda necesita su propia cuenta: **Usuarios → Añadir nuevo**, perfil **Gestor de la tienda**.
+- No reemplaza la boleta: esa se emite como siempre.
+
+**Con WCPOS (opcional, gratis).** Sirve si prefieren una pantalla de caja con los productos para tocar.
 
 1. Instala **WCPOS** desde **Plugins → Añadir nuevo** y ábrelo en `tupagina.cl/pos`. La página necesita `https`.
 2. En nuestros ajustes aprieta **Impedir ventas sin stock**. WCPOS trae esa opción apagada.

@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /** Tablas propias, activación y tareas programadas. */
 class LYB_BD {
-    const VERSION = 5;
+    const VERSION = 6;
 
     public static function tabla($nombre) {
         global $wpdb;
@@ -143,7 +143,7 @@ class LYB_BD {
   usuario bigint(20) unsigned NOT NULL,
   producto bigint(20) unsigned NOT NULL,
   campo varchar(12) NOT NULL,
-  antes varchar(40) NOT NULL,
+  antes varchar(255) NOT NULL,
   despues varchar(40) NOT NULL,
   estado varchar(12) NOT NULL,
   creado bigint(20) unsigned NOT NULL,
@@ -181,7 +181,7 @@ class LYB_BD {
 
     public static function desactivar() {
         foreach (['lyb_cola', 'lyb_cada_hora'] as $gancho) {
-            wp_clear_scheduled_hook($gancho);
+            wp_unschedule_hook($gancho); // también las de una sola vez
         }
     }
 }

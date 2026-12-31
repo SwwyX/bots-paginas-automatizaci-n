@@ -1,0 +1,264 @@
+<?php
+defined('ABSPATH') || exit;
+
+/**
+ * La caja como bot: «vendí 2 colombia y 1 etiopía» anota una venta del local.
+ * Queda como pedido completado de WooCommerce, así el stock baja, los avisos salen y los informes la suman.
+ */
+class LYB_Mostrador {
+    const VIA = 'lyb-mostrador';
+    const MAXIMO = 15; // productos distintos en una venta
+    const PAGOS = ['efectivo' => 'Efectivo', 'tarjeta' => 'Tarjeta', 'debito' => 'Débito', 'credito' => 'Crédito', 'transferencia' => 'Transferencia', 'transbank' => 'Tarjeta'];
+    const EJEMPLO = 'Ejemplo: «vendí 2 filtros y 1 prensa».';
+
+    public static function iniciar() {
+        // Quien anota la venta ya sabe que vendió: WooCommerce no necesita escribirle.
+        foreach (['new_order', 'cancelled_order', 'customer_completed_order'] as $correo) {
+            add_filter("woocommerce_email_enabled_$correo", function ($va, $pedido = null) {
+                return $va && !($pedido instanceof WC_Order && $pedido->get_created_via() === self::VIA);
+            }, 10, 2);
+        }
+    }
+
+    /** @return array|null null si no es una venta; error; o lineas [[cantidad, nombre]] y pago */
+    public static function leer($texto) {
+        $num = '(?:\d{1,3}|un par de|' . implode('|', array_reverse(array_keys(LYB_Lista::NUMEROS))) . ')(?![\d.,]*\d)(?! ?' . LYB_Cambios::MEDIDAS . ')';
+        $t = strtolower(remove_accents($texto));
+        $t = str_replace(['¿', '?', '¡', '!', '"', '«', '»', ':', '(', ')'], ' ', $t);
+        $t = ' ' . trim(preg_replace('/\s+/u', ' ', $t), ' .,') . ' ';
+        if (!preg_match('/^(.*?) (?:[vb]e?nd[ie]\w*|venta|se (?:me )?(?:llev|fue)\w*|(?:me|nos) (?:llev|compr)(?:o|aron)|compraron|llevaron) (.*)$/', $t, $m)) {
+            return null;
+        }
+        $antes = " $m[1] ";
+        $t = " $m[2] ";
+        if (preg_match('/ (?:que|cual(?:es)?|como|no|cuando|quien|dime|ver|\w*(?:anul|borr|elimin|deshac|deshag|cancel|devolv|devuel|corrig|correg)\w*) /', $antes) || preg_match('/ cuant[oa]s? /', $antes . $t)) {
+            return null; // es una pregunta: «cuánto vendí hoy»
+        }
+        $t = preg_replace('/[,.]? (?:y )?(?:me |nos |solo |ahora )*quedan? .*$/', ' ', $t);
+        $t = preg_replace('/ (?:hoy|recien|ahora|denuevo|por favor|porfa|gracias|en (?:el|la) (?:local|tienda|mostrador|caja)|a (?:un|una|el|la|mi) (?:client|senor|vecin|amig|chic|person)\w*)(?= )/', ' ', $t);
+        $pago = '';
+        $t = preg_replace_callback('/,? (?:y )?(?:me |nos )?(?:pag\w+ )?(?:con |en |por )?(' . implode('|', array_keys(self::PAGOS)) . ')(?= )/', function ($x) use (&$pago) {
+            $pago = self::PAGOS[$x[1]];
+            return ' ';
+        }, $t);
+        $t = trim(preg_replace('/\s+/', ' ', $t), ' ,.');
+        $antes = trim(preg_replace('/ (?:hoy|recien|ahora|ya|hola|oye|se|me|yo) /', ' ', str_replace(' ', '  ', $antes)));
+        if (preg_match("/^(?:$num)?$/", $t)) { // «colombia vendí 2»
+            $t = trim("$t $antes");
+        }
+        $t = preg_replace('/(^| )(\d+) ?x (?=[a-z#])/', '$1$2 ', $t);
+        $t = preg_replace('/(^|,| y )\s*([a-z#][^,]*?) x ?(\d+)(?=\s*(?:,| y |$))/', '$1 $3 $2', $t);
+        $t = trim(preg_replace('/\s+/', ' ', $t));
+        $hay_numero = preg_match("/(?:^| )$num [a-z#]/", $t);
+        if (preg_match('/ (?:ayer|anteayer|antier|semana|semanas|mes|dias)(?= )/', " $t ")) {
+            return $hay_numero && !preg_match('/^\d+ (?:dias|semanas|mes)/', $t) ? ['error' => 'Aquí se anotan las ventas de este momento. Una de otro día se agrega en WooCommerce → Pedidos, con su fecha.'] : null;
+        }
+        if (preg_match('/^-|^\d+[.,]\d|^\d{4}/', $t) || preg_match('/^0+ /', $t)) {
+            return ['error' => 'Las ventas van en unidades enteras, de 1 a 999. ' . self::EJEMPLO];
+        }
+        if (preg_match('/^\S+ ?' . LYB_Cambios::MEDIDAS . '/', $t) && preg_match('/^(?:\d|un |una |medio )/', $t)) {
+            return ['error' => 'Dime cuántas unidades, y el tamaño después. Ejemplo: «vendí 1 café de 1 kg».'];
+        }
+        if (preg_match('/ (?:(?:a|en|por) \$? ?(?:\d{3,}|\d{1,3}[.,]\d{3})|\$ ?\d|\d[\d.,]* ?(?:lucas?|mil|pesos)\b)/', " $t")) {
+            return ['error' => 'La venta se anota con el precio de la tienda. Escríbela sin el precio. ' . self::EJEMPLO];
+        }
+        if (!$hay_numero) {
+            // «vendí un colombia» y «vendí colombia» son una unidad, pero solo si de verdad es un producto.
+            return $t !== '' && LYB_Buscador::buscar($t) ? ['lineas' => [[1, self::nombre($t)]], 'pago' => $pago] : null;
+        }
+        $t = preg_replace("/^.*?(?=(?<![a-z\d])$num [a-z#])/", '', $t, 1);
+        $lineas = [];
+        foreach (preg_split("/(?:,| y | e | mas |\+|;| con )+ ?(?=$num [a-z#])/", $t) as $parte) {
+            if (!preg_match("/^($num) (.+)$/", trim($parte), $m)) {
+                return ['error' => 'No me quedó clara la venta. ' . self::EJEMPLO];
+            }
+            $q = $m[1] === 'un par de' ? 2 : (LYB_Lista::NUMEROS[$m[1]] ?? (int) $m[1]);
+            if ($q < 1) {
+                return ['error' => 'Las ventas van en unidades enteras, de 1 a 999. ' . self::EJEMPLO];
+            }
+            $lineas[] = [$q, self::nombre($m[2])];
+        }
+        return count($lineas) > self::MAXIMO ? ['error' => 'Son muchos productos juntos. Anótala en dos partes.'] : ['lineas' => $lineas, 'pago' => $pago];
+    }
+
+    private static function nombre($n) {
+        return trim(preg_replace('/^(?:(?:unidad(?:es)?|bolsas?|paquetes?|cajas?) (?=de ))?(?:(?:de|del|el|la|los|las) )*/', '', trim($n)), ' ,.');
+    }
+
+    private static function no($motivo) {
+        return LYB_Cambios::decir('No anoté la venta', $motivo);
+    }
+
+    /** Muestra lo que entendió, con el total y el stock que quedará. No anota nada todavía. */
+    public static function proponer($o) {
+        global $wpdb;
+        if (isset($o['error'])) {
+            return self::no($o['error']);
+        }
+        $cantidad = [];
+        foreach ($o['lineas'] as $i => [$q, $nombre]) {
+            $id = preg_match('/^#(\d+)$/', $nombre, $m) ? (int) $m[1] : 0;
+            $p = LYB_Cambios::elegir(['campo' => 'venta', 'nombre' => $nombre], $id);
+            if (is_array($p)) {
+                if (empty($p['opciones'])) {
+                    return self::no($id ? 'Ese producto no existe o no tienes permiso para venderlo.' : "No encontré «{$nombre}» entre tus productos publicados.");
+                }
+                if (preg_match('/ y |,/', $nombre)) {
+                    return self::no('Dime cuántos de cada uno. ' . self::EJEMPLO);
+                }
+                // Cada opción repite la venta completa con ese producto ya elegido.
+                foreach ($p['opciones'] as &$x) {
+                    $l = $o['lineas'];
+                    $l[$i][1] = "#{$x['producto']}";
+                    $x = ['texto' => $x['texto'], 'frase' => 'vendí ' . implode(' y ', array_map(function ($y) { return "$y[0] $y[1]"; }, $l)) . ($o['pago'] ? " con {$o['pago']}" : '')];
+                }
+                unset($x);
+                $p['titulo'] = count($o['lineas']) > 1 && !$id ? "¿Cuál «{$nombre}»?" : $p['titulo'];
+                return $p;
+            }
+            $cantidad[$p->get_id()] = ($cantidad[$p->get_id()] ?? 0) + $q;
+        }
+        $v = self::mirar($cantidad);
+        if (isset($v['error'])) {
+            return self::no($v['error']);
+        }
+        $lineas = $v['lineas'];
+        $lineas[] = 'Total: ' . LYB_Informes::plata($v['total']) . ($o['pago'] ? " · {$o['pago']}" : '') . '.';
+        $detalle = self::guardar($cantidad, $o['pago']);
+        $t = LYB_BD::tabla('cambios');
+        if ($hace = (int) $wpdb->get_var($wpdb->prepare("SELECT hecho FROM $t WHERE campo='venta' AND estado='hecho' AND antes=%s AND hecho > %d ORDER BY hecho DESC LIMIT 1", $detalle, time() - 5 * MINUTE_IN_SECONDS))) {
+            $lineas[] = 'Ojo: ya anotaste una venta igual a las ' . wp_date('H:i', $hace) . '. Confirma solo si es otra.';
+        }
+        $wpdb->insert($t, ['usuario' => get_current_user_id(), 'producto' => 0, 'campo' => 'venta', 'antes' => $detalle, 'despues' => wc_format_decimal($v['total']), 'estado' => 'propuesto', 'creado' => time()]);
+        if (!$wpdb->insert_id) {
+            return new WP_Error('lyb_guardar', 'No pude preparar la venta. Intenta de nuevo.', ['status' => 500]);
+        }
+        return LYB_Cambios::decir('Venta en el local', array_merge($lineas, $v['ojo']), ['confirmar' => (int) $wpdb->insert_id, 'boton' => 'Sí, anotar venta']);
+    }
+
+    private static function guardar($cantidad, $pago) {
+        ksort($cantidad);
+        return implode(',', array_map(function ($id, $q) { return "$id:$q"; }, array_keys($cantidad), $cantidad)) . "|$pago";
+    }
+
+    /** @return array [[producto => cantidad], pago] */
+    private static function abrir($detalle) {
+        [$lista, $pago] = explode('|', $detalle . '|');
+        $cantidad = [];
+        foreach (array_filter(explode(',', $lista)) as $x) {
+            [$id, $q] = array_map('intval', explode(':', $x));
+            $cantidad[$id] = $q;
+        }
+        return [$cantidad, $pago];
+    }
+
+    /** Revisa en la tienda, en este momento, precio y stock de cada producto. */
+    private static function mirar($cantidad) {
+        $lineas = $ojo = $quedan = [];
+        $total = 0.0;
+        foreach ($cantidad as $id => $q) {
+            $p = wc_get_product($id);
+            if (!$p || !in_array($p->get_status(), ['publish', 'private'], true)) {
+                return ['error' => 'Uno de los productos ya no está en la tienda. Escríbela de nuevo.'];
+            }
+            $nombre = LYB_Stock::nombre($p);
+            if ($p->is_type(['variable', 'grouped', 'external'])) {
+                return ['error' => "$nombre no se puede vender así. Elige un producto con precio propio."];
+            }
+            if ($p->get_price() === '') {
+                return ['error' => "$nombre no tiene precio. Ponle uno primero."];
+            }
+            $sub = (float) wc_get_price_including_tax($p, ['qty' => $q]);
+            $total += $sub;
+            $linea = "$q × $nombre · " . LYB_Informes::plata($sub) . '.';
+            if ($p->managing_stock()) {
+                $fuente = $p->get_stock_managed_by_id(); // dos variaciones pueden compartir stock
+                $hay = $quedan[$fuente] ?? (int) $p->get_stock_quantity();
+                $quedan[$fuente] = $hay - $q;
+                if ($hay < $q && !$p->backorders_allowed()) {
+                    return ['error' => ($hay > 0 ? "En la página quedan $hay de $nombre" : "En la página $nombre está agotado") . ". Si de verdad lo vendiste, corrige primero el stock. Ejemplo: «stock de $nombre en {$q}»."];
+                }
+                $linea .= $hay - $q > 0 ? ' Quedarán ' . ($hay - $q) . '.' : ' Quedará agotado.';
+                $apartadas = (int) wc_get_held_stock_quantity($p);
+                if ($apartadas > 0 && $hay - $q < $apartadas) {
+                    $ojo[] = "Ojo: alguien está pagando $apartadas de $nombre en la web y podría no alcanzar.";
+                }
+            }
+            $lineas[] = $linea;
+        }
+        return ['lineas' => $lineas, 'ojo' => $ojo, 'total' => $total];
+    }
+
+    /** @return array [error, líneas para mostrar, id del pedido] */
+    public static function vender($c) {
+        if (!LYB_Caja::candado()) {
+            return ['Hay otra venta guardándose. Intenta de nuevo.', [], 0];
+        }
+        $pedido = null;
+        try {
+            [$cantidad, $pago] = self::abrir($c->antes);
+            wp_cache_flush_runtime(); // otra caja pudo vender mientras esperábamos
+            $v = self::mirar($cantidad);
+            if (isset($v['error'])) {
+                return [$v['error'], [], 0];
+            }
+            if (abs($v['total'] - (float) $c->despues) > 0.001) {
+                return ['Un precio cambió mientras tanto. Escríbela de nuevo para ver el total correcto.', [], 0];
+            }
+            $pedido = wc_create_order(['status' => 'pending', 'created_via' => self::VIA]);
+            if (is_wp_error($pedido)) {
+                return ['No pude guardar la venta. Intenta de nuevo.', [], 0];
+            }
+            foreach ($cantidad as $id => $q) {
+                $pedido->add_product(wc_get_product($id), $q);
+            }
+            $pedido->set_payment_method_title($pago ?: 'Venta en el local');
+            $pedido->calculate_totals();
+            $pedido->set_status('completed', 'Venta en el local anotada por ' . wp_get_current_user()->display_name . '.');
+            $pedido->save();
+            $lineas = ['Total: ' . LYB_Informes::plata($pedido->get_total()) . ($pago ? " · $pago" : '') . '.'];
+            foreach (array_keys($cantidad) as $id) {
+                $p = wc_get_product($id);
+                if ($p->managing_stock()) {
+                    $q = (int) $p->get_stock_quantity();
+                    $lineas[] = LYB_Stock::nombre($p) . ': ' . ($q > 0 ? "quedan $q." : 'quedó agotado en la página.');
+                }
+            }
+            return ['', $lineas, $pedido->get_id()];
+        } catch (\Throwable $e) {
+            wc_get_logger()->error('Venta del local: ' . $e->getMessage(), ['source' => 'lynoiz-bots']);
+            // Si alcanzó a quedar completada, la venta existe y ya descontó: no se borra ni se repite.
+            $hecho = $pedido instanceof WC_Order ? wc_get_order($pedido->get_id()) : null;
+            if ($hecho && $hecho->has_status('completed')) {
+                return ['', ['La venta quedó anotada, pero revisa el stock.'], $hecho->get_id()];
+            }
+            $hecho && $hecho->delete(true);
+            return ['No pude guardar la venta. Intenta de nuevo.', [], 0];
+        } finally {
+            LYB_Caja::soltar();
+        }
+    }
+
+    /** @return string vacío si resultó, o el motivo */
+    public static function anular($c) {
+        $pedido = wc_get_order((int) $c->despues);
+        if (!$pedido || $pedido->get_created_via() !== self::VIA) {
+            return 'No encontré esa venta. Quizás la borraron en WooCommerce.';
+        }
+        if (!$pedido->has_status('completed') || (float) $pedido->get_total_refunded() > 0) {
+            return 'Esa venta ya se cambió en WooCommerce. Revísala allá.';
+        }
+        $pedido->update_status('cancelled', 'Anulada por ' . wp_get_current_user()->display_name . '.');
+        return '';
+    }
+
+    /** «2 × Colombia, 1 × Etiopía», para la lista de lo hecho. */
+    public static function contar($c) {
+        $s = [];
+        foreach (self::abrir($c->antes)[0] as $id => $q) {
+            $p = wc_get_product($id);
+            $s[] = "$q × " . ($p ? LYB_Stock::nombre($p) : 'producto borrado');
+        }
+        return 'Venta en el local: ' . implode(', ', $s);
+    }
+}

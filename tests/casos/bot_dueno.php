@@ -36,7 +36,7 @@ $F = 'Bot dueño: ventas y más vendido';
 $cero(); $a = $prod(999, ['name' => 'Uno']); $b = $prod(999, ['name' => 'Dos', 'regular_price' => 500]);
 $sin = function () { foreach (wc_get_orders(['limit' => -1, 'type' => 'shop_order']) as $o) $o->delete(true); };
 $mes = $hoy->modify('first day of this month'); $h = function ($d) { return $d->getTimestamp(); };
-foreach (['ventas-hoy', 'ventas-ayer', 'ventas-semana', 'ventas-mes', 'ventas-mes-pasado'] as $p) caso($F, "$p sin ventas", function () use ($p, $q, $sin) { $sin(); igual(['Vendiste $0 en 0 pedidos.'], $q($p)['lineas']); });
+foreach (['ventas-hoy', 'ventas-ayer', 'ventas-semana', 'ventas-mes', 'ventas-mes-pasado'] as $p) caso($F, "$p sin ventas", function () use ($p, $q, $sin) { $sin(); $l = $q($p)['lineas']; igual('Vendiste $0 en 0 pedidos.', $l[0]); igual(2, count($l)); cierto(strpos($l[1], 'Contado desde') === 0, $l[1]); });
 foreach (['ventas-hoy' => time() - 1, 'ventas-ayer' => $h($hoy->modify('-12 hours')), 'ventas-semana' => time() - 1, 'ventas-mes' => time() - 1, 'ventas-mes-pasado' => $h($mes->modify('-3 days'))] as $p => $t)
     caso($F, "$p con una venta", function () use ($p, $t, $q, $sin, $en, $a) { $sin(); $en([$a => 2], $t); igual('Vendiste $2.000 en 1 pedido.', $q($p)['lineas'][0]); igual('Uno', $q($p)['filas'][0]['texto']); });
 caso($F, 'justo a medianoche es de hoy, un segundo antes es de ayer', function () use ($q, $sin, $en, $a, $b, $hoy, $h) { $sin(); $en([$a => 1], $h($hoy)); $en([$b => 1], $h($hoy) - 1); igual('Vendiste $1.000 en 1 pedido.', $q('ventas-hoy')['lineas'][0]); igual('Vendiste $500 en 1 pedido.', $q('ventas-ayer')['lineas'][0]); });

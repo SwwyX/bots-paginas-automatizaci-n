@@ -18,3 +18,4 @@
 - Una venta en la web y otra en la caja por la última unidad en el mismo instante. Entre cajas sí se probó.
 - Restaurar en un hosting nuevo y vacío.
 - Muchas compras a la vez (10, 50 y 100). Hay que hacerlo en el hosting definitivo: en el taller el número no serviría como promesa.
+- Las cuentas contra las de una tienda con historia real. Aquí se compararon con pedidos inventados al azar.

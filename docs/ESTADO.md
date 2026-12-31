@@ -27,6 +27,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Bot clientes: dudas y derivación | simulado | 27 de 27 | 0 |
 | Bot clientes: aviso de interesado al dueño | simulado | 19 de 19 | 0 |
 | Bot clientes: más formas de preguntar | simulado | 31 de 31 | 0 |
+| Bot clientes: con faltas y dos preguntas juntas | simulado | 38 de 38 | 0 |
 | Bot dueño: quién puede ver (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Bot dueño: no modifica nada (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Bot dueño: qué falta y qué se acaba (guardado antiguo) | simulado | 16 de 16 | 0 |
@@ -44,14 +45,16 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Cambiar escribiendo: confirmar y deshacer (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Cambiar escribiendo: cuál producto (guardado antiguo) | simulado | 17 de 17 | 0 |
 | Cambiar escribiendo: permisos (guardado antiguo) | simulado | 22 de 22 | 0 |
-| Bot dueño: preguntas escritas (guardado antiguo) | simulado | 27 de 27 | 0 |
+| Bot dueño: preguntas escritas (guardado antiguo) | simulado | 26 de 26 | 0 |
+| Bot dueño: como escribe un dueño apurado (guardado antiguo) | simulado | 45 de 45 | 0 |
 | Actualizar desde la versión anterior (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Cambiar escribiendo: entiende precios | simulado | 36 de 36 | 0 |
 | Cambiar escribiendo: entiende stock | simulado | 25 de 25 | 0 |
 | Cambiar escribiendo: confirmar y deshacer | simulado | 22 de 22 | 0 |
 | Cambiar escribiendo: cuál producto | simulado | 17 de 17 | 0 |
 | Cambiar escribiendo: permisos | simulado | 22 de 22 | 0 |
-| Bot dueño: preguntas escritas | simulado | 27 de 27 | 0 |
+| Bot dueño: preguntas escritas | simulado | 26 de 26 | 0 |
+| Bot dueño: como escribe un dueño apurado | simulado | 45 de 45 | 0 |
 | Actualizar desde la versión anterior | simulado | 16 de 16 | 0 |
 | Carro abandonado: a quién se guarda (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Carro abandonado: cuándo se escribe (guardado antiguo) | simulado | 20 de 20 | 0 |
@@ -67,24 +70,45 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Pedir comentario en Google | simulado | 28 de 28 | 0 |
 | Compra por la web de punta a punta (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Compra por la web de punta a punta | simulado | 16 de 16 | 0 |
+| Cuentas: ventas contra un cálculo aparte (guardado antiguo) | simulado | 20 de 20 | 0 |
+| Cuentas: el Excel suma lo mismo que el informe (guardado antiguo) | simulado | 16 de 16 | 0 |
+| Cuentas: si no cuadra, no da el número (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Cuentas: fechas y cambio de hora (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Cuentas: entiende la pregunta o no responde (guardado antiguo) | simulado | 45 de 45 | 0 |
+| Cuentas: stock contra una lista aparte (guardado antiguo) | simulado | 18 de 18 | 0 |
+| Cuentas: ventas contra un cálculo aparte | simulado | 20 de 20 | 0 |
+| Cuentas: el Excel suma lo mismo que el informe | simulado | 16 de 16 | 0 |
+| Cuentas: si no cuadra, no da el número | simulado | 18 de 18 | 0 |
+| Cuentas: fechas y cambio de hora | simulado | 18 de 18 | 0 |
+| Cuentas: entiende la pregunta o no responde | simulado | 45 de 45 | 0 |
+| Cuentas: stock contra una lista aparte | simulado | 18 de 18 | 0 |
 | Tienda grande: 5.000 productos y 10.000 pedidos | simulado | 28 de 28 | 0 |
 | Descargar pedidos en Excel (guardado antiguo) | simulado | 36 de 36 | 0 |
 | Descargar pedidos en Excel | simulado | 36 de 36 | 0 |
 | Instalación desde cero: express | simulado | 25 de 25 | 0 |
 | Instalación desde cero: pyme | simulado | 30 de 30 | 0 |
-| Instalación desde cero: tienda | simulado | 53 de 53 | 0 |
+| Instalación desde cero: tienda | simulado | 61 de 61 | 0 |
 | Pedido por WhatsApp: la lista (guardado antiguo) | simulado | 27 de 27 | 0 |
 | Pedido por WhatsApp: escrito de una vez (guardado antiguo) | simulado | 18 de 18 | 0 |
 | Lo que más preguntan (guardado antiguo) | simulado | 22 de 22 | 0 |
 | Pedido por WhatsApp: la lista | simulado | 27 de 27 | 0 |
 | Pedido por WhatsApp: escrito de una vez | simulado | 18 de 18 | 0 |
 | Lo que más preguntan | simulado | 22 de 22 | 0 |
+| Bot de caja: entiende la venta (guardado antiguo) | simulado | 71 de 71 | 0 |
+| Bot de caja: anota y descuenta (guardado antiguo) | simulado | 17 de 17 | 0 |
+| Bot de caja: cuál producto (guardado antiguo) | simulado | 22 de 22 | 0 |
+| Bot de caja: avisos, informes y permisos (guardado antiguo) | simulado | 33 de 33 | 0 |
+| Bot de caja: entiende la venta | simulado | 71 de 71 | 0 |
+| Bot de caja: anota y descuenta | simulado | 17 de 17 | 0 |
+| Bot de caja: cuál producto | simulado | 22 de 22 | 0 |
+| Bot de caja: avisos, informes y permisos | simulado | 33 de 33 | 0 |
 | WhatsApp válido | simulado | 16 de 16 | 0 |
 | Ajustes por negocio | simulado | 22 de 22 | 0 |
 | Claves cifradas | simulado | 20 de 20 | 0 |
 | Cola de avisos sin duplicados | simulado | 18 de 18 | 0 |
 | Correo por SMTP (servidor local) | simulado | 17 de 17 | 0 |
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
+| Núcleo: al desactivar no quedan tareas | simulado | 16 de 16 | 0 |
 | Planilla: anota los pedidos (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Planilla: dirección pegada (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Estado del pedido para el cliente (guardado antiguo) | simulado | 29 de 29 | 0 |
@@ -99,7 +123,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Recuperación completa | simulado | 19 de 19 | 0 |
 | Widget en navegador real | simulado | 21 de 21 | 0 |
 
-Total: 1992 de 1992.
+Total: 2698 de 2698.
 
 ## Fallas abiertas
 
@@ -127,3 +151,4 @@ Ninguna.
 - Una venta en la web y otra en la caja por la última unidad en el mismo instante. Entre cajas sí se probó.
 - Restaurar en un hosting nuevo y vacío.
 - Muchas compras a la vez (10, 50 y 100). Hay que hacerlo en el hosting definitivo: en el taller el número no serviría como promesa.
+- Las cuentas contra las de una tienda con historia real. Aquí se compararon con pedidos inventados al azar.

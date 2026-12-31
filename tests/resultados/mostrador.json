@@ -1,0 +1,732 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T01:01:12+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Bot de caja: entiende la venta": [
+            {
+                "caso": "«vendí 5 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 5 cafes colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«VENDÍ 5 COLOMBIA!!»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«bendi 2 colonbia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vndi 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí un colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendimos dos etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se vendieron 3 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se vendió 1 brasil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se llevaron 3 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«un cliente se llevó 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me compraron 2 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me compró 1 etiopía»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venta: 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«anota una venta de 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hoy vendí 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«recién vendí 2 bolsas de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia y 1 etiopía»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia, 1 etiopia y 3 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia huila 250 g y 2 filtros v60»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí una docena de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi un par de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2x colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 x colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí colombia x2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi colombia x2, etiopia x1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia vendí 2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia, quedan 10»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 colombia y 1 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia a una señora»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia en el local»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 2 grano-col»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 brasil santos molido 500 g»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«oye vendí 3 etiopia porfa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia con tarjeta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia y pagó en efectivo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2,5 colombia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 0 colombia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí -2 colombia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 5000 colombia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 kilos de colombia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 250 g de colombia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia a 8.000» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia a $5000» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendi 1 colombia en 5 lucas» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia ayer» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 helicópteros» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia y etiopia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia y 1 helicoptero» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 13 colombia» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 prensa» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 #99999999» no anota y explica",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí hoy» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantos colombia vendí» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué vendí ayer» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí ayer» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de hoy» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué se vende más» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que no se vende» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí el mes pasado» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vendi esta semana» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lo más vendido» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cómo van las ventas» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto se vendió en 7 días» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«borra la venta de 2 colombia» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«anula la venta de 1 etiopia» sigue siendo pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a 12.000» sigue siendo cambio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 10 colombia» sigue siendo cambio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock del colombia en 5» sigue siendo cambio",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot de caja: anota y descuenta": [
+            {
+                "caso": "proponer no descuenta ni crea pedido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "confirmar descuenta y deja la venta completa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vender todo deja agotado en la página, y lo avisa al dueño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto que no cuenta unidades",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "confirmar dos veces anota una",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "venta repetida: avisa, y si es otra la anota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una venta web entre medio: vuelve a revisar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "precio cambiado entre medio: no anota",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "usa el precio de oferta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "propuesta vencida o de otra persona",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "anular devuelve las unidades, una sola vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no anula lo que ya se devolvió en WooCommerce",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no anula de nuevo lo que ya se canceló en WooCommerce",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no anula un pedido borrado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si la base falla, no queda media venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con impuestos incluidos el total es el mismo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "alguien está pagando la última en la web: avisa",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot de caja: cuál producto": [
+            {
+                "caso": "si hay varios, pregunta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "elegir uno sigue con la misma venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "en una venta de varios, conserva los demás",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos dudas en la misma venta: pregunta una a la vez",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 blend de 1 kg» elige el tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 blend 250 g» elige el tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "vender un tamaño descuenta ese tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "tamaños que comparten stock no pasan del total",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto en draft no se vende",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto en trash no se vende",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto sin precio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "producto borrado entre medio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "quince productos caben, dieciséis no",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 0 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 1 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 2 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 3 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 4 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 5 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 6 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 7 no rompe",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "texto raro 8 no rompe",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot de caja: avisos, informes y permisos": [
+            {
+                "caso": "no manda «pedido nuevo» ni correos de WooCommerce",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un pedido web sí manda el correo de WooCommerce",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si el dueño lo pide, avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "avisa cuando queda poco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas de hoy la suma y la separa de la web",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una venta anulada no suma",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuenta en lo más vendido",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no queda como pedido por atender",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "queda en la lista y se anula desde ahí",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "el pedido dice quién la anotó",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no cuenta como carro ni pide comentario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "permiso: administrator",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "permiso: shop_manager",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "permiso: editor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "permiso: customer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "permiso: subscriber",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "permiso: sin sesión",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 8",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 9",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 11",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 12",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 13",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 14",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 15",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuatro ventas a la vez por las últimas 2 unidades, vuelta 16",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

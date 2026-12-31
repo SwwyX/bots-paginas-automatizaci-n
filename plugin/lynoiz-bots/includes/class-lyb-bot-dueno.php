@@ -60,6 +60,10 @@ class LYB_Bot_Dueno {
         return apply_filters('lyb_preguntas_dueno', $p);
     }
 
+    public static function es_boton($n) {
+        return in_array(trim($n), array_map(['LYB_Buscador', 'normal'], self::preguntas()), true);
+    }
+
     /** Qué pregunta de los botones corresponde a lo que escribió. @return string|null */
     public static function que_pregunta($texto) {
         $n = ' ' . LYB_Buscador::normal($texto) . ' ';
@@ -69,11 +73,10 @@ class LYB_Bot_Dueno {
                 return (string) $k;
             }
         }
-        $vendi = '(?:ventas?|vend\w*|gan[eo]\w*|ingres\w*|factur\w*|entro|llevo|voy)';
         foreach ([
             'sin-venta' => 'no se (?:vend|mueve)|sin ventas?|no (?:he )?vend\w+ nada de|pegad[oa]s|menos vendid',
             'dias' => 'cuantos dias|para cuant|cuanto (?:me )?(?:dura|alcanza)|me alcanza',
-            'por-atender' => 'por (?:atender|preparar|despachar|enviar|entregar)|pedidos? pendientes?|pedidos? nuev|que pedidos|tengo pedidos|hay pedidos|pendientes',
+            'por-atender' => 'por (?:atender|preparar|despachar|enviar|entregar)|pedidos? pendientes?|pedidos? (?:de |para )?hoy|pedidos $|pedidos? nuev|que pedidos|tengo pedidos|hay pedidos|pendientes',
             'interesados' => 'interesad|contactar|quien quiere|dejaron sus datos|clientes nuevos',
             'poco' => 'acab|qued\w* poco|poco stock|por agotar|bajo stock|stock bajo|se me esta',
             'falta' => 'falta|agotad|sin stock|se agoto|reponer|comprar|no queda|no hay',
@@ -82,13 +85,6 @@ class LYB_Bot_Dueno {
             'carros' => 'carros?|carritos?|abandon',
             'cambios' => 'cambios|deshacer|que cambie|historial',
             'respaldo' => 'respald|copia|backup',
-            'vendido-7' => '(?:mas vendid|se vende mas|vendo mas|top|estrella|mejor).*(?:semana|7 dias)',
-            'vendido-30' => 'mas vendid|se vende mas|vendo mas|top |estrella|mejor producto',
-            'ventas-mes-pasado' => "$vendi.*mes (?:pasado|anterior)|mes (?:pasado|anterior).*$vendi",
-            'ventas-ayer' => 'ayer',
-            'ventas-semana' => "$vendi.*semana|semana.*$vendi",
-            'ventas-mes' => "$vendi.* mes |mes.*$vendi",
-            'ventas-hoy' => "$vendi",
         ] as $k => $patron) {
             if (isset($hay[$k]) && preg_match("/ (?:$patron)/", $n)) {
                 return $k;
@@ -121,7 +117,11 @@ class LYB_Bot_Dueno {
                     : ($q === 'falta' ? "$n sin stock." : "$n por acabarse.");
                 return $r;
             case 'dias':
-                foreach (array_slice(LYB_Informes::dias_que_quedan(), 0, 20) as $p) {
+                $dias = LYB_Informes::dias_que_quedan();
+                if ($dias === null) {
+                    return LYB_Preguntas::no_cuadra();
+                }
+                foreach (array_slice($dias, 0, 20) as $p) {
                     $r['filas'][] = self::fila($p['nombre'], ($p['dias'] < 1 ? 'Menos de 1 día' : 'Cerca de ' . $p['dias'] . ($p['dias'] === 1 ? ' día' : ' días')) . " · quedan {$p['quedan']}", self::editar($p['id']));
                 }
                 $r['lineas'][] = $r['filas'] ? 'Según lo que vendiste en los últimos 30 días. Es una cuenta, no una predicción.' : 'Aún no hay ventas suficientes de productos con stock contado.';
@@ -140,15 +140,12 @@ class LYB_Bot_Dueno {
                 return $r;
             case 'vendido-7':
             case 'vendido-30':
-                $dias = $q === 'vendido-7' ? 7 : 30;
-                $v = LYB_Informes::ventas($hoy->modify('-' . ($dias - 1) . ' days')->getTimestamp(), time() + 1);
-                foreach (array_slice($v['productos'], 0, 10, true) as $id => $p) {
-                    $r['filas'][] = self::fila($p['nombre'], "{$p['cantidad']} vendidos · " . LYB_Informes::plata($p['total']), is_int($id) ? self::editar($id) : '');
-                }
-                $r['lineas'][] = $v['productos'] ? "Contando hoy y los " . ($dias - 1) . ' días anteriores.' : "No hubo ventas en los últimos $dias días.";
-                return $r;
+                return self::mas_vendido($r, $hoy->modify('-' . ($q === 'vendido-7' ? 6 : 29) . ' days')->setTime(0, 0), new DateTimeImmutable('now', wp_timezone()));
             case 'sin-venta':
-                $v = LYB_Informes::ventas($hoy->modify('-29 days')->getTimestamp(), time() + 1);
+                $v = LYB_Informes::ventas($hoy->modify('-29 days')->setTime(0, 0)->getTimestamp(), time() + 1);
+                if (!$v['cuadra']) {
+                    return LYB_Preguntas::no_cuadra();
+                }
                 $vendidos = [];
                 foreach (array_keys($v['productos']) as $id) {
                     $vendidos[] = is_int($id) ? (wp_get_post_parent_id($id) ?: $id) : 0;
@@ -161,37 +158,61 @@ class LYB_Bot_Dueno {
                 $r['lineas'][] = $quietos ? 'Con stock, publicados hace más de 30 días y sin ventas en ese tiempo.' : 'Todo lo publicado hace más de 30 días tuvo ventas o está agotado.';
                 return $r;
         }
-        return self::ventas($q, $hoy, $r);
+        return self::ventas($q, new DateTimeImmutable('now', wp_timezone()), $r);
     }
 
-    private static function ventas($q, $hoy, $r) {
-        $ahora = new DateTimeImmutable('now', wp_timezone());
-        $lunes = $hoy->modify('-' . ($hoy->format('N') - 1) . ' days');
-        $mes = $hoy->modify('first day of this month');
-        // Cada período se compara con un tramo anterior de igual avance, para no comparar medio mes con un mes entero.
-        $avance = function ($desde, $salto) use ($ahora) {
-            return min($ahora->modify($salto), $desde);
-        };
-        $periodos = [
-            'ventas-hoy' => [$hoy, $ahora, $hoy->modify('-1 day'), $avance($hoy, '-1 day'), 'ayer a esta hora'],
-            'ventas-ayer' => [$hoy->modify('-1 day'), $hoy, $hoy->modify('-2 days'), $hoy->modify('-1 day'), 'el día anterior'],
-            'ventas-semana' => [$lunes, $ahora, $lunes->modify('-7 days'), $avance($lunes, '-7 days'), 'la semana pasada a esta altura'],
-            'ventas-mes' => [$mes, $ahora, $mes->modify('-1 month'), $avance($mes, '-1 month'), 'el mes pasado a esta altura'],
-            'ventas-mes-pasado' => [$mes->modify('-1 month'), $mes, $mes->modify('-2 months'), $mes->modify('-1 month'), 'el mes anterior a ese'],
-        ];
-        [$desde, $hasta, $a_desde, $a_hasta, $contra] = $periodos[$q];
+    /** De cuándo a cuándo se contó y qué incluye, para que se pueda revisar. */
+    public static function cuenta($desde, $hasta, $total = true) {
+        $justo = $hasta->format('H:i:s') === '00:00:00';
+        $fin = $justo ? $hasta->modify('-1 second') : $hasta;
+        return 'Contado desde el ' . $desde->format('d/m/Y H:i') . ' hasta el ' . $fin->format('d/m/Y H:i') . ', por fecha del pedido. '
+            . ($total ? 'Incluye envío e impuestos, y ya descuenta las devoluciones.' : 'Incluye impuestos, sin envío, y ya descuenta las devoluciones.')
+            . (get_option('timezone_string') ? '' : ' Ojo: falta elegir la ciudad en Ajustes → Generales → Zona horaria, y el día puede cortarse a otra hora.');
+    }
+
+    /** Lo que quedó fuera de la cuenta. */
+    public static function ojos($v) {
+        $s = [];
+        if ($v['por_pagar']) {
+            $s[] = "Además hay {$v['por_pagar']} esperando pago, que no están sumados.";
+        }
+        if ($v['otra_moneda']) {
+            $s[] = "Hay {$v['otra_moneda']} en otra moneda, que no están sumados.";
+        }
+        if ($v['sin_detalle'] > 0) {
+            $s[] = 'Hay devoluciones por ' . LYB_Informes::plata($v['sin_detalle']) . ' sin producto indicado: están en el total de ventas, pero no en cada producto.';
+        }
+        return $s;
+    }
+
+    public static function mas_vendido($r, $desde, $hasta) {
+        $v = LYB_Informes::ventas($desde->getTimestamp(), $hasta->getTimestamp() + ($hasta->format('H:i:s') === '00:00:00' ? 0 : 1));
+        if (!$v['cuadra']) {
+            return LYB_Preguntas::no_cuadra();
+        }
+        foreach (array_slice($v['productos'], 0, 10, true) as $id => $p) {
+            $r['filas'][] = self::fila($p['nombre'], "{$p['cantidad']} vendidos · " . LYB_Informes::plata($p['total']), is_int($id) ? self::editar($id) : '');
+        }
+        $r['lineas'][] = $v['productos'] ? self::cuenta($desde, $hasta, false) : 'No hubo ventas en ese tiempo.';
+        $r['lineas'] = array_merge($r['lineas'], self::ojos($v));
+        return $r;
+    }
+
+    public static function ventas($q, $ahora, $r, $rango = null, $canales = false) {
+        [$desde, $hasta, $a_desde, $a_hasta, $contra] = $q ? LYB_Preguntas::tramo($q, $ahora) : [$rango[0], $rango[1], null, null, ''];
         $v = LYB_Informes::ventas($desde->getTimestamp(), $hasta->getTimestamp() + ($hasta == $ahora ? 1 : 0));
-        $a = LYB_Informes::ventas($a_desde->getTimestamp(), $a_hasta->getTimestamp());
+        $a = $q ? LYB_Informes::ventas($a_desde->getTimestamp(), $a_hasta->getTimestamp()) : ['total' => 0, 'cuadra' => true];
+        if (!$v['cuadra'] || !$a['cuadra']) {
+            return LYB_Preguntas::no_cuadra();
+        }
         $r['lineas'][] = 'Vendiste ' . LYB_Informes::plata($v['total']) . ' en ' . $v['pedidos'] . ($v['pedidos'] === 1 ? ' pedido.' : ' pedidos.');
         if ($v['pedidos']) {
             $r['lineas'][] = 'Promedio por pedido: ' . LYB_Informes::plata($v['total'] / $v['pedidos']) . '.';
         }
-        if ($canal = LYB_Informes::por_canal($v)) {
+        if ($canal = LYB_Informes::por_canal($v, $canales)) {
             $r['lineas'][] = $canal;
         }
-        if ($v['por_pagar']) {
-            $r['lineas'][] = "Además hay {$v['por_pagar']} esperando pago, que no están sumados.";
-        }
+        $r['lineas'] = array_merge($r['lineas'], self::ojos($v));
         if ($a['total'] > 0) {
             $cambio = (int) round(($v['total'] - $a['total']) / $a['total'] * 100);
             $r['lineas'][] = $cambio === 0 ? "Igual que $contra." : abs($cambio) . '% ' . ($cambio > 0 ? 'más' : 'menos') . " que $contra (" . LYB_Informes::plata($a['total']) . ').';
@@ -199,6 +220,7 @@ class LYB_Bot_Dueno {
         foreach (array_slice($v['productos'], 0, 5) as $p) {
             $r['filas'][] = self::fila($p['nombre'], "{$p['cantidad']} · " . LYB_Informes::plata($p['total']), '');
         }
+        $r['lineas'][] = self::cuenta($desde, $hasta);
         return $r;
     }
 
@@ -213,10 +235,10 @@ class LYB_Bot_Dueno {
     public static function caja() {
         $a = LYB_Ajustes::todo();
         $tienda = class_exists('WooCommerce');
-        $aviso = $tienda ? 'Escribe o elige una pregunta. Antes de cambiar algo, siempre te pido confirmar.' : (self::preguntas() ? 'Elige una pregunta.' : 'Todavía no hay informes para este sitio.');
+        $aviso = $tienda ? 'Escribe «vendí 2 filtros» para anotar una venta del local, cambia un precio o elige una pregunta. Siempre te pido confirmar.' : (self::preguntas() ? 'Elige una pregunta.' : 'Todavía no hay informes para este sitio.');
         echo '<div class="lyb-dueno" style="--lyb:' . esc_attr($a['color']) . ';--lyb-t:' . esc_attr($a['color_texto']) . '">';
         if ($tienda) {
-            echo '<form class="lyb-escribir"><label>Pregunta o cambia algo<input type="text" maxlength="300" autocomplete="off" placeholder="Ej: sube el café Colombia a 6.490"></label><button>Enviar</button></form>';
+            echo '<form class="lyb-escribir"><label>Anota una venta, cambia algo o pregunta<input type="text" maxlength="300" autocomplete="off" placeholder="Ej: vendí 2 filtros"></label><button>Enviar</button></form>';
         }
         // La respuesta va arriba de los botones: en el teléfono, abajo no se vería.
         echo '<div class="lyb-resp" aria-live="polite"><p>' . esc_html($aviso) . '</p></div><div class="lyb-botones">';

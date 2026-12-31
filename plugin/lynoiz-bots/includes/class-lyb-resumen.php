@@ -39,6 +39,9 @@ class LYB_Resumen {
             return 0;
         }
         $v = LYB_Informes::ventas($desde->getTimestamp(), $hasta->getTimestamp());
+        if (!$v['cuadra'] && $ahora->getTimestamp() - $hasta->getTimestamp() < 6 * HOUR_IN_SECONDS) {
+            return 0; // se intenta de nuevo en la próxima pasada, antes que mandar un número dudoso
+        }
         $n = self::poner($evento, $cada, $desde, $hasta, $v);
         update_option('lyb_ultimo_resumen', $evento, false);
         return $n;
@@ -47,14 +50,16 @@ class LYB_Resumen {
     private static function poner($evento, $cada, $desde, $hasta, $v) {
         $total = LYB_Informes::plata($v['total']);
         $titulo = ($cada === 'semanal' ? 'Resumen de la semana' : 'Resumen del día') . ": $total";
+        if (!$v['cuadra']) {
+            $titulo = 'Resumen de ventas: no pude confirmar los números';
+            return LYB_Avisos::dueno('resumen', $evento, $titulo, '<h2>' . esc_html($titulo) . '</h2><p>Lo conté de dos maneras y no dio lo mismo, así que prefiero no mostrarte un total. Revisa el informe de WooCommerce y avísale a quien mantiene tu página.</p>', $titulo . "\nRevisa el informe de WooCommerce y avísale a quien mantiene tu página.");
+        }
         $lineas = ['Del ' . $desde->format('d/m H:i') . ' al ' . $hasta->format('d/m H:i')];
         $lineas[] = $v['pedidos'] ? "Pedidos: {$v['pedidos']}. Promedio por pedido: " . LYB_Informes::plata($v['total'] / $v['pedidos']) : 'No hubo ventas en este período.';
         if ($canal = LYB_Informes::por_canal($v)) {
             $lineas[] = $canal;
         }
-        if ($v['por_pagar']) {
-            $lineas[] = "Pedidos esperando confirmación de pago: {$v['por_pagar']}";
-        }
+        $lineas = array_merge($lineas, LYB_Bot_Dueno::ojos($v));
         $listas = [];
         foreach (array_slice($v['productos'], 0, 5) as $p) {
             $listas['Lo más vendido'][] = "{$p['cantidad']} × {$p['nombre']}";

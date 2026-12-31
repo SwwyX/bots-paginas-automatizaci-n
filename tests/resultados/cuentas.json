@@ -1,0 +1,696 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T01:02:03+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Cuentas: ventas contra un cálculo aparte": [
+            {
+                "caso": "pedidos al azar n.º 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 8",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 9",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 11",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 12",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 13",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 14",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 15",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 16",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 17",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 18",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 19",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 20",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cuentas: el Excel suma lo mismo que el informe": [
+            {
+                "caso": "pedidos al azar n.º 21",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 22",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 23",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 24",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 25",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 26",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 27",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 28",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 29",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 31",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 32",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 33",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 34",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 35",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedidos al azar n.º 36",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cuentas: si no cuadra, no da el número": [
+            {
+                "caso": "«ventas de hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí esta semana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del mes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«últimos 7 días de ventas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantos zafiro vendí hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lo más vendido de hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto gané hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock del zafiro»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botón ventas-hoy",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botón ventas-semana",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botón ventas-mes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botón vendido-7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botón vendido-30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botón sin-venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "botón dias",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "resumen diario, 1 h después del corte",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "resumen diario, 7 h después del corte",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin la falla vuelve a responder",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cuentas: fechas y cambio de hora": [
+            {
+                "caso": "ventas-ayer escrito el 2026-09-06 12:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-semana escrito el 2026-09-06 12:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-ayer escrito el 2026-09-07 09:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes escrito el 2026-09-06 12:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-ayer escrito el 2026-04-05 12:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-hoy escrito el 2026-04-05 12:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-ayer escrito el 2026-04-06 08:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-ayer escrito el 2026-01-01 08:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes-pasado escrito el 2026-01-15 08:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes-pasado escrito el 2026-03-31 08:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-mes-pasado escrito el 2028-03-01 08:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas-semana escrito el 2026-03-02 00:30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mes pasado «a esta altura», el 2026-03-31 18:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mes pasado «a esta altura», el 2026-05-31 18:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mes pasado «a esta altura», el 2026-05-15 18:00",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "mes pasado «a esta altura», el 2026-01-10 07:30",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sin ciudad lo advierte junto al número",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con ciudad no molesta",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cuentas: entiende la pregunta o no responde": [
+            {
+                "caso": "«ventas del 3 al 10 de febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí entre el 1 y el 5 de marzo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del 14 de febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de diciembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de marzo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del 11 de marzo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de enero de 2024»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de setiembre»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del 2025»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto he vendido este año»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del año pasado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto vendi la semana pasada»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí antes de ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del lunes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del martes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas del martes pasado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pedidos de ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto gané ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lo más vendido de febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«lo más vendido ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí en la página hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«como voy hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendí en la noche»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendí hoy hasta las 3»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendí el fin de semana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas de ayer y hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas de enero y febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendí ayer a crédito»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas del 31 de febrero»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «vendí más que ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendió Pedro hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas de hoy sin iva»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas del primer trimestre 2025»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuántos zafiros azules vendí ayer»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendí hoy en Santiago»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas de los últimos 900 días»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendí ayer con descuento»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas de los últimos 3 meses del 2025»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas promedio de este mes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «lo más vendido en la noche»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas del mes y de la semana»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «cuánto vendí hace 2 semanas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no adivina «ventas del 5»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ganancia: aclara que es venta",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dice qué tramo contó",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Cuentas: stock contra una lista aparte": [
+            {
+                "caso": "movimientos al azar n.º 1",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 3",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 4",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 6",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 7",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 8",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 9",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 10",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 11",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 12",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 13",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 14",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 15",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 16",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 17",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "movimientos al azar n.º 18",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

@@ -85,7 +85,7 @@ class LYB_Exportar {
         }
         return [(string) $p->get_order_number(), $p->get_date_created(), wc_get_order_status_name($p->get_status()), $t($p->get_formatted_billing_full_name()), $t($p->get_billing_email()), $t($p->get_billing_phone()),
             implode(', ', $items), (float) $p->get_total(), (float) $p->get_total_refunded(), $t($p->get_payment_method_title()), $t($p->get_shipping_method()),
-            $t($p->get_formatted_shipping_address() ?: $p->get_formatted_billing_address()), $t($p->get_customer_note()), LYB_Pedidos::de_caja($p) ? 'Caja' : 'Web'];
+            $t($p->get_formatted_shipping_address() ?: $p->get_formatted_billing_address()), $t($p->get_customer_note()), LYB_Pedidos::de_caja($p) ? 'Local' : 'Web'];
     }
 
     /** Todo texto va marcado como texto (inlineStr): Excel nunca lo ejecuta como fórmula. */

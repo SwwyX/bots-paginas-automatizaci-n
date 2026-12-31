@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /** Cuenta de qué preguntan los visitantes. Solo guarda el tema y el día: ni la frase ni quién la escribió. */
 class LYB_Temas {
     const NOMBRES = ['pago' => 'Medios de pago', 'horario' => 'Horario', 'direccion' => 'Dirección', 'envio' => 'Envío o retiro', 'persona' => 'Hablar con una persona', 'pedido' => 'Estado de su pedido',
-        'caso' => 'Reclamos, cambios y devoluciones', 'catalogo' => 'Qué productos tienen', 'boleta' => 'Boleta o factura', 'ofertas' => 'Ofertas', 'comprar' => 'Comprar o contratar', 'sin-producto' => 'Un producto que no encontré', 'sin-respuesta' => 'Algo que no supe responder'];
+        'caso' => 'Reclamos, cambios y devoluciones', 'catalogo' => 'Qué productos tienen', 'boleta' => 'Boleta o factura', 'mayor' => 'Compras por mayor', 'ofertas' => 'Ofertas', 'comprar' => 'Comprar o contratar', 'sin-producto' => 'Un producto que no encontré', 'sin-respuesta' => 'Algo que no supe responder'];
     private static $temas = [];
 
     public static function iniciar() {
@@ -37,6 +37,11 @@ class LYB_Temas {
 
     public static function es($tema) {
         self::$temas[mb_substr((string) $tema, 0, 150)] = true;
+    }
+
+    /** @return string[] temas de la última respuesta */
+    public static function vistos() {
+        return array_map('strval', array_keys(self::$temas));
     }
 
     /** Lo que se detectó en la última respuesta pasa a la cuenta. */

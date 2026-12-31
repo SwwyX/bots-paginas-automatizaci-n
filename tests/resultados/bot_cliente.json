@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T00:19:51+00:00",
+    "fecha": "2026-12-31T01:00:38+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -733,6 +733,198 @@
             },
             {
                 "caso": "lo más vendido, con ventas reales",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Bot clientes: con faltas y dos preguntas juntas": [
+            {
+                "caso": "«ola tenes cafe colonbia y cuanto bale»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto bale el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«kiero saber si asen embios a rancagua»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«q orario tienen»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«a q ora sierran»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dnd estan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«resiben targeta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«aseptan transferensia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me lo pueden traer a la casa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen reparto a domicilio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto cuesta el colombia y hacen envios?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«a que hora abren y donde estan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen etiopia? y como puedo pagar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia y a que hora cierran»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«Hola! tienen filtros? donde estan? aceptan debito?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola, cuanto cuesta el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto el colombia, y el etiopia? donde estan»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«horario, direccion»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«venden al por mayor»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen descuento por cantidad»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«soy alergico al mani, puedo tomar el colombia?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el blend tiene gluten»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«eres un robot?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«con quien hablo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ok»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ya po»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«jajaja»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ayuda»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuanto»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«precio xfa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que trae el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia es molido o en grano»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "por WhatsApp llega la pregunta entera",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un reclamo con otra pregunta va al equipo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "una crisis nunca se mezcla con ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos productos siguen como opciones",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "cuenta los dos temas",
                 "ok": true,
                 "error": ""
             }

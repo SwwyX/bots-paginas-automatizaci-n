@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T00:19:32+00:00",
+    "fecha": "2026-12-31T00:59:57+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": null,
@@ -563,6 +563,88 @@
             },
             {
                 "caso": "si Telegram falla, el correo igual sale",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Núcleo: al desactivar no quedan tareas": [
+            {
+                "caso": "con 1 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 2 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 3 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 4 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 5 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 6 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 7 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 8 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 9 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 10 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 11 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 12 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 13 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 14 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 15 tareas de una vez pendientes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con 16 tareas de una vez pendientes",
                 "ok": true,
                 "error": ""
             }

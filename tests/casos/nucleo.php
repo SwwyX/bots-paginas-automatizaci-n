@@ -135,3 +135,7 @@ caso($T, 'sin clave configurada', function () { $a = get_option('lyb_ajustes'); 
 caso($T, 'por la cola llega a correo y Telegram', function () use ($ok, &$resp) { vaciar_avisos(); $resp = $ok; igual(2, LYB_Avisos::dueno('prueba', 'tg', 'a', 'b', 'c')); igual(['correo', 'telegram'], array_column(avisos(), 'canal')); });
 caso($T, 'si Telegram falla, el correo igual sale', function () use ($err, &$resp) { vaciar_avisos(); $resp = $err(500, ''); add_filter('pre_wp_mail', '__return_true'); LYB_Avisos::dueno('prueba', 'tg2', 'a', 'b', 'c'); LYB_Avisos::procesar(); remove_filter('pre_wp_mail', '__return_true'); igual(['enviado', 'espera'], array_column(avisos(), 'estado')); });
 vaciar_avisos(); delete_option('lyb_ajustes');
+
+$F = 'Núcleo: al desactivar no quedan tareas';
+$tareas = function () { $n = 0; foreach (_get_cron_array() ?: [] as $x) foreach ($x as $g => $v) $n += strpos($g, 'lyb') === 0 ? count($v) : 0; return $n; };
+foreach (range(1, 16) as $i) caso($F, "con $i tareas de una vez pendientes", function () use ($i, $tareas) { for ($k = 0; $k < $i; $k++) wp_schedule_single_event(time() + $k * 700, 'lyb_cola', [['ya', 'inicio'][$k % 2], $k]); wp_schedule_event(time(), 'hourly', 'lyb_cada_hora'); cierto($tareas() > $i, 'no se programaron'); LYB_BD::desactivar(); igual(0, $tareas()); });

@@ -59,3 +59,18 @@ clientes|class-lyb-clientes.php|(float) $p->get_total_refunded() <= 0 && |
 clientes|class-lyb-clientes.php|hash_equals(self::firma($correo), $f)|true
 bot_cliente|class-lyb-bot-cliente.php|return $p && $p->is_in_stock(); });|return (bool) $p; });
 cambios|class-lyb-cambios.php|(int) $c->usuario !== get_current_user_id()|false
+mostrador|class-lyb-mostrador.php|abs($v['total'] - (float) $c->despues) > 0.001|false
+mostrador|class-lyb-mostrador.php|if (!$pedido->has_status('completed')|if (false
+mostrador|class-lyb-mostrador.php|$hay = $quedan[$fuente] ?? (int)|$hay = 999 + (int)
+mostrador|class-lyb-mostrador.php|"woocommerce_email_enabled_$correo"|"nada_$correo"
+cambios|class-lyb-cambios.php|if ($pregunta && !preg_match|if (false && !preg_match
+cuentas|class-lyb-preguntas.php|if ($d > $hoy && !$ano)|if (false)
+bot_cliente|class-lyb-bot-cliente.php|if (count($partes) < 2 |if (true 
+bot_cliente|class-lyb-bot-cliente.php|$n = self::arreglar(' ' . LYB_Buscador::normal($mensaje) . ' ');|$n = ' ' . LYB_Buscador::normal($mensaje) . ' ';
+bot_cliente|class-lyb-bot-cliente.php|if (count($clases) < 2)|if (false)
+cuentas|class-lyb-informes.php|$n === $r['pedidos'] && abs|true || abs
+cuentas|class-lyb-informes.php|$s += (float) $p->get_tax_refunded_for_item|$s += 0 * $p->get_tax_refunded_for_item
+cuentas|class-lyb-informes.php|if ($p->get_currency() !== $moneda)|if (false)
+cuentas|class-lyb-preguntas.php|($salto ? $d->modify($salto) : $d)->setTime(0, 0)|($salto ? $d->modify($salto) : $d->setTime(0, 0))
+cuentas|class-lyb-preguntas.php|if (count($periodos) > 1)|if (false)
+cuentas|class-lyb-informes.php|($hasta - 1)|$hasta

@@ -13,15 +13,26 @@ class LYB_Caja {
      */
     public static function de_a_una($r, $servidor, $pide) {
         if ($r === null && !in_array($pide->get_method(), ['GET', 'HEAD', 'OPTIONS'], true) && preg_match('#^/wcpos/v\d+/(orders|push|payments|checkout)#', $pide->get_route()) && self::con_tope()) {
-            global $wpdb;
-            $candado = 'lyb_caja_' . substr(md5(DB_NAME . $wpdb->prefix), 0, 12);
-            if ($wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', $candado))) {
-                add_action('shutdown', function () use ($wpdb, $candado) {
-                    $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $candado));
-                }, 0);
+            if (self::candado()) {
+                add_action('shutdown', [__CLASS__, 'soltar'], 0);
             }
         }
         return $r;
+    }
+
+    private static function llave() {
+        global $wpdb;
+        return 'lyb_caja_' . substr(md5(DB_NAME . $wpdb->prefix), 0, 12);
+    }
+
+    public static function candado() {
+        global $wpdb;
+        return (bool) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 10)', self::llave()));
+    }
+
+    public static function soltar() {
+        global $wpdb;
+        $wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', self::llave()));
     }
 
     private static function ajustes() {

@@ -1,6 +1,6 @@
 {
  "tipo": "simulado",
- "fecha": "2026-12-31T00:17:44.542238+00:00",
+ "fecha": "2026-12-31T01:01:48.382844+00:00",
  "funciones": {
   "Instalación desde cero: express": [
    {
@@ -504,6 +504,46 @@
    },
    {
     "caso": "bot del dueño: Pedidos por atender",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "caja: «vendí 2 colombia» no anota nada hasta decir que sí",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "caja: al anotar baja el stock en la página",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "caja: vender lo último lo deja agotado y llega el aviso",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "caja: no vende lo que no hay",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "caja: queda en las ventas del día, separada de la web",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "caja: anular devuelve las unidades",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "caja: en un teléfono se lee completa",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "cliente: dos preguntas en un mensaje",
     "ok": true,
     "error": ""
    },
