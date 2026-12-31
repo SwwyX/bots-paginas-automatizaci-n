@@ -143,10 +143,12 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Descargar pedidos en Excel | simulado | 37 de 37 | 0 |
 | Ganancia: la cuenta (guardado antiguo) | simulado | 13 de 13 | 0 |
 | Ganancia: anotar costos (guardado antiguo) | simulado | 18 de 18 | 0 |
-| Aspecto del panel (guardado antiguo) | simulado | 5 de 5 | 0 |
+| Aspecto del panel (guardado antiguo) | simulado | 2 de 2 | 0 |
+| Tablero (guardado antiguo) | simulado | 3 de 3 | 0 |
 | Ganancia: la cuenta | simulado | 13 de 13 | 0 |
 | Ganancia: anotar costos | simulado | 18 de 18 | 0 |
-| Aspecto del panel | simulado | 5 de 5 | 0 |
+| Aspecto del panel | simulado | 2 de 2 | 0 |
+| Tablero | simulado | 3 de 3 | 0 |
 | Hosting real: instalar, configurar y actualizar sin perder ajustes | hosting real, una pasada | 3 de 3 | 0 |
 | Hosting real: bot de clientes | hosting real, una pasada | 24 de 24 | 0 |
 | Hosting real: bot del dueño | hosting real, una pasada | 18 de 18 | 0 |
@@ -207,8 +209,8 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Correo por SMTP (servidor local) | simulado | 18 de 18 | 0 |
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
 | Núcleo: al desactivar no quedan tareas | simulado | 16 de 16 | 0 |
-| Panel del dueño en navegador real (guardado antiguo) | simulado | 49 de 49 | 0 |
-| Panel del dueño en navegador real | simulado | 49 de 49 | 0 |
+| Panel del dueño en navegador real (guardado antiguo) | simulado | 55 de 55 | 0 |
+| Panel del dueño en navegador real | simulado | 55 de 55 | 0 |
 | Planilla: anota los pedidos (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Planilla: dirección pegada (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Estado del pedido para el cliente (guardado antiguo) | simulado | 29 de 29 | 0 |
@@ -258,7 +260,7 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Widget en navegador real (guardado antiguo) | simulado | 35 de 35 | 0 |
 | Widget en navegador real | simulado | 35 de 35 | 0 |
 
-Total sin repetir: 3184 pruebas distintas. Además, 2874 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
+Total sin repetir: 3190 pruebas distintas. Además, 2880 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
 
 ## Fallas abiertas
 
