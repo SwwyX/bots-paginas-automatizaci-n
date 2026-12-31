@@ -93,3 +93,16 @@ caso($F, 'sin servicios agendables no rompe', function () use ($cero) { $cero(['
 caso($F, 'horario mal escrito conserva el anterior', function () use ($cero, $conf) { $cero(); igual($conf['agenda_horas'], LYB_Ajustes::limpiar(['agenda_horas' => 'cuando pueda'])['agenda_horas']); });
 caso($F, 'panel lista y el correo dice la hora local', function () use ($cero, $res, $bien) { $cero(); $bien($res('10:00')); wp_set_current_user(1); ob_start(); LYB_Agenda_Web::panel(); $h = ob_get_clean(); wp_set_current_user(0); cierto(strpos($h, 'Ana Pérez') !== false && strpos($h, 'a las 10:00') !== false && strpos(avisos()[1]->asunto, 'a las 10:00') !== false, 'falta'); });
 $cero(); delete_option('lyb_ajustes');
+
+$F = 'Agenda: próximos días con horas';
+caso($F, 'cada día ofrecido tiene horas y ninguno se salta', function () use ($cero) {
+    $cero(['agenda_horas' => 'lunes a viernes: 09:00-11:00']); $d = LYB_Agenda::dias('Corte'); igual(10, count($d)); $f = array_column($d, 'fecha');
+    for ($i = 0, $x = new DateTimeImmutable('today', wp_timezone()); $x->format('Y-m-d') <= end($f); $x = $x->modify('+1 day')) igual((bool) LYB_Agenda::libres('Corte', $x->format('Y-m-d')), in_array($x->format('Y-m-d'), $f, true));
+});
+caso($F, 'un día lleno o cerrado no aparece', function () use ($cero, $dia, $a, $res, $bien) { $cero(['agenda_horas' => 'lunes a domingo: 09:00-10:00', 'agenda_cerrado' => (new DateTimeImmutable($dia))->modify('+1 day')->format('Y-m-d')]); $hay = function ($x) { return in_array($x, array_column(LYB_Agenda::dias('Corte', 30), 'fecha'), true); }; cierto($hay($dia), 'falta'); cierto(!$hay((new DateTimeImmutable($dia))->modify('+1 day')->format('Y-m-d')), 'cerrado'); $bien($res('09:00')); cierto(!$hay($dia), 'lleno'); });
+caso($F, 'servicio que no existe', function () use ($cero) { $cero(); igual([], LYB_Agenda::dias('Nada')); });
+caso($F, 'la ruta pública solo entrega fechas y se frena', function () use ($cero) {
+    $cero(); $pide = function ($s) { $q = new WP_REST_Request('GET', '/lyb/v1/dias'); $q->set_param('servicio', $s); return rest_do_request($q); };
+    igual(['fecha', 'texto'], array_keys($pide('Corte')->get_data()['dias'][0])); igual([], $pide(['x'])->get_data()['dias']);
+    for ($i = 0, $r = null; $i < 40; $i++) $r = $pide('Nada'); igual(429, $r->get_status());
+});

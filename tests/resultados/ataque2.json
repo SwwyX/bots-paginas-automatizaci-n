@@ -1,0 +1,60 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T07:59:43+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Ataque 2: carga y concurrencia": [
+            {
+                "caso": "300 preguntas al bot a la vez: el sitio aguanta y corta de a 40",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "después de la lluvia responde bien y con el precio real",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "50 clientes agendan la misma hora a la vez: 0 o 1, nunca 2",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "50 compras del único producto (stock 1): el stock nunca queda negativo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "muchos «avísame» a la vez no superan el tope por hora",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ataque 2: números del dueño bajo presión": [
+            {
+                "caso": "ventas del día = suma exacta aunque haya cancelados, fallidos y devoluciones",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ese total no cambia si se pregunta 20 veces seguidas",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Ataque 2: no queda basura": [
+            {
+                "caso": "carros a medio guardar sin permiso no dejan filas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "reservas «tomando» que no se confirmaron se limpian",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

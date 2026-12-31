@@ -50,3 +50,16 @@ caso($F, 'pedidos por atender', function () use ($q, $sin, $en, $a) { $sin(); ig
 caso($F, 'qué no se vende: en una tienda nueva dice que aún no se sabe', function () use ($q, $prod, $cero) { $cero(); foreach (wc_get_products(['limit' => -1]) as $p) { $p->set_date_created(time()); $p->save(); } $prod(9, ['name' => 'Recién']); $r = $q('sin-venta'); igual([], $r['filas']); cierto(strpos(implode($r['lineas']), 'Todavía no se puede saber') !== false, implode($r['lineas'])); });
 caso($F, 'qué no se vende: si todo lo antiguo se vendió, lo dice', function () use ($q, $en, $prod, $cero) { $cero(); $v = $prod(9, ['name' => 'Viejo', 'date_created' => time() - 60 * DAY_IN_SECONDS]); $en([$v => 1], time() - 5); $r = $q('sin-venta'); igual([], $r['filas']); cierto(strpos(implode($r['lineas']), 'tuvo ventas') !== false, implode($r['lineas'])); });
 caso($F, 'qué no se vende', function () use ($q, $sin, $en, $prod, $cero) { $cero(); $v = $prod(9, ['name' => 'Vendido', 'date_created' => time() - 60 * DAY_IN_SECONDS]); $prod(9, ['name' => 'Quieto', 'date_created' => time() - 60 * DAY_IN_SECONDS]); $prod(9, ['name' => 'Nuevo']); $en([$v => 1], time() - 5); igual(['Quieto'], array_column($q('sin-venta')['filas'], 'texto')); });
+
+$F = 'Bot dueño: números de arriba';
+$ahora = function ($u) { wp_set_current_user($u); return rest_do_request(new WP_REST_Request('GET', '/lyb/v1/dueno/ahora')); };
+foreach (['shop_manager' => 200, 'customer' => 403, 'editor' => 403] as $r => $c) caso($F, $r, function () use ($ahora, $rol, $r, $c) { igual($c, $ahora($rol($r))->get_status()); });
+caso($F, 'sin sesión', function () use ($ahora) { igual(401, $ahora(0)->get_status()); });
+caso($F, 'coinciden con cada respuesta', function () use ($ahora, $q) {
+    $d = $ahora(1)->get_data();
+    cierto(strpos($q('ventas-hoy')['lineas'][0], 'Vendiste ' . $d['ventas-hoy']['dato'] . ' en ' . (int) $d['ventas-hoy']['nota'] . ' ') === 0, $q('ventas-hoy')['lineas'][0]);
+    foreach (['falta', 'poco'] as $k) igual((string) count($q($k)['filas']), $d[$k]['dato']);
+    $l = $q('por-atender')['lineas'][0];
+    cierto(strpos($l, "Por preparar: {$d['por-atender']['dato']}.") === 0 || ($d['por-atender']['dato'] === '0' && $l === 'No tienes pedidos pendientes.'), $l);
+});
+caso($F, 'toda pregunta aparece una vez en la pantalla', function () { wp_set_current_user(1); ob_start(); LYB_Bot_Dueno::pantalla(); preg_match_all('/<button type="button" data-q="([^"]+)"(?! data-n)/', ob_get_clean(), $m); $a = $m[1]; $b = array_keys(LYB_Bot_Dueno::preguntas()); sort($a); sort($b); igual($b, $a); });

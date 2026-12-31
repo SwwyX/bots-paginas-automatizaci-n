@@ -4,9 +4,13 @@ defined('ABSPATH') || exit;
 /** Índice de productos para que el bot encuentre rápido, con tildes, plurales y errores de tipeo. */
 class LYB_Buscador {
     const VACIAS = ['a', 'al', 'algun', 'alguna', 'algo', 'and', 'busco', 'buenas', 'buenos', 'como', 'con', 'cual', 'cuale', 'cuando', 'cuanto', 'cuanta', 'cuesta', 'cuestan', 'dame', 'de', 'del', 'dia', 'disponible', 'donde',
-        'el', 'ella', 'en', 'e', 'es', 'esa', 'ese', 'eso', 'esta', 'estan', 'este', 'esto', 'favor', 'gracia', 'gustaria', 'hay', 'hola', 'info', 'informacion', 'la', 'le', 'lo', 'los', 'me', 'mi', 'mucho', 'muy', 'necesito', 'no', 'nos', 'o',
+        'el', 'ella', 'en', 'e', 'es', 'esa', 'ese', 'eso', 'esta', 'estan', 'este', 'esto', 'favor', 'gracia', 'gustaria', 'hacer', 'realizar', 'hay', 'hola', 'info', 'informacion', 'la', 'le', 'lo', 'los', 'me', 'mi', 'mucho', 'muy', 'necesito', 'no', 'nos', 'o',
         'pa', 'pal', 'para', 'pero', 'por', 'porfa', 'porfavor', 'precio', 'producto', 'puede', 'puedo', 'que', 'queda', 'quedan', 'quiero', 'quisiera', 'saber', 'se', 'si', 'sin', 'sobre', 'son', 'stock', 'su', 'su', 'tal', 'tarde', 'te', 'tendran', 'tendria', 'tiene',
         'tienen', 'tenis', 'tienes', 'todavia', 'tu', 'u', 'un', 'una', 'uno', 'uste', 'ustede', 'vale', 'valen', 'valor', 'venden', 'vende', 'y', 'ya', 'yo', 'comprar', 'compro', 'llevar', 'cotizar', 'ver', 'q', 'x', 'k', 'kiero', 'consulta', 'pregunta', 'duda', 'agotado', 'noche'];
+
+    /** Dos nombres para lo mismo, tal como suenan (ver sonido()). Solo iguales de verdad: aquí un parecido mostraría otra cosa. */
+    const SINONIMOS = ['shampoo champu', 'polera camiseta remera playera', 'lentes anteojos gafas', 'audifonos auriculares', 'celular smartphone', 'computador computadora ordenador', 'notebook laptop', 'aros aretes pendientes', 'frutilla fresa', 'palta aguacate', 'poroto frijol', 'choclo maiz', 'mani cacahuate', 'chaqueta casaca', 'sueter sweater', 'jeans bluyin vaqueros',
+        'labial rouge pintalabios', 'refrigerador nevera heladera', 'frazada cobija', 'basurero papelero', 'bencina gasolina', 'boligrafo lapicera', 'manicure manicura', 'tintura tinte coloracion tenir tenirme', 'escaner scanner', 'torta tarta', 'cojin almohadon'];
 
     public static function iniciar() {
         foreach (['woocommerce_new_product', 'woocommerce_update_product'] as $g) {
@@ -66,6 +70,25 @@ class LYB_Buscador {
         return min(strlen($a), strlen($b)) >= 5 && $igual >= 4 && $igual >= 0.66 * max(strlen($a), strlen($b));
     }
 
+    /** @return string[] los otros nombres de esa palabra */
+    private static function otros_nombres($p) {
+        static $de = null;
+        if ($de === null) {
+            $de = [];
+            foreach (self::SINONIMOS as $grupo) {
+                $g = self::palabras($grupo);
+                foreach ($g as $x) {
+                    $de[$x] = array_values(array_diff($g, [$x]));
+                }
+            }
+        }
+        return $de[$p] ?? [];
+    }
+
+    public static function sinonimas($a, $b) {
+        return in_array($b, self::otros_nombres($a), true);
+    }
+
     /** @return bool si la palabra aparece en varios productos: sola no dice de cuál servicio se habla */
     public static function comun($p) {
         global $wpdb;
@@ -89,6 +112,21 @@ class LYB_Buscador {
             }
             return true;
         }));
+    }
+
+    /** @return bool si la palabra está en el nombre o la categoría: el producto ES eso, no solo lo menciona su descripción */
+    public static function se_llama($id, $palabra) {
+        global $wpdb;
+        $es = explode(' ', trim((string) $wpdb->get_var($wpdb->prepare("SELECT CONCAT(nombre,' ',SUBSTRING_INDEX(resto,'.',1)) FROM " . self::tabla() . ' WHERE producto=%d', $id))));
+        foreach (self::palabras($palabra) as $p) {
+            foreach ($es as $q) {
+                // Con una letra cambiada sigue siendo la misma palabra: «prensas», «cafetra».
+                if (self::calza($p, $q) || self::parecidas($p, $q) || self::sinonimas($p, $q) || (strlen($p) >= 5 && levenshtein($p, $q) <= 2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static function tabla() {
@@ -159,6 +197,16 @@ class LYB_Buscador {
             return [];
         }
         $filas = self::candidatos($palabras, $categoria, $tope);
+        // «champú» en una tienda que escribió «shampoo»: se prueba con el otro nombre solo si el dicho no está.
+        foreach (self::sin_calce($palabras, $filas, 4) as $i => $p) {
+            foreach (self::otros_nombres($p) as $otro) {
+                if (self::candidatos([$otro], $categoria, $tope)) {
+                    $palabras[$i] = $otro;
+                    $filas = self::candidatos($palabras, $categoria, $tope);
+                    break;
+                }
+            }
+        }
         $r = self::puntuar($filas, $palabras, 0.0, $categoria);
         if (!$r) {
             $corregidas = self::corregir($palabras);
@@ -227,7 +275,7 @@ class LYB_Buscador {
             return 1.0;
         }
         $corta = min(strlen($p), strlen($q));
-        return $corta >= 4 && !ctype_digit($p) && strncmp($p, $q, $corta) === 0 && abs(strlen($p) - strlen($q)) <= 3 ? 0.8 : 0.0;
+        return $corta >= 4 && !ctype_digit($p) && strncmp($p, $q, $corta) === 0 && abs(strlen($p) - strlen($q)) <= ($corta >= 6 ? 3 : 2) ? 0.8 : 0.0;
     }
 
     private static function puntuar($filas, $palabras, $minimo = 0.0, $categoria = false) {

@@ -9,7 +9,7 @@ class LYB_Panel {
         }
         add_action('admin_menu', function () {
             add_menu_page('Asistente del negocio', 'Asistente', LYB_Bot_Dueno::permiso(), 'lyb-asistente', ['LYB_Bot_Dueno', 'pantalla'], 'dashicons-format-chat', 3);
-            add_submenu_page('lyb-asistente', 'Asistente del negocio', 'Preguntar', LYB_Bot_Dueno::permiso(), 'lyb-asistente', ['LYB_Bot_Dueno', 'pantalla']);
+            add_submenu_page('lyb-asistente', 'Asistente del negocio', 'Mi negocio', LYB_Bot_Dueno::permiso(), 'lyb-asistente', ['LYB_Bot_Dueno', 'pantalla']);
             add_submenu_page('lyb-asistente', 'Ajustes y avisos', 'Ajustes y avisos', 'manage_options', 'lynoiz-bots', [__CLASS__, 'pantalla']);
         });
         add_action('admin_init', function () {
@@ -51,7 +51,8 @@ class LYB_Panel {
             LYB_Avisos::procesar();
             $res = 'reintentado';
         }
-        wp_safe_redirect(admin_url('admin.php?page=lynoiz-bots&res=' . $res . (strpos($res, 'base') === 0 ? '' : '#registro')));
+        $vuelve = ['google' => 'google', 'planilla' => 'google', 'respaldo' => 'respaldo', 'caja' => 'avisos'][$que] ?? (strpos($res, 'base') === 0 ? 'negocio' : 'registro');
+        wp_safe_redirect(admin_url('admin.php?page=lynoiz-bots&res=' . $res . '#' . $vuelve));
         exit;
     }
 
@@ -83,9 +84,38 @@ class LYB_Panel {
     }
 
     private static function boton($que, $texto) {
-        echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="display:inline-block;margin-right:8px"><input type="hidden" name="action" value="lyb_accion"><input type="hidden" name="que" value="' . esc_attr($que) . '">';
-        wp_nonce_field('lyb_accion');
-        echo '<button class="button">' . esc_html($texto) . '</button></form>';
+        // El botón va dentro de su sección, que ya está en otro formulario; por eso el suyo se escribe al final de la página.
+        self::$formularios[$que] = true;
+        echo '<button class="button" form="lyb-hacer-' . esc_attr($que) . '">' . esc_html($texto) . '</button> ';
+    }
+
+    private static $formularios = [];
+
+    private static function formularios() {
+        foreach (array_keys(self::$formularios) as $que) {
+            echo '<form method="post" id="lyb-hacer-' . esc_attr($que) . '" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="lyb_accion"><input type="hidden" name="que" value="' . esc_attr($que) . '">';
+            wp_nonce_field('lyb_accion', '_wpnonce', false);
+            echo '</form>';
+        }
+    }
+
+    /** Las secciones de la pantalla, en orden: ancla => [título, ícono, para qué sirve]. */
+    const SECCIONES = [
+        'negocio' => ['Tu negocio', 'store', 'Lo que el bot dice de tu negocio y los colores que usa.'],
+        'bot' => ['Bot para clientes', 'format-chat', 'El chat que ven tus clientes en la página.'],
+        'avisos' => ['Avisos', 'bell', 'Qué te avisamos a ti y qué le llega a tus clientes.'],
+        'agenda' => ['Agenda de horas', 'calendar-alt', 'Para que tus clientes reserven solos.'],
+        'google' => ['Google', 'cloud', 'Conecta tu calendario y, si quieres, una planilla.'],
+        'correo' => ['Correo', 'email-alt', 'Desde qué cuenta salen los correos.'],
+        'telegram' => ['Telegram', 'smartphone', 'Opcional: recibe los avisos en tu teléfono, gratis.'],
+        'respaldo' => ['Respaldo', 'shield', 'Vigila que existan copias de tu sitio.'],
+        'registro' => ['Últimos avisos', 'list-view', 'Lo que se envió y lo que falló.'],
+        'bases' => ['Reutilizar en otra página', 'admin-page', 'Los datos de contacto y las claves de cada negocio no se copian ni se cambian.'],
+    ];
+
+    private static function seccion($k) {
+        [$titulo, , $para] = self::SECCIONES[$k];
+        echo '<section class="lyb-tarjeta lyb-sec" id="' . esc_attr($k) . '"><h2>' . esc_html($titulo) . '</h2><p class="lyb-para">' . esc_html($para) . '</p>';
     }
 
     public static function pantalla() {
@@ -94,7 +124,9 @@ class LYB_Panel {
         for ($h = 0; $h < 24; $h++) {
             $horas[$h] = sprintf('%02d:00', $h);
         }
-        echo '<div class="wrap"><h1>Ajustes y avisos</h1>';
+        echo '<div class="wrap lyb-pagina lyb-ajustes" style="' . esc_attr(LYB_Tema_Panel::colores()) . '"><header class="lyb-cabeza"><p>' . esc_html(LYB_Ajustes::ver('nombre')) . '</p><h1>Ajustes y avisos</h1>';
+        LYB_Tema_Panel::elegir();
+        echo '</header><hr class="wp-header-end">';
         settings_errors(LYB_Ajustes::OPCION);
         if (isset($_GET['settings-updated']) && get_settings_errors(LYB_Ajustes::OPCION)) {
             echo '<div class="notice notice-info"><p>Lo demás quedó guardado.</p></div>';
@@ -125,9 +157,15 @@ class LYB_Panel {
             delete_transient('lyb_prueba_planilla');
             echo '<div class="notice notice-' . ($g === 'ok' ? 'success' : 'error') . '"><p>' . esc_html($g === 'ok' ? 'Puedo abrir la planilla. El próximo pedido se anotará ahí.' : "Planilla: $g") . '</p></div>';
         }
-        echo '<form method="post" action="options.php">';
+        // Sin JavaScript se ven todas las secciones seguidas y estos enlaces bajan a cada una.
+        echo '<div class="lyb-dos"><nav class="lyb-tarjeta lyb-indice" aria-label="Secciones">';
+        foreach (self::SECCIONES as $k => [$t, $icono]) {
+            echo '<a href="#' . esc_attr($k) . '"><span class="dashicons dashicons-' . esc_attr($icono) . '" aria-hidden="true"></span>' . esc_html($t) . '</a>';
+        }
+        echo '</nav><div class="lyb-secciones"><form method="post" action="options.php">';
         settings_fields('lyb');
-        echo '<h2>Tu negocio</h2><table class="form-table" role="presentation">';
+        self::seccion('negocio');
+        echo '<table class="form-table" role="presentation">';
         self::campo('nombre', 'Nombre');
         self::campo('color', 'Color principal', 'color');
         self::campo('color_texto', 'Color del texto sobre el principal', 'color');
@@ -136,7 +174,9 @@ class LYB_Panel {
         self::campo('horario', 'Horario', 'text', 'Ejemplo: lunes a viernes de 9:00 a 18:00.');
         self::campo('direccion', 'Dirección');
         self::campo('servicios', 'Servicios', 'parrafo', 'Uno por línea: Nombre | precio | duración | detalle. Ejemplo: Corte de pelo | $12.000 | 45 | Incluye lavado. La duración va en minutos, y también sirve «1 hora».');
-        echo '</table><h2>Bot para clientes</h2><table class="form-table" role="presentation">';
+        echo '</table></section>';
+        self::seccion('bot');
+        echo '<table class="form-table" role="presentation">';
         self::campo('bot_cliente', 'Mostrar en la página', 'si');
         self::campo('bot_saludo', 'Saludo', 'text', 'Si lo dejas vacío dice: Hola, ¿en qué te ayudo?');
         self::campo('bot_lado', 'Lado de la pantalla', 'lista', '', ['derecha' => 'Derecha', 'izquierda' => 'Izquierda']);
@@ -144,7 +184,8 @@ class LYB_Panel {
         if (class_exists('WooCommerce')) {
             self::campo('pedido_whatsapp', 'Pedir varios productos por WhatsApp', 'si', 'El cliente arma su lista en el chat y te llega escrita. Necesita tu número de WhatsApp.');
         }
-        echo '</table><h2>Avisos</h2>';
+        echo '</table></section>';
+        self::seccion('avisos');
         if (!class_exists('WooCommerce')) {
             echo '<p>Los avisos de pedidos, stock y ventas necesitan WooCommerce, que no está activo en este sitio.</p>';
         } else {
@@ -163,15 +204,19 @@ class LYB_Panel {
             self::campo('comentario_dias', 'Pedir el comentario después de completar el pedido (días)', 'number');
             echo '</table>';
         }
-        echo '<h2>Agenda de horas</h2><table class="form-table" role="presentation">';
-        self::campo('agenda', 'Recibir reservas', 'si', 'Se agendan los servicios que tengan minutos en la lista de arriba.');
+        echo '</section>';
+        self::seccion('agenda');
+        echo '<table class="form-table" role="presentation">';
+        self::campo('agenda', 'Recibir reservas', 'si', 'Se agendan los servicios que tengan minutos en «Tu negocio», Servicios.');
         self::campo('agenda_horas', 'Horario de atención', 'parrafo', 'Una línea por día o grupo. Ejemplo: lunes a viernes: 09:00-13:00, 15:00-18:00.');
         self::campo('agenda_cerrado', 'Días sin atención', 'parrafo', 'Uno por línea: 18/09/2026, o un rango: 18/09/2026 al 21/09/2026. También sirve «18 de septiembre».');
         self::campo('agenda_paso', 'Ofrecer horas cada (minutos)', 'number');
         self::campo('agenda_pausa', 'Descanso entre horas (minutos)', 'number');
         self::campo('agenda_anticipo', 'Anticipación mínima (horas)', 'number');
         self::campo('agenda_dias', 'Hasta cuántos días adelante', 'number');
-        echo '</table><h2>Google</h2><table class="form-table" role="presentation">';
+        echo '</table></section>';
+        self::seccion('google');
+        echo '<table class="form-table" role="presentation">';
         self::campo('google_clave', 'Clave de Google', 'secreto', 'El contenido completo del archivo .json. Se guarda cifrada.' . (LYB_Google::correo_servicio() ? ' Comparte tu calendario y tu planilla con: ' . LYB_Google::correo_servicio() : ''));
         self::campo('google_calendario', 'ID del calendario de Google', 'text', 'Normalmente es tu correo de Gmail. Está en la configuración del calendario.');
         if (class_exists('WooCommerce')) {
@@ -181,10 +226,16 @@ class LYB_Panel {
         if ($e = get_option('lyb_google_error')) {
             echo '<div class="notice notice-error inline"><p>Google Calendar: ' . esc_html($e) . '</p></div>';
         }
-        echo '<h2>Respaldo</h2><table class="form-table" role="presentation">';
-        self::campo('respaldo', 'Copias del sitio', 'lista', 'Las hace UpdraftPlus. Aquí se vigila que existan y se avisa si fallan. Después de guardar, usa el botón «Programar copias», más abajo.', ['diario' => 'Todos los días', '4horas' => 'Datos cada 4 horas y archivos todos los días', 'no' => 'No vigilar']);
-        echo '</table>';
-        echo '<h2>Cómo salen los correos</h2><table class="form-table" role="presentation">';
+        echo '<p class="lyb-hacer">';
+        if (LYB_Google::conectado()) {
+            self::boton('google', 'Probar Google Calendar');
+        }
+        if (class_exists('WooCommerce') && LYB_Planilla::conectada()) {
+            self::boton('planilla', 'Probar planilla');
+        }
+        echo '</p></section>';
+        self::seccion('correo');
+        echo '<table class="form-table" role="presentation">';
         self::campo('correo_via', 'Envío', 'lista', 'Con el envío del hosting los correos suelen caer en spam. Es mejor conectar una cuenta.', ['wordpress' => 'El del hosting', 'smtp' => 'Cuenta propia (Brevo, Gmail u otra)']);
         self::campo('smtp_servidor', 'Servidor', 'text', 'Brevo: smtp-relay.brevo.com. Gmail: smtp.gmail.com.');
         self::campo('smtp_puerto', 'Puerto', 'lista', '', [587 => '587 (recomendado)', 465 => '465', 2525 => '2525', 25 => '25']);
@@ -192,33 +243,40 @@ class LYB_Panel {
         self::campo('smtp_clave', 'Clave', 'secreto', 'Se guarda cifrada.');
         self::campo('smtp_remitente', 'Correo que aparece como remitente', 'email');
         self::campo('correo_tope', 'Correos que permite tu plan al día', 'number', 'Brevo gratis: 300. Si contratas un plan sin tope diario, pon 0.' . (LYB_Correo::tope() ? ' Hoy han salido ' . LYB_Correo::usados() . '.' : ''));
-        echo '</table><h2>Telegram (opcional)</h2><table class="form-table" role="presentation">';
+        echo '</table></section>';
+        self::seccion('telegram');
+        echo '<table class="form-table" role="presentation">';
         self::campo('telegram_token', 'Clave del bot', 'secreto', 'Te la entrega @BotFather al crear el bot. Se guarda cifrada.');
         self::campo('telegram_chat', 'Número de tu chat');
-        echo '</table>';
-        submit_button('Guardar cambios');
-        echo '</form><h2 id="registro">Últimos avisos</h2><p>';
-        self::boton('probar', 'Enviar aviso de prueba');
-        if (LYB_Google::conectado()) {
-            self::boton('google', 'Probar Google Calendar');
-        }
-        if (class_exists('WooCommerce') && LYB_Planilla::conectada()) {
-            self::boton('planilla', 'Probar planilla');
-        }
+        echo '</table></section>';
+        self::seccion('respaldo');
+        echo '<table class="form-table" role="presentation">';
+        self::campo('respaldo', 'Copias del sitio', 'lista', 'Las hace UpdraftPlus. Aquí se vigila que existan y se avisa si fallan. Después de guardar, usa el botón «Programar copias».', ['diario' => 'Todos los días', '4horas' => 'Datos cada 4 horas y archivos todos los días', 'no' => 'No vigilar']);
+        echo '</table><p class="lyb-hacer">';
         if (LYB_Respaldo::activo() && LYB_Ajustes::ver('respaldo') !== 'no') {
             self::boton('respaldo', 'Programar copias');
         }
+        echo '</p></section>';
+        echo '<div class="lyb-guardar">';
+        submit_button('Guardar cambios', 'primary large', 'submit', false);
+        echo '</div></form>';
+        self::seccion('registro');
+        echo '<p class="lyb-hacer">';
+        self::boton('probar', 'Enviar aviso de prueba');
         self::boton('reintentar', 'Reintentar los que fallaron');
-        echo '</p><table class="widefat striped"><thead><tr><th>Fecha</th><th>Aviso</th><th>Por</th><th>Estado</th></tr></thead><tbody>';
+        echo '</p><div class="lyb-ancho"><table class="widefat striped"><thead><tr><th>Fecha</th><th>Aviso</th><th>Por</th><th>Estado</th></tr></thead><tbody>';
         $filas = $wpdb->get_results('SELECT asunto,canal,estado,error,creado FROM ' . LYB_BD::tabla('avisos') . ' ORDER BY id DESC LIMIT 30');
         $estados = ['espera' => 'En espera', 'enviando' => 'Enviando', 'enviado' => 'Enviado', 'fallo' => 'Falló'];
         foreach ($filas as $f) {
-            echo '<tr><td>' . esc_html(wp_date('d/m/Y H:i', $f->creado)) . '</td><td>' . esc_html($f->asunto) . '</td><td>' . esc_html($f->canal) . '</td><td>'
-                . esc_html(($estados[$f->estado] ?? $f->estado) . ($f->error ? ': ' . $f->error : '')) . '</td></tr>';
+            echo '<tr><td>' . esc_html(wp_date('d/m/Y H:i', $f->creado)) . '</td><td>' . esc_html($f->asunto) . '</td><td>' . esc_html(['correo' => 'Correo', 'telegram' => 'Telegram'][$f->canal] ?? $f->canal) . '</td><td><span class="lyb-estado lyb-' . esc_attr($f->estado) . '">'
+                . esc_html($estados[$f->estado] ?? $f->estado) . '</span>' . ($f->error ? ' ' . esc_html($f->error) : '') . '</td></tr>';
         }
         echo $filas ? '' : '<tr><td colspan="4">Todavía no hay avisos.</td></tr>';
-        echo '</tbody></table>';
+        echo '</tbody></table></div></section>';
+        self::seccion('bases');
         LYB_Base::pantalla();
-        echo '</div>';
+        echo '</section></div></div>';
+        self::formularios();
+        echo '<script>' . file_get_contents(LYB_DIR . 'assets/ajustes.js') . '</script></div>'; // phpcs:ignore -- archivo propio
     }
 }

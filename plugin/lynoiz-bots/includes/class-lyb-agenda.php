@@ -151,7 +151,7 @@ class LYB_Agenda {
             return [];
         }
         $tomadas = self::tomadas(min(array_keys($c)), max(array_keys($c)) + $largo + $pausa);
-        $ajenas = $google && LYB_Google::conectado() ? self::google_ocupado($fecha, min(array_keys($c)), max(array_keys($c)) + $largo) : [];
+        $ajenas = is_array($google) ? $google : ($google && LYB_Google::conectado() ? self::google_ocupado($fecha, min(array_keys($c)), max(array_keys($c)) + $largo) : []);
         return array_values(array_filter(array_keys($c), function ($t) use ($largo, $pausa, $tomadas, $ajenas) {
             foreach (self::celdas($t, $t + $largo + $pausa) as $x) {
                 if (isset($tomadas[$x])) {
@@ -165,6 +165,32 @@ class LYB_Agenda {
             }
             return true;
         }));
+    }
+
+    /** Los próximos días con horas libres, para elegir sin adivinar. A Google se le pregunta una sola vez por todo el período. */
+    public static function dias($servicio, $cuantos = 10) {
+        if (!self::servicio($servicio)) {
+            return [];
+        }
+        $hoy = new DateTimeImmutable('today', wp_timezone());
+        $tope = min(90, (int) LYB_Ajustes::ver('agenda_dias'));
+        $google = [];
+        if (LYB_Google::conectado()) {
+            $google = get_transient('lyb_gocup_todo');
+            if (!is_array($google)) {
+                $google = LYB_Google::ocupado($hoy->getTimestamp(), $hoy->modify('+' . ($tope + 1) . ' days')->getTimestamp());
+                $google = is_wp_error($google) ? [] : $google;
+                set_transient('lyb_gocup_todo', $google, 60);
+            }
+        }
+        $sale = [];
+        for ($i = 0; $i <= $tope && count($sale) < $cuantos; $i++) {
+            $f = $hoy->modify("+$i days")->format('Y-m-d');
+            if ($h = self::libres($servicio, $f, $google)) {
+                $sale[] = ['fecha' => $f, 'texto' => preg_replace('/ a las .*$/', '', self::fecha($h[0]))];
+            }
+        }
+        return $sale;
     }
 
     private static function google_ocupado($fecha, $a, $b) {

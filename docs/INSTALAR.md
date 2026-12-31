@@ -57,9 +57,15 @@ Cada pedido nuevo se anota en una fila. Si después cambia de estado, la fila no
 - **Descargar los pedidos en Excel**, con el estado de ese momento.
 - **Ver lo que más preguntan** en el chat. Solo cuenta temas: no guarda lo que escriben ni quién fue.
 
+**Costos y ganancia.** En Asistente → Costos y ganancia se anota cuánto cuesta cada producto. Cada venta guarda el costo de ese momento, así que si sube después, las ventas viejas no cambian. Si WooCommerce ya lleva sus propios costos, se usan esos.
+
+**Vender en el local.** Se tocan los productos, se elige cómo pagó y se confirma. Aparecen los 9 más vendidos con stock. El resto se escribe: «vendí 2 filtros».
+
+**Aspecto.** Claro, oscuro o neón, arriba a la derecha. Los colores salen del color del negocio, en Ajustes → Tu negocio.
+
 ### Qué no hace, y hay que decírselo al cliente
 
-- «Ventas» no es ganancia: el bot no conoce los costos.
+- La ganancia es lo vendido menos el costo de los productos. No resta arriendo, sueldos, envíos ni comisiones de pago. Un producto sin costo anotado queda fuera de la cuenta, y lo dice.
 - Solo sabe lo que está en la página. Lo que se vendió y nadie anotó no aparece.
 - «¿Para cuántos días me queda?» es una cuenta con lo vendido en 30 días, no una predicción.
 - No reemplaza la contabilidad, la boleta ni el informe para impuestos.

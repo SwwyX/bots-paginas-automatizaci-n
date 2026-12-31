@@ -39,19 +39,21 @@ class LYB_Cambios {
         return $mas + ['titulo' => $titulo, 'lineas' => (array) $lineas, 'filas' => []];
     }
 
-    const FALTAS = ['bend([ei]\\w*)' => 'vend$1', 'oy' => 'hoy', 'stok|estok|stoc|estock' => 'stock', 'acav(\\w+)' => 'acab$1', 'lukas?|luquitas?|luca' => 'lucas', 'q|ke|qe' => 'que', 'kuant(\\w+)' => 'cuant$1', 'xfa|xfavor|plis' => 'porfa', '(?<!\\d )(?<!\\d)mil pesos' => '1.000 pesos'];
+    const FALTAS = ['bend([ei]\\w*)' => 'vend$1', 'oy' => 'hoy', 'stok|estok|stoc|estock|estoc|estoks?|stoks' => 'stock', 'acav(\\w+)' => 'acab$1', 'luka|luca|lu[kqc]u?ita' => 'luca', 'lukas|lu[kqc]u?itas' => 'lucas', 'q|ke|qe' => 'que', '(?:k|q|cu)uant(\\w+)|cunat(\\w+)' => 'cuant$1$2', 'xfa|xfavor|x favor|x fa|plis|plz' => 'porfa',
+        // Como suena: «suve», «vaja», «yegaron», «kedan», «presio», «nobiembre», «savado».
+        '[sz]u[bv](e|o|a|an|ir|elo|ela|ele|eme)' => 'sub$1', '[bv]aj(a|o|ar|alo|ala|ale|ame)' => 'baj$1', 'yeg(o|ó|aron|ue|aran)' => 'lleg$1', '(?:k|q)ed(a|an|o|ó|aron)' => 'qued$1', 'presios?' => 'precio', 'hoi|oi' => 'hoy', 'e (?=vendido)' => 'he ', 'nobiembre' => 'noviembre', '[ds]i[csz]iembre|dicienbre' => 'diciembre', 'setiembre|septienbre' => 'septiembre', '[sz]a[bv]ado' => 'sabado', 'juebes' => 'jueves', 'biernes' => 'viernes', 'miercole' => 'miercoles', 'bentas?' => 'ventas'];
 
     /** Lo que no es un cambio ni una venta: consultas, y pedidos que se hacen en otra parte. */
     private static function otra_cosa($texto) {
         $n = ' ' . LYB_Buscador::normal(LYB_Buscador::con_te($texto)) . ' ';
         $es = function ($p) use ($n) { return (bool) preg_match("/ (?:$p)/", $n); };
-        if ($es('devolvi|devolver|devolucion|devuelve')) {
+        if ($es('devolvi|devolver|devolucion|devuelve|devuelto')) {
             return self::decir('Devoluciones', ['Si la venta la anotaste aquí, anúlala en «Cambios hechos aquí»: las unidades vuelven solas.', 'Si fue un pedido de la página, devuélvelo desde ese pedido en WooCommerce, para que cuadren el stock y las ventas.']);
         }
-        if ($es('(?:anul|borr|elimin|deshac|deshag|cancel)\\w* (?:\\w+ ){0,3}(?:venta|cambio)|deshacer|me equivoque')) {
+        if ($es('(?:anul|borr|elimin|deshac|deshag|deshaz|cancel|revert|revier)\\w* (?:\\w+ ){0,3}(?:venta|cambio|ultimo|anterior|anot\\w+|puse|hice)|desha(?:cer|z) |me equivoque|(?:la|lo) (?:embarre|cague)|fue (?:un )?error')) {
             return LYB_Bot_Dueno::responder('cambios');
         }
-        if ($es('(?:borr|elimin|crea|crear|agreg|nuevo)\\w* ') && !$es('pedidos|cuant')) {
+        if ($es('(?:borr|elimin|crea|crear|agreg|nuevo)\\w* |(?:como|quiero|puedo) cre[oa]\\w* ') && !$es('pedidos|cuant|clientes? ')) {
             return self::decir('Eso se hace en Productos', ['Crear o borrar productos se hace en el menú Productos de WordPress.', 'Si solo quieres dejar de vender uno, escribe por ejemplo «marca la prensa como agotada».']);
         }
         if ($es('(?:que|cual(?:es)?|en que) (?:es el |fue el )?(?:dia|hora|horario)') && $es('vend|venta')) {
@@ -66,7 +68,7 @@ class LYB_Cambios {
         if ($es('(?:hola|buenas|gracias|ayuda|que puedes|que sabes|como funciona|ok|listo|dale) ')) {
             return self::decir('¿Qué necesitas?', ['Anotar una venta del local: «vendí 2 filtros».', 'Cambiar un precio: «sube el café Colombia a 6.490».', 'Cambiar el stock: «llegaron 10 filtros».', 'Preguntar: «cuánto vendí ayer» o «stock del Colombia».']);
         }
-        if (LYB_Bot_Dueno::es_boton($n) || preg_match('/ (?:no se (?:vend|mueve)\w*|sin ventas?|menos vendid\w*|cuantos dias (?:me|dura|alcanza|queda)\w*|para cuant\w*|alcanza) /', $n)) {
+        if (LYB_Bot_Dueno::es_boton($n) || preg_match('/ (?:no se (?:\w+ )?(?:vend|mueve)\w*|sin ventas?|menos vendid\w*|menos se vend\w*|cuantos dias (?:me|dura|alcanza|queda)\w*|para cuant\w*|alcanza) /', $n)) {
             return null;
         }
         return LYB_Preguntas::ventas($n) ?? self::consulta($n) ?? ($es('(?:ventas?|vend\w+) ') ? LYB_Preguntas::no_seguro('No entendí toda la pregunta.') : null);
@@ -74,10 +76,10 @@ class LYB_Cambios {
 
     /** «stock del colombia», «a cuánto tengo el etiopía», «cuántos colombia vendí»: todo lo de ese producto. */
     private static function consulta($n) {
-        if (LYB_Bot_Dueno::es_boton($n) || !preg_match('/ (?:stock|cuant\\w+|precio|quedan?|hay|tengo|vale|cuesta|vend\\w+|venta) /', $n)) {
+        if (LYB_Bot_Dueno::es_boton($n) || !preg_match('/ (?:stock|inventario|existencias?|como (?:esta|voy|vamos|estamos|andamos)|cuant\\w+|precio|quedan?|hay|tengo|vale|cuesta|vend\\w+|venta) /', $n)) {
             return null;
         }
-        $n = preg_replace('/ (?:cuant\\w+|que|cual(?:es)?|como|vend\\w+|ventas?|tengo|tenemos|llevo|van|va|hoy|ayer|semana|mes|dias?|ultim\\w+|pasad\\w+|este|mas|menos|poco|falta\\w*|acab\\w+|unidad(?:es)?|total|\\d+)(?= )/', ' ', $n);
+        $n = preg_replace('/ (?:cuant\\w+|que|cual(?:es)?|como|voy|vamos|estamos|andamos|esta|inventario|existencias?|vend\\w+|ventas?|tengo|tenemos|llevo|van|va|hoy|ayer|semana|mes|dias?|ultim\\w+|pasad\\w+|este|mas|menos|poco|falta\\w*|acab\\w+|unidad(?:es)?|total|\\d+)(?= )/', ' ', $n);
         $claves = array_filter(LYB_Buscador::palabras($n), function ($w) { return strlen($w) > 2 || $w === 'te'; });
         $ps = !$claves ? [] : array_filter(array_map('wc_get_product', LYB_Buscador::buscar($n, 21)), function ($p) use ($claves) {
             foreach (LYB_Buscador::palabras(LYB_Buscador::con_te($p->get_name(), true) . ' ' . $p->get_sku()) as $w) {
@@ -122,11 +124,19 @@ class LYB_Cambios {
             $texto = preg_replace("/(?<![\\p{L}\\d])(?:$mal)(?![\\p{L}\\d])/iu", $bien, $texto) ?? $texto;
         }
         $original = $texto;
-        $texto = $producto ? $texto : self::nombrar($texto);
-        if (!$producto && ($venta = LYB_Mostrador::leer($texto))) {
+        $duda = strpos($texto, '?') !== false; // «¿quedan 8 colombia?» pregunta; no cuenta nada
+        // «¿qué precio le pongo, 5.500?» y «cuánto es 10% menos» piden una opinión o una cuenta, no un cambio.
+        $n = ' ' . LYB_Buscador::normal($texto) . ' ';
+        $consulta = ($duda && preg_match('/ (?:pongo|dejo|subo|bajo|cambio|conviene|deberia) /', $n)) || (preg_match('/ cuant[oa]s? /', $n) && !preg_match('/ (?:sub[aei]|baj[ae]|aument|rebaj|pon|dej|cambi|actuali|ajust|agreg|fij|marc|descuent)\w* /', $n));
+        $texto = self::llano($producto ? $texto : self::nombrar($texto));
+        if (!$producto && (!$duda || preg_match('/ (?:registr|anot|ingres|agreg)\w* /', $texto)) && ($venta = LYB_Mostrador::leer($texto))) {
             return LYB_Mostrador::proponer($venta);
         }
-        $o = self::entender($texto);
+        $o = $consulta || $duda && !preg_match('/ (?:sub[aei]\w*|baj[ae]\w*|aument\w*|rebaj\w*|pon\w*|dej[ae]\w*|cambi\w*|actuali\w*|ajust\w*|agreg\w*|fij\w*|marc\w*) /', $texto) || preg_match('/ (?:agreg|cre|sub|anad)\w* (?:un |1 |otro |el )?(?:nuevo )?producto /', $texto) ? [] : self::entender($texto);
+        // «se acabó el colombia» es un cambio solo si eso es un producto: «se acabó el día» no lo es.
+        if (!empty($o['suave']) && !$producto && !LYB_Buscador::buscar(LYB_Buscador::con_te($o['nombre'], true), 1)) {
+            $o = [];
+        }
         if (isset($o['error'])) {
             return self::decir('No hice ningún cambio', $o['error']);
         }
@@ -143,6 +153,123 @@ class LYB_Cambios {
         }
         $p = self::elegir($o, $producto);
         return is_array($p) ? $p : self::proponer($p, $o);
+    }
+
+    /** Personas que compran: «un caballero», «mi vecina». Sirve para reconocerlas y dejarlas fuera del producto. */
+    const GENTE = '(?:clien\w+|caser[oa]s?|caballeros?|senor\w*|vecin[oa]s?|amig[oa]s?|chic[oa]s?|person\w*|parejas?|turistas?|cabr[oa]s?|nin[oa]s?|joven\w*|tip[oa]s?|familias?|abuelit?[oa]s?|mujer|hombre|gringos?|lol[oa]s?)';
+
+    /**
+     * Traduce lo formal, lo informal y las palabras de cada quien a las pocas que entienden las reglas de abajo.
+     * Solo cambia palabras por otras que significan lo mismo; si algo es dudoso se deja como está, y más abajo se pregunta.
+     */
+    public static function llano($texto) {
+        $t = str_replace('×', 'x', strtolower(remove_accents(str_replace('×', 'x', $texto))));
+        $t = ' ' . trim(preg_replace('/\s+/u', ' ', str_replace(['¿', '?', '¡', '!', '"', '«', '»', '…'], ' ', $t))) . ' ';
+        $uno = ['un' => 1, 'una' => 1, 'uno' => 1, 'dos' => 2, 'tres' => 3, 'cuatro' => 4, 'cinco' => 5, 'seis' => 6, 'siete' => 7, 'ocho' => 8, 'nueve' => 9, 'diez' => 10];
+        $n = '(?:\d{1,3}|' . implode('|', array_keys($uno)) . ')';
+        $verbo = '(?:la venta|una venta|registr|anot|ingres|modific|actuali|cambi|sub[aei]|baj|aument|increment|rebaj|reduc|disminu|pon|fij|establ|dej|ajust|agreg|anad|sum|rest|descont|quit|marc|corr[ei]|el |la |los |las |#)';
+        $reglas = [
+            // Montos: «$10.500.-», «9'990», «10.500 clp», «6.500 c/u».
+            "/(\\d)\\s?[.,]-+(?= )/" => '$1',
+            "/(\\d)['’´](\\d{3})(?!\\d)/u" => '$1.$2',
+            '/(\d) ?(?:clp|pesitos)(?= )/' => '$1 pesos',
+            '/(\d(?:[\d.,]*\d)?(?: ?(?:mil|lucas?|k|pesos))?) (?:c\/u|cu|cada un[oa]|por unidad|la unidad)(?=[ ,.])/' => '$1',
+            // «vendi2 colombia», «2colombia»: faltó el espacio.
+            '/ ((?:vend|bend|lleg|qued)[a-z]{1,4})(\d{1,3}) /' => ' $1 $2 ',
+            '/(?<= )(\d{1,3})(?=(?!mil|luca|gram|kilo|litr|metr|pulg|hrs|hora|unid|pack)[a-z]{4})/' => '$1 ',
+            // Saludos y rodeos del principio: «Estimado, me permito informar que…», «oye, te cuento que…».
+            '/^ (?:(?:estimad[oa]s?|hola|holi|wena|wenas|buen(?:os|as)?(?: dias| tardes| noches)?|oye|oe|ya po|ya|mira|ojo|disculp[ae]|junto con saludar|(?:te|les|le) (?:cuento|informo|aviso|comento)|aviso|informo|comunico|confirmo|me permito (?:informar|comunicar|senalar)(?:le|les)?)(?: que)?[ ,.:]+)+(?! *$)/' => ' ',
+            '/ (?:por favor|porfa|porfis?|(?:muchas |mil )?gracias|de antemano|desde ya|poh?|altiro|al tiro|(?<=\d )no ?mas|(?<=[a-z]{3} )no ?mas)(?=[ ,.])/' => ' ',
+            "/ (?:(?:le|les|te) )?(?:favor(?: de)?|solicito|pido(?: que)?|agradeceria(?: que)?|agradezco|ruego|sirvase(?: a)?|tenga a bien|podri(?:a|as|an)(?: usted)?|pued(?:e|es)|quisiera(?: que)?|quiero(?: que)?|necesito(?: que)?|me gustaria(?: que)?|hay que|(?:tengo|tenemos) que|(?:voy|vamos) a|ayudame a)(?= $verbo)/" => ' ',
+        ];
+        $t = self::cambiar($reglas, $t);
+        // Las cifras van antes que lo demás: «diez mil» → «10 mil», «una luca» → «1 lucas», «luca y media» → «1500».
+        // «baja el colombia luca y media» es cuánto baja, no el precio final. El número va pegado a la palabra, así que se marca antes de pasarlo a cifras.
+        if (preg_match('/ (?:sub[aei]|baj[ae]|aument|rebaj)\w* /', $t)) {
+            $t = preg_replace_callback('/ ((?:a|en|por) )?((?:(?:' . implode('|', array_keys($uno)) . '|once|doce|quince|veinte|\d{1,3}) )?lucas? y media)(?= )/', function ($m) { return ' ' . ($m[1] ?: 'en ') . $m[2]; }, $t);
+        }
+        $t = ' ' . trim(LYB_Lista::cifras($t)) . ' ';
+        $t = preg_replace_callback('/(?<= )(' . implode('|', array_keys($uno)) . ') (?=(?:mil|lucas?)(?![a-z]))/', function ($m) use ($uno) { return $uno[$m[1]] . ' '; }, $t);
+        $mueve = '(?:sub\w+|baj\w+|aument\w+|rebaj\w+|sum\w+|agreg\w+|quit\w+|rest\w+|descu?[eo]nt\w+)';
+        $plata = '(?:\$ ?\d[\d.,]*(?: ?(?:mil|lucas?|k))?|\d[\d.,]* ?(?:mil|lucas?|k|pesos))(?![a-z\d])';
+        $monto = '\$? ?\d[\d.,]*(?: ?(?:mil|lucas?|k))?(?: pesos)?';
+        $t = self::cambiar([
+            '/(?<![\d.,])(?<![\d.,] )(?<!media )(?<!medias )lucas?(?![a-z])/' => '1 lucas',
+            '/(?<![\d.,] )(?<= )mil pesos(?= )/' => '1000 pesos',
+            "/(?<= )(a|en|por|$mueve) mil(?= (?:al?|el|la|los|las|del) | $)/" => '$1 1000 pesos',
+            // «a 9 500», «a nueve quinientos»: el espacio separa los miles.
+            '/(?<= )(a|en|por) (\$ ?)?(\d{1,3}) (\d{3})(?= (?:pesos )?$)/' => '$1 $2$3.$4',
+        ], preg_replace_callback('/(?<= )(a|en) (' . implode('|', array_keys($uno)) . ') (?=\d{3} (?:pesos )?$)/', function ($m) use ($uno) { return "$m[1] {$uno[$m[2]]} "; }, $t));
+        $t = preg_replace_callback('/(?<= )(' . implode('|', array_keys($uno)) . ')(?= unidad)/', function ($m) use ($uno) { return (string) $uno[$m[1]]; }, $t);
+        // «una prensa se quebró», «queda uno de colombia»: la cantidad escrita con palabras.
+        $t = preg_replace_callback('/(?<= )(' . implode('|', array_keys($uno)) . ')(?: de)?(?= (?:(?!pesos)[a-z]\S* ){1,5}se (?:me |nos )?(?:quebr|romp|rob|perd|venc|ca[iy]))/', function ($m) use ($uno) { return (string) $uno[$m[1]]; }, $t);
+        $gente = self::GENTE;
+        $falla = '(?:quebr\w+|rompi\w*|romp\w+|venci\w*|perdi\w*|rob(?:o|aron)|cay(?:o|eron)|mojaron|mojo|echo a perder|echaron a perder|dan(?:o|aron))';
+        $t = self::cambiar([
+            // Ventas dichas de otra manera.
+            '/ (?:se )?(?:me |nos )?acab\w+ de (?:llevar|comprar)(?:se|me|nos|selo|sela)? /' => ' se llevaron ',
+            "/ ((?:un|una|el|la|mi|otr[oa]) $gente) (?:se |me |nos )?(?:llevo|compro) /" => ' $1 se llevo ',
+            // El precio: «pasa a costar», «quedará en», «cobra 8.900 por el colombia», «véndelo a».
+            "/ (?:(?:va|pasa|pasara|empieza) a |ahora )*(?:costar|valer|cuestan?|valen?|salen?|saldra|costara|valdra)(?= $monto $)/" => ' vale',
+            '/ (?:desde|a partir de|a contar de) hoy(?: dia)?(?= )/' => ' ',
+            "/,? (?:va a quedar|van a quedar|debe quedar|deberia quedar|quedo|quedaron|quedar(?:a|an|ia)|quedara|queda|quedan|quede|pasa|pasan)(?= (?:a|en) $monto $)/" => ' pon',
+            "/ (?:cobr[ae]\\w*|vend[ae](?:lo|la)?) ($monto) por (?=[a-z#])/" => ' pon a $1 ',
+            "/ (?:vend[ae](?:lo|la|los|las)|cobr[ae](?:lo|la|los|las)?|marc[ae](?:lo|la)?|coloc\\w+|coloque\\w*|establec\\w+|establezca\\w*|asign\\w+)(?= (?:[^,]* )?(?:a|en) $monto $)/" => ' pon',
+            "/^ (?:vend[ae])(?= [^,]* (?:a|en) $monto $)/" => ' pon',
+            "/ precio de (?=$monto (?:al|a (?:la|las|los|el|#|[a-z])|para))/" => ' ',
+            "/ de \\$? ?\\d[\\d.,]*(?: (?:pesos|lucas?|mil))?(?= (?:a|por) \\$? ?\\d)/" => ' ',
+            // Sumar o quitar plata es mover el precio: «agrégale mil pesos al precio del…», «quítale $500».
+            "/ (?:sum[ae]\\w*|agreg\\w*|anad\\w*)(?= $plata)/" => ' sube',
+            "/ (?:quit\\w+|rest\\w+|saca\\w*|descu?[eo]nt\\w+)(?= $plata)/" => ' baja',
+            "/(?<= (?:sube|baja) )($plata)(?: al| en el| del)? precio (?:de )?/" => '$1 a ',
+            // «haz un 10% de descuento al…», «colombia 10% más».
+            '/ (?:aplic\w+ |ha[zg]\w* |dale |pon\w* )?(?:un |el )?(\d[\d.,]*) ?(?:%|por ?ciento) (?:de )?(?:rebaja|descuento|dcto|menos|mas barat[oa])(?: (?:al?|en))?(?= )/' => ' baja $1% ',
+            '/ (?:aplic\w+ |pon\w* )?(?:un |el )?(\d[\d.,]*) ?(?:%|por ?ciento) (?:de )?(?:mas(?: car[oa])?|aumento|alza|recargo)(?: (?:al?|en))?(?= )/' => ' sube $1% ',
+            // Unidades que llegan.
+            '/ (?:el |la )?(?:proveedor\w*|distribuidor\w*|camion|repartidor)(?: me| nos)? (?:trajo|dejo|entrego|mando) /' => ' llegaron ',
+            '/ (?:me |nos |se )?(?:acab\w+ de (?:llegar|entrar|recibir|ingresar)(?:me|nos)?|han? (?:llegado|ingresado|entrado)|entr(?:o|aron)|traj(?:o|eron)|recib(?:imos|io|ieron)|ingresamos|(?:ingreso|llegada) de) /' => ' llegaron ',
+            '/ (?:repusimos|repusieron|incorpor\w+)(?= \d)/' => ' repuse',
+            '/ (?:hay|tengo|son|tenemos) (\d+ [^,\d]*[a-z]) mas $/' => ' llegaron $1 ',
+            '/^ (\d+ [^,\d]*[a-z]) mas (?:al?|en|de|del|el) (?:el |la )?(?:stock|inventario|bodega) $/' => ' llegaron $1 ',
+            // Unidades que se pierden.
+            '/ (?:hay|tengo|son|tenemos) (\d+ [^,\d]*[a-z]) menos $/' => ' se rompio $1 ',
+            "/ (?:se )?(?:me |nos )?$falla (?=(?:$n) )/" => ' se rompio ',
+            '/ (?:quebre|quebramos|rompi|rompimos|bote|botamos|perdi|perdimos|mermas?(?: de)?|(?:dar|da|dale|di|dimos|de) de baja|use|usamos|ocupe|ocupamos|gaste|consumi|consumimos|saque|sacamos|retir[oe]|retiramos) (?=(?:' . $n . ') )/' => ' se rompio ',
+            "/^ (\\d+ [^,\\d]*[a-z]) (?:se (?:me |nos )?$falla|sal(?:io|ieron) mal\\w*) $/" => ' se rompio $1 ',
+            '/( se rompio \d+ [^,\d]*[a-z]) (?:vencid[oa]s?|quebrad[oa]s?|rot[oa]s?|mal[oa]s?|del? (?:stock|inventario|bodega)) $/' => '$1 ',
+            "/^ (\d+ [^,\d]*[a-z]) (?:vencid|quebrad|rot)[oa]s? $/" => ' se rompio $1 ',
+            // «quita 7 colombia» son unidades. «quítale 7 al colombia» puede ser un 7%: eso se pregunta.
+            // «descuenta 3 tazas» puede ser una rebaja: no se adivina.
+            '/ (?:quit\w+|rest\w+|saca\w*) (\d{1,2}) (?=(?!al? |pesos|lucas?|mil |por ?ciento|k |' . self::MEDIDAS . ')[a-z#])/' => ' se rompio $1 ',
+            '/^ (?:hoy|ayer|anoche|recien) (?=llegaron|repuse|se rompio)/' => ' ',
+            '/( llegaron \d+ [^,\d]*[a-z]) (?:del?|desde) (?:el |la )?(?:proveedor\w*|distribuidor\w*|fabrica|bodega) $/' => '$1 ',
+            // Lo que hay.
+            '/ (?:en verdad|en realidad|realmente)(?= )| real(?= del? )/' => '',
+            '/ (?:solo|apenas) (?=\d)/' => ' ',
+            '/^ ([a-z#][^\d]*[a-z\d]),? (\d+) en (?:stock|bodega) $/' => ' $1 quedan $2 ',
+            '/ stock (\d{1,4}) (?=(?!' . self::MEDIDAS . '|en |de |unidad)[a-z#])/' => ' quedan $1 ',
+            '/ (?:solamente|actualmente|unicamente) /' => ' ',
+            "/ (?:me |nos )?(?:tengo|tenemos|contamos con|disponemos de|dispongo de|cuento con|conte|contamos|queda|quedaron|quedo|hay) (?=(?:$n) )/" => ' quedan ',
+            '/( quedan \d+ [^,\d]*[a-z]) en (?:(?:la|el) )?(?:bodega|stock|tienda|local) $/' => '$1 ',
+            '/ es de (?=\d+ (?:unidad\w*|uds?)? ?$)/' => ' en ',
+            '/ (stock|quedan) cero(?= [a-z#])/' => ' $1 0',
+            '/ (en|a) cero(?= $| unidades)/' => ' $1 0',
+            '/ (pon\w*|deja\w*|marca\w*) (.*) sin (?:stock|existencias|unidades) $/' => ' $1 $2 agotado ',
+            // «el kilo de blend», «blend de kilo»: es el de 1 kg.
+            '/^ (?:el )?kilo de ([a-z][^,\d]*) (?=(?:a|en) \$? ?\d)/' => ' $1 1 kg ',
+            '/(?<![\d.,] )(?<!medio )(?<!cuarto )(?<!un )(?<= )de kilo(?= )/' => 'de 1 kg',
+            '/ (?:unid|uds|u\.|unids\.?)(?= )/' => ' unidades',
+            '/ tes(?= )/' => ' te', // «2 tés verdes»
+        ], $t);
+        return preg_replace_callback('/ (se rompio|quedan|llegaron|repuse|stock) (' . implode('|', array_keys($uno)) . ')(?: de)?(?= [a-z#])/', function ($m) use ($uno) { return " $m[1] {$uno[$m[2]]}"; }, $t);
+    }
+
+    /** Aplica reglas en orden. Si una fallara por un texto raro, se sigue con lo que había. */
+    private static function cambiar($reglas, $t) {
+        foreach ($reglas as $de => $a) {
+            $t = preg_replace($de, $a, $t) ?? $t;
+        }
+        return $t;
     }
 
     /** 6.490 · $6.490 · 6 mil · 6,5 lucas. Devuelve null si no es claro. */
@@ -163,7 +290,11 @@ class LYB_Cambios {
     public static function entender($texto) {
         $t = ' ' . trim(preg_replace('/\s+/u', ' ', strtolower(remove_accents($texto)))) . ' ';
         $t = str_replace(['¿', '?', '¡', '!', '"', '«', '»', ';'], ' ', $t);
+        $t = preg_replace('/(?<=[a-z]) ?[:=] ?(?=\$? ?\d)/', ' a ', $t); // «colombia: $11.000», «stock colombia = 8»
         $t = LYB_Lista::cifras($t);
+        if ($ya = self::se_acabo($t)) {
+            return $ya;
+        }
         $t = preg_replace_callback('/ (llego|llegaron|recibi|repuse|ingresaron|ingrese|quedan|agrega|suma|quita|en|son) (' . implode('|', array_reverse(array_keys(array_slice(LYB_Lista::NUMEROS, 0, 12)))) . ') (?=[a-z]|$)/', function ($m) { return " $m[1] " . LYB_Lista::NUMEROS[$m[2]] . ' '; }, $t);
         $llego = '(?:llego|llegaron|repuse|recibi|ingresaron|ingrese|se rompi\w*|se quebr\w*|se venci\w*|se perdi\w*)';
         if (preg_match("/ $llego (?!\\d)/", $t) && preg_match("/ $llego .* (?:a|por|en) \\$? ?\\d|\\$|pesos|lucas| mil /", $t)) {
@@ -172,21 +303,29 @@ class LYB_Cambios {
         if (preg_match('/ (?:llego|llegaron|repuse|recibi|ingres\w*|agreg\w*|stock|vend\w*) /', $t) && ($duda = LYB_Lista::por_caja($t))) {
             return ['error' => $duda];
         }
+        // Lo que cuesta comprarlo, o lo que cobra otro, no es el precio de esta tienda.
+        $costo = (bool) preg_match('/ (?:me (?:cuesta|vale|sale|costo|salio|cobr\w+|vend\w+)|costos?|compre|compramos|competencia|proveedor\w*|subio|subieron|subia|bajaron) /', $t);
+        // «necesito reponer 7» todavía no llega, y «agrega 7 fotos» no son unidades.
+        if (preg_match('/ (?:necesito|necesitamos|quiero|hay que|tengo que|tenemos que|voy a|vamos a|faltan?|debo) (?:reponer|comprar|pedir|encargar|traer) | \d+ (?:fotos?|imagen\w*|cuotas?|dias?|clientes?|personas?|pedidos?|reservas?|encargos?|horas?) /', $t)) {
+            return [];
+        }
         $t = preg_replace('/ (?:hola|por favor|porfa|porfavor|quiero|quisiera|necesito|puedes|podrias|me) (?=\S)/', ' ', $t);
         $num = '\$? ?(\d[\d.,]*) ?(mil|lucas?|k)?(?![\d\w])';
-        $subir = '(?:sub[ei]\w*|aument\w*|increment\w*)';
+        $subir = '(?:sub[aei]\w*|aument\w*|increment\w*)';
         $bajar = '(?:baj[ae]\w*|rebaj\w*|disminu\w*|reduc\w*|descont\w*|descuent\w*)';
         $sumar = '(?:llego|llegaron|agreg\w*|sum[ae]\w*|repuse|repon\w*|recibi|ingres\w*|anad\w*)';
         $restar = '(?:quita\w*|rest[ae]\w*|saca\w*|descont\w*|descuent\w*|perdi|se rompi\w*|se perdi\w*|se quebr\w*|se venci\w*)';
-        $poner = '(?:pon\w*|deja\w*|cambi\w*|actualiz\w*|fij\w*|que quede|quede|tiene|tenga|ajust\w*|corrig\w*|modific\w*)';
+        $poner = '(?:pon\w*|dej[ae]\w*|cambi\w*|actuali[cz]\w*|fij\w*|que quede|quede|tiene|tenga|ajust\w*|corrig\w*|correg\w*|corrij\w*|modifi\w*)';
         // «se me quebró 1» y «quita 2 que se quebraron» bajan unidades, no el precio.
         $t = preg_replace('/ (?:(?:un|una|uno) )?(\d+ .*) que se (?:quebr|rompi|venci|perdi)\w* /', ' $1 se rompio ', $t);
         $t = preg_replace('/ (?:quita\w*|saca\w*|resta\w*) (\d+ .*) se rompio /', ' se rompio $1 ', $t);
-        $de_stock = (bool) preg_match('/ (?:stock|unidad(?:es)?|uds?|inventario|existencias?|agotad[oa]s?|quedan?|hay) /', $t) || preg_match("/ (?:llego|llegaron|repuse|repon\w*|recibi|ingres\w*|agreg\w*|se rompi\w*|se quebr\w*|se venci\w*|se perdi\w*) \d/", $t) || preg_match("/ $llego .*\d/", $t);
-        $orden = (bool) preg_match("/ (?:$subir|$bajar|$sumar|$restar|$poner|precio|stock|marca\w*) /", $t);
+        $de_stock = (bool) preg_match('/ (?:stock|unidad(?:es)?|uds?|inventario|existencias?|agotad[oa]s?|quedan?|hay) /', $t) || preg_match("/ (?:llego|llegaron|repuse|repon\w*|recibi|ingres\w*|agreg\w*|sum[ae]\w*|anad\w*|se rompi\w*|se quebr\w*|se venci\w*|se perdi\w*) \d(?![\d.,]* ?(?:pesos|lucas?|mil|k) )/", $t) || preg_match("/ $llego .*\d/", $t);
+        $orden = (bool) preg_match("/ (?:$subir|$bajar|$sumar|$restar|$poner|precio|stock|inventario|existencias?|marca\w*) /", $t);
         $pregunta = (bool) preg_match('/^ (?:(?:y|a|hola) )*(?:que(?!.* (?:quede|valga|cueste|tenga) )|cual(?:es)?|como|quien) | cuant[oa]s? /', $t);
         // «colombia a 8.990» y «el colombia vale 8.990» también son una orden.
         $orden = $orden || (!$pregunta && !$de_stock && preg_match('/^ (?!ventas? )[a-z#].* (?:a|vale|cuesta|valga|cueste) \$? ?\d[\d.,]* ?(?:mil|lucas?|k|pesos)? $/', $t));
+        // Con $, «pesos» o «lucas» no hace falta verbo: «colombia $11.000», «molinillo en 18 lucas».
+        $orden = $orden || (!$pregunta && !$de_stock && preg_match('/^ (?!ventas? |vend)[a-z#][^$]* (?:(?:en )?(?:\$ ?\d[\d.,]*(?: ?(?:mil|lucas?|k))?|\d[\d.,]* ?(?:mil|lucas?|k|pesos))) $/', $t));
         if ($pregunta && !preg_match("/ (?:$subir|$bajar|$sumar|$restar|pon\w*|deja\w*|cambi\w*) /", $t)) {
             return []; // «a cuánto está el blend de 250»
         }
@@ -198,13 +337,27 @@ class LYB_Cambios {
                 }
                 return self::listo('stock', 'fijo', 0.0, preg_replace("/ (?:marca\w*|$poner|agotad[oa]s?|como) /", ' ', str_replace(' ', '  ', $t)));
             }
-            return $orden && preg_match("/ (?:$subir|$bajar|$poner) /", $t) ? ['error' => 'Falta el número. Ejemplo: «sube el café Colombia a 6.490».'] : [];
+            return $orden && !$pregunta && !preg_match('/ (?:horario|foto\w*|imagen\w*|descripcion|nombre) /', $t) && preg_match("/ (?:$subir|$bajar|$poner) /", $t) ? ['error' => 'Falta el número. Ejemplo: «sube el café Colombia a 6.490».'] : [];
         }
         if (!$orden && !preg_match('/ (?:quedan?|hay) \d/', $t)) {
             return [];
         }
         if (preg_match('/ (?:no(?! mas )|nunca|jamas|tampoco|ni) /', $t)) {
             return ['error' => self::CON_NO];
+        }
+        if (!$de_stock && $costo) {
+            return ['error' => 'Aquí cambio el precio al que tú vendes. Si es ese, escríbelo así: «el café Colombia a 6.490».'];
+        }
+        if (preg_match('/ (?:si|deberia\w*|conviene|subo|bajo|subiera|bajara|subiria|bajaria) /', $t)) {
+            return ['error' => 'No me quedó claro si quieres cambiarlo. Si es así, escribe por ejemplo «sube el café Colombia a 6.490».'];
+        }
+        // Nada queda programado: el cambio se aplica al confirmar.
+        if (preg_match('/ (?:(?<! la )(?<! esta )(?<! de )manana|(?:desde|a partir del?|hasta) (?:el|la|manana|proxim\w+|lunes|martes|miercoles|jueves|viernes|sabado|domingo)|proxim[oa]|cuando|avisame|avisa|minimo|maximo) /', $t) || (!$de_stock && preg_match('/ (?:el|este) (?:' . implode('|', LYB_Preguntas::DIAS) . ') /', $t))) {
+            return ['error' => 'Aquí los cambios se hacen al tiro, no quedan programados ni con avisos. Escríbelo cuando quieras aplicarlo.'];
+        }
+        // «a 10.500 o 11.000», «entre 10 y 12», «como a 10.500»: no hay un solo número.
+        if (preg_match('/ entre [^a-z]*\d[^a-z]* y |\d(?: \w+)? o (?:a |en |unos )?\$? ?\d| (?:como|unos|unas|cerca de|alrededor de|tipo) (?:a |de |en )?\$? ?\d| (?:quedan|hay) \d.* nuev[oa]s $/', $t)) {
+            return ['error' => 'Escríbeme el número exacto. Ejemplo: «stock de filtros en 20» o «sube el café Colombia a 6.490».'];
         }
         if (preg_match('/ (?:menos|casi|aprox\w*|mas o menos) | y (?:medi[oa](?! (?:kilo|litro|kg))|pico|tant[oa]s?) /', $t)) {
             return ['error' => 'Escríbeme el número exacto. Ejemplo: «stock de filtros en 20» o «sube el café Colombia a 6.490».'];
@@ -260,6 +413,10 @@ class LYB_Cambios {
                 if (floor($v) !== $v && function_exists('wc_get_price_decimals') && wc_get_price_decimals() === 0) {
                     return ['error' => 'Tus precios no llevan decimales. ¿Quisiste decir ' . number_format($v * 1000, 0, ',', '.') . '? Escríbelo así, con los miles completos.'];
                 }
+                // «sube colombia 11000»: ¿queda en 11.000 o sube 11.000? Con plata no se adivina.
+                if ($signo && $m[1] === '' && !preg_match("/^ (?:$subir|$bajar) /", $m[0]) && !preg_match("/ (?:$subir|$bajar)(?: precio)? $/", ' ' . trim(strstr($t, $m[0], true)) . ' ')) {
+                    return ['error' => 'No me quedó claro si queda en ese precio o cambia en esa cantidad. Escribe «sube el café Colombia a 6.490» o «sube el café Colombia en 500».'];
+                }
                 $fijo = $m[1] === 'a' || !$signo;
                 // «descuenta 3 tazas» son unidades; «pon 9 perú» no es un precio de $9.
                 $suelto = empty($m[3]) && !preg_match('/\$|pesos/', $m[0]);
@@ -277,6 +434,17 @@ class LYB_Cambios {
             return ['error' => 'Para bajar unidades, escribe cuántas quedan. Ejemplo: «stock del café Colombia en 20».'];
         }
         return ['error' => 'No me quedó claro el precio. Ejemplo: «sube el café Colombia a 6.490».'];
+    }
+
+    /** «se acabó el colombia», «no me quedan filtros», «prensa agotada»: el stock es cero. @return array vacío si no lo dice */
+    private static function se_acabo($t) {
+        if (preg_match('/ (?:que|cual(?:es)?|cuant\w+|quien|cuando|si|pero|casi|por|marc\w+|pon\w*|deja\w*) |\d(?! ?' . self::MEDIDAS . ')/', preg_replace('/#\d+/', '#', $t))
+            || !(preg_match('/^ (?:hoy )?(?:no (?:me |nos )?(?:quedan?|hay|tengo|tenemos)|se (?:me |nos )?(?:acabo|acabaron|agoto|agotaron|termino|terminaron)|(?:me|nos) (?:quede|quedamos) sin|(?:estoy|estamos|quede|quedamos) sin)(?: mas| ningun[oa]?)? (.+) $/', $t, $m)
+                || preg_match('/^ (.+?) (?:ya )?(?:se (?:me |nos )?(?:acabo|acabaron|agoto|agotaron|termino|terminaron)|(?:(?:esta|estan|quedo|quedaron) )?(?:agotad[oa]s?|sin stock)) $/', $t, $m))
+            || preg_match('/ (?:nada|tod[oa]s?|stock|algun\w*|productos?|unidad(?:es)?|cosas?|ya|pedidos?|ventas?|horas?|plata|ofertas?|promo\w*|descuentos?|manana|para|no|nunca|tampoco) /', " $m[1] ")) {
+            return [];
+        }
+        return self::listo('stock', 'fijo', 0.0, $m[1]) + ['suave' => true];
     }
 
     private static function precio($modo, $valor, $resto, $verbos) {

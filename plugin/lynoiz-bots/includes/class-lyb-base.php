@@ -83,10 +83,9 @@ class LYB_Base {
 
     public static function pantalla() {
         $abre = function ($que, $mas = '') {
-            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="margin:12px 0"' . $mas . '><input type="hidden" name="action" value="lyb_accion"><input type="hidden" name="que" value="' . esc_attr($que) . '">';
+            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="lyb-base"' . $mas . '><input type="hidden" name="action" value="lyb_accion"><input type="hidden" name="que" value="' . esc_attr($que) . '">';
             wp_nonce_field('lyb_accion');
         };
-        echo '<h2 id="bases">Reutilizar en otra página</h2><p>Los datos de contacto y las claves de cada negocio no se copian ni se cambian.</p>';
         $abre('base');
         echo '<label for="lyb_base">Partir desde una base</label> <select id="lyb_base" name="base" style="max-width:100%">';
         foreach (self::listas() as $k => $b) {

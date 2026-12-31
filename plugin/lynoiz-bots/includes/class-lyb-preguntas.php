@@ -8,7 +8,10 @@ defined('ABSPATH') || exit;
 class LYB_Preguntas {
     const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
-    const RELLENO = 'a|al|cuant[oa]s?|que|como|cual(?:es)?|es|son|fue|fueron|el|la|los|las|lo|de|del|en|un|una|por|para|mi|mis|me|se|he|hemos|ha|han|hice|hicimos|hizo|tuve|tuvimos|hay|hubo|va|van|vamos|ya|y|plata|dinero|monto|valor|dime|ver|muestra\w*|quiero|saber|necesito|hola|porfa|por favor|favor|porfavor|resumen|informe|reporte|tienda|negocio|unidad(?:es)?|hasta ahora|dia|mes|vende|venden|producto|productos';
+    const RELLENO = 'a|al|cuant[oa]s?|que|como|cual(?:es)?|es|son|fue|fueron|el|la|los|las|lo|de|del|en|un|una|por|para|mi|mis|me|se|he|hemos|ha|han|hice|hicimos|hizo|tuve|tuvimos|hay|hubo|va|van|vamos|ya|y|plata|dinero|monto|valor|dime|ver|muestra\w*|quiero|saber|necesito|hola|porfa|por favor|favor|porfavor|resumen|informe|reporte|tienda|negocio|unidad(?:es)?|hasta ahora|dia|mes|vende|venden|producto|productos|articulos?|detalle|total(?:es)?|durante|nos|ido|estado|estuvo|estuvieron|solicito|podria\w*|puede\w*|indic\w+|indiqueme|entregue\w*|muestr\w*|ascienden?|asciende|actual\w*|por ciento|hoy|entonces|po|tal';
+
+    /** Otras maneras de preguntar por lo vendido, además de «venta» y «vender». */
+    const VERBOS = 'gan(?:e|o|amos|ancias?|ando|ado)|utilidad(?:es)?|margen|ingres\w+|factur\w+|recaud\w+|entro|llevo|llevamos|voy|vamos|top \d+|ranking|estrellas?|(?:lo |el |los |la |las )?(?:que )?mas (?:sale|salen|piden|pedid[oa]s?|compran|comprad[oa]s?|se (?:lleva|llevan))';
 
     /** Medianoche. El día del cambio de hora en Chile no hay 00:00, y «un día antes» quedaría a la 01:00. */
     private static function dia(DateTimeImmutable $d, $salto = '') {
@@ -62,7 +65,20 @@ class LYB_Preguntas {
         $ultimos = function ($d) use ($hoy, $ahora) {
             return $d >= 1 && $d <= 366 ? [null, self::dia($hoy, '-' . ($d - 1) . ' days'), $ahora, $d === 1 ? 'hoy' : "los últimos $d días"] : null;
         };
+        $n = preg_replace(['/ (?:primero|1ro|1ero) de (?=' . $m_ . ')/', '/ (?:el |al |del )?dia de (?=hoy|ayer|anteayer)/', '/ (?:lo que va|lo que llevo|lo que llevamos|en lo que va) (?=del? )/'], [' 1 de ', ' ', ' '], $n);
+        // «los últimos siete días», «hace tres días»: el número puede venir con palabras.
+        $n = preg_replace_callback('/ (dos|tres|cuatro|cinco|seis|siete|ocho|nueve)(?= (?:ultimos )?dias )/', function ($m) { return ' ' . LYB_Lista::NUMEROS[$m[1]]; }, LYB_Lista::cifras($n));
         foreach ([
+            // «del 20 de noviembre al 5 de diciembre».
+            "(?:entre el|desde el|del|el) (\\d{1,2}) de ($m_)(?: del? (20\\d\\d))? (?:y el|y|al|hasta el|hasta) (\\d{1,2}) de ($m_)(?: del? (20\\d\\d))?" => function ($m) use ($fecha, $hoy) {
+                $b = $fecha($m[4], $m[5], $m[6] ?? 0);
+                $a = $fecha($m[1], $m[2], $m[3] ?: ($m[6] ?? 0));
+                if ($a && $b && $a > $b && !$m[3]) { // «del 20 de diciembre al 5 de enero» empezó el año anterior
+                    $a = $fecha($m[1], $m[2], (int) $b->format('Y') - 1);
+                }
+                $mes = function ($d) { return self::MESES[$d->format('n') - 1]; };
+                return $a && $b && $a <= $b ? [null, $a, self::dia($b, '+1 day'), "el {$m[1]}" . ($a->format('Yn') === $b->format('Yn') ? '' : ' de ' . $mes($a) . ($a->format('Y') === $b->format('Y') ? '' : $a->format(' \d\e Y'))) . " al {$m[4]} de " . $mes($b) . $b->format(' \d\e Y')] : null;
+            },
             "(?:entre el|desde el|del|el) (\\d{1,2}) (?:y el|y|al|hasta el|hasta) (\\d{1,2}) de ($m_)(?: del? (20\\d\\d))?" => function ($m) use ($fecha) {
                 $a = $fecha($m[1], $m[3], $m[4] ?? 0);
                 $b = $fecha($m[2], $m[3], $m[4] ?? 0);
@@ -86,7 +102,12 @@ class LYB_Preguntas {
                 $a = (int) $hoy->format('Y') - 1;
                 return [null, self::dia($hoy->setDate($a, 1, 1)), self::dia($hoy->setDate($a + 1, 1, 1)), (string) $a];
             },
-            '(?:ultim[oa]s |en |hace )?(\d{1,3}) (?:ultimos )?dias' => function ($m) use ($ultimos) {
+            // «hace 3 días» es ese día, no los últimos tres.
+            'hace (\d{1,3}) dias?' => function ($m) use ($hoy) {
+                $d = self::dia($hoy, "-{$m[1]} days");
+                return $m[1] >= 1 && $m[1] <= 366 ? [null, $d, self::dia($d, '+1 day'), 'el ' . $d->format('d/m/Y')] : null;
+            },
+            '(?:ultim[oa]s |en )?(\d{1,3}) (?:ultimos )?dias' => function ($m) use ($ultimos) {
                 return $ultimos((int) $m[1]);
             },
             'ultima semana' => function () use ($ultimos) { return $ultimos(7); },
@@ -96,6 +117,12 @@ class LYB_Preguntas {
                 return [null, self::dia($l, '-7 days'), $l, 'la semana pasada'];
             },
             'mes (?:pasado|anterior)' => $fijo('ventas-mes-pasado', 'el mes pasado'),
+            // El fin de semana más reciente que ya empezó.
+            '(?:este |el |del )?(?:fin de semana|finde)( pasado)?' => function ($m) use ($hoy, $ahora) {
+                $s = self::dia($hoy, '-' . (((int) $hoy->format('N') + 1) % 7) . ' days');
+                $s = !empty($m[1]) && (int) $hoy->format('N') >= 6 ? self::dia($s, '-7 days') : $s;
+                return [null, $s, min($ahora, self::dia($s, '+2 days')), 'el fin de semana del ' . $s->format('d/m')];
+            },
             '(?:esta |la |de la )semana' => $fijo('ventas-semana', 'esta semana'),
             '(?:este|el|del|en el) mes' => $fijo('ventas-mes', 'este mes'),
             '(?:antes de ayer|anteayer|antier|antes ayer)' => function () use ($hoy) {
@@ -103,11 +130,16 @@ class LYB_Preguntas {
             },
             'ayer' => $fijo('ventas-ayer', 'ayer'),
             'hoy(?: dia)?' => $fijo('ventas-hoy', 'hoy'),
-            '(' . implode('|', self::DIAS) . ')( pasado)?' => function ($m) use ($hoy) {
+            '(?:este |el |del )?(' . implode('|', self::DIAS) . ')( pasado)?' => function ($m) use ($hoy) {
                 $atras = ((int) $hoy->format('N') - 1 - array_search($m[1], self::DIAS, true) + 7) % 7;
                 $d = self::dia($hoy, '-' . (!$atras && !empty($m[2]) ? 7 : $atras) . ' days');
                 return [null, $d, self::dia($d, '+1 day'), 'el ' . str_replace(['miercoles', 'sabado'], ['miércoles', 'sábado'], $m[1]) . $d->format(' d/m')];
             },
+            // «cuánto vendí el 24»: el de este mes, si ya pasó.
+            '(?:el|del) (?:dia )?(\d{1,2})(?= $)' => function ($m) use ($hoy) {
+                return (int) $m[1] >= 1 && (int) $m[1] <= (int) $hoy->format('j') ? [null, $d = self::dia($hoy->setDate((int) $hoy->format('Y'), (int) $hoy->format('n'), (int) $m[1])), self::dia($d, '+1 day'), "el {$m[1]} de " . self::MESES[$hoy->format('n') - 1] . $hoy->format(' \d\e Y')] : null;
+            },
+            '(?:el|del) dia' => $fijo('ventas-hoy', 'hoy'),
         ] as $patron => $hacer) {
             while (preg_match("/ (?:$patron)(?= )/", $n, $m)) {
                 $n = preg_replace('/' . preg_quote($m[0], '/') . '(?= )/', ' ·', $n, 1);
@@ -123,8 +155,21 @@ class LYB_Preguntas {
         $n = ' ' . trim($n) . ' ';
         [$queda, $periodos] = self::periodos($n, $ahora);
         $pedidos = $periodos && preg_match('/ pedidos? /', $n) && ($periodos[0][0] ?? '') !== 'ventas-hoy';
-        if (!$pedidos && !preg_match('/ (?:ventas?|vend\w+|gan(?:e|o|amos|ancias?|ando|ado)|utilidad(?:es)?|margen|ingres\w+|factur\w+|entro|llevo|llevamos|voy|vamos) /', $n)) {
-            return null;
+        if (preg_match('/ (?:cierre|cuadratura|arqueo)(?: de(?: la)?)? caja /', $n) && !$periodos) {
+            [$queda, $periodos] = self::periodos(preg_replace('/ (?:cierre|cuadratura|arqueo)(?: de(?: la)?)? caja /', ' ventas de hoy ', $n), $ahora);
+            $n = ' ventas ';
+        }
+        // «cuánto hice ayer», «cómo nos fue el lunes», «lo de ayer», «y ayer?»: sin la palabra venta, sirven solo
+        // con una fecha y si no sobra ninguna otra palabra. «agenda de hoy» o «quién vino ayer» no entran.
+        $suelta = false;
+        if (!$pedidos && !preg_match('/ (?:ventas?|vend\w+|' . self::VERBOS . ') /', $n)) {
+            $suelta = $periodos && (preg_match('/^ (?:(?:y|a|lo|de|del|el|la|que|tal) )*$/', preg_replace('/ +/', ' ', " $queda "))
+                || (preg_match('/ (?:hice|hicimos|hizo|hecho|fue|ido|plata|dinero|recaud\w+|caja|total(?:es)?|estuvo|resultado\w*|balance|como (?:va|van|estuvo|ha estado|estamos)) /', " $n ") && !preg_match('/ (?:que|quien) (?:dia|fue|hora|fecha) /', $n)
+                    && trim(preg_replace('/ (?:' . self::RELLENO . '|hecho|recaud\w+|caja|resultado\w*|balance|estamos|entrado)(?= )/', ' ', $queda)) === ''));
+            if (!$suelta) {
+                return null;
+            }
+            $queda = ' ';
         }
         if (count($periodos) > 1) {
             return self::no_seguro('Son dos fechas distintas. Pregúntame por una a la vez.');
@@ -134,10 +179,11 @@ class LYB_Preguntas {
         }
         $ganancia = (bool) preg_match('/ (?:gan(?:e|o|amos|ancias?|ando|ado)|utilidad(?:es)?|margen) /', $n);
         $mas = 0;
-        $queda = preg_replace('/ (?:mas vend\w+|mas se vend\w+|se vend\w+ mas|vend[oi] mas(?! que)|top|estrellas?|mejor(?:es)? productos?)(?= )/', ' ', $queda, -1, $mas);
+        $queda = preg_replace('/ (?:top \d+|ranking|(?:con )?(?:mayor|mas) (?:ventas?|salida|rotacion)|(?:que )?mas (?:sale|salen|piden|pedid[oa]s?|compran|comprad[oa]s?)|que mas se (?:lleva|llevan|vende)|sale mas|mas vend\w+|mas se vend\w+|se vend\w+ mas|vend[oi] mas(?! que)|top|estrellas?|mejor(?:es)? productos?)(?= )/', ' ', $queda, -1, $mas);
         $canal = 0;
         $queda = preg_replace('/ (?:local|web|pagina|online|internet)(?= )/', ' ', $queda, -1, $canal);
-        $queda = preg_replace('/ (?:ventas?|vend\w+|gan(?:e|o|amos|ancias?|ando|ado)|utilidad(?:es)?|margen|ingres\w+|factur\w+|entro|llevo|llevamos|voy|vamos' . ($pedidos ? '|pedidos?' : '') . ')(?= )/', ' ', $queda);
+        $queda = preg_replace('/ (?:ventas?|vend\w+|' . self::VERBOS .
+            '|recaud\w+|caja' . ($pedidos ? '|pedidos?' : '') . ')(?= )/', ' ', $queda);
         $queda = trim(preg_replace('/\s+/', ' ', preg_replace('/ (?:' . self::RELLENO . ')(?= )/', ' ', $queda)));
         if ($queda !== '' && !$periodos && !$mas) {
             return null; // «cuántos colombia vendí», sin fecha: lo responde la consulta del producto
@@ -153,10 +199,10 @@ class LYB_Preguntas {
         if ($mas) {
             return LYB_Bot_Dueno::mas_vendido(['titulo' => "Lo más vendido $de", 'lineas' => [], 'filas' => []], $desde, $hasta);
         }
-        $r = LYB_Bot_Dueno::ventas($q, $ahora, ['titulo' => "Ventas $de", 'lineas' => [], 'filas' => []], [$desde, $hasta], (bool) $canal);
         if ($ganancia) {
-            array_unshift($r['lineas'], 'Esto es lo vendido, no la ganancia: no sé cuánto te costaron los productos.');
+            return LYB_Ganancia::responder("Ganancia $de", $desde, $hasta, $ahora);
         }
+        $r = LYB_Bot_Dueno::ventas($q, $ahora, ['titulo' => "Ventas $de", 'lineas' => [], 'filas' => []], [$desde, $hasta], (bool) $canal);
         return $r;
     }
 

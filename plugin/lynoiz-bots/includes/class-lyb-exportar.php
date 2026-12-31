@@ -13,7 +13,7 @@ class LYB_Exportar {
     public static function formulario() {
         echo '<form class="lyb-excel" method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="lyb_pedidos">';
         wp_nonce_field('lyb_pedidos');
-        echo '<label for="lyb-periodo">Descargar mis pedidos en Excel</label><select id="lyb-periodo" name="dias">';
+        echo '<label for="lyb-periodo"><span class="dashicons dashicons-media-spreadsheet" aria-hidden="true"></span>Descargar mis pedidos en Excel</label><select id="lyb-periodo" name="dias">';
         foreach (self::PERIODOS as $k => $t) {
             echo '<option value="' . esc_attr($k) . '"' . selected((string) $k, '30', false) . '>' . esc_html($t) . '</option>';
         }

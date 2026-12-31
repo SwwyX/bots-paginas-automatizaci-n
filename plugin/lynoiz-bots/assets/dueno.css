@@ -1,24 +1,297 @@
-.lyb-dueno{background:#fff;color:#1d2327;font-size:14px;line-height:1.5}
-.wrap .lyb-dueno{border:1px solid #dcdcde;border-radius:10px;padding:20px}
-.lyb-dueno .lyb-botones{display:flex;flex-wrap:wrap;gap:8px}
-.lyb-dueno button{min-height:40px;padding:8px 14px;border:1px solid #8c8f94;border-radius:8px;background:#fff;color:#1d2327;font:inherit;cursor:pointer}
-.lyb-dueno button:hover{border-color:var(--lyb)}
-.lyb-dueno button:focus-visible{outline:3px solid var(--lyb);outline-offset:2px}
-.lyb-dueno button[aria-pressed=true]{background:var(--lyb);border-color:var(--lyb);color:var(--lyb-t)}
-.lyb-dueno .lyb-resp{margin-bottom:20px;scroll-margin-top:60px}
-.lyb-dueno .lyb-resp h3{margin:0 0 8px;font-size:18px}
-.lyb-dueno .lyb-resp p{margin:0 0 4px;font-size:14px}
-.lyb-dueno table{width:100%;margin-top:12px;border-collapse:collapse}
-.lyb-dueno td{padding:9px 0;border-top:1px solid #e5e5e5;overflow-wrap:anywhere}
-.lyb-dueno td+td{padding-left:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Pantallas del plugin en el panel. Colores: --lyb y --lyb-t son los del negocio; el resto, los grises de WordPress.
+   --lyb-b es el del negocio para bordes, íconos y foco: igual si es oscuro y oscurecido si es claro, porque un amarillo no se distingue sobre blanco. */
+body{--sup:#fff;--sua:#f3f4f5;--ln:#e5e5e5;--ln2:#d5d7da;--bor:#8c8f94;--tx:#1d2327;--tx2:#50575e;--tx3:#757575;--mal:#b32d2e;--mal-f:#fbe3e3;--ojo:#8a4b00;--bien:#0a5c28;--bien-f:#dcf3e3}
+.lyb-dueno,.lyb-pagina{--lyb-b:#1d2327}
+@supports(color:oklch(from red min(l,.5) c h)){.lyb-dueno,.lyb-pagina{--lyb-b:oklch(from var(--lyb) min(l,.55) c h)}}
+.lyb-dueno,.lyb-pagina{color:var(--tx);font-size:14px;line-height:1.5}
+.lyb-pagina{max-width:1160px}
+.lyb-pagina *,.lyb-dueno *{box-sizing:border-box}
+.lyb-pagina .dashicons{flex:none}
+.lyb-tarjeta{margin:0;padding:24px;border:1px solid var(--ln2);border-radius:12px;background:var(--sup)}
+.lyb-tarjeta>h2,.lyb-tarjeta form>h2{margin:0 0 4px;padding:0;font-size:18px;line-height:1.3}
+.lyb-para{margin:0 0 16px;color:var(--tx2);font-size:14px}
+.lyb-pagina>.lyb-tarjeta{margin-top:20px}
+.lyb-pagina .lyb-tarjeta>:last-child{margin-bottom:0}
 
+/* Cabecera con el color del negocio */
+.lyb-cabeza{margin-top:16px;padding:24px 28px;border-radius:12px;background:var(--lyb);color:var(--lyb-t)}
+.lyb-cabeza p{margin:0;font-size:14px}
+.lyb-cabeza h1{margin:0;padding:0;color:inherit;font-size:28px;font-weight:600;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
+
+/* Botones y campo para escribir */
+.lyb-dueno button{min-height:44px;padding:8px 14px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx);font:inherit;cursor:pointer}
+.lyb-dueno button:hover{border-color:var(--lyb-b);background:var(--sua)}
+.lyb-dueno button:focus-visible,.lyb-pagina summary:focus-visible,.lyb-indice a:focus-visible,.lyb-pagina .button:focus-visible{outline:3px solid var(--lyb-b);outline-offset:2px;box-shadow:none}
+.lyb-dueno button[aria-pressed=true]{background:var(--lyb);border-color:var(--lyb);color:var(--lyb-t)}
+.lyb-dueno button[disabled]{opacity:.6;cursor:default}
+.lyb-dueno .lyb-botones{display:flex;flex-wrap:wrap;gap:8px}
 .lyb-dueno .lyb-escribir{display:flex;gap:8px;align-items:flex-end;margin-bottom:16px}
 .lyb-dueno .lyb-escribir label{flex:1;min-width:0;font-weight:600}
-.lyb-dueno .lyb-escribir input{display:block;width:100%;min-height:44px;margin:4px 0 0;padding:8px 12px;border:1px solid #8c8f94;border-radius:8px;font-size:16px;font-weight:400}
+.lyb-dueno .lyb-escribir input{display:block;width:100%;min-height:44px;margin:4px 0 0;padding:8px 12px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx);font-size:16px;font-weight:400}
 .lyb-dueno .lyb-escribir button,.lyb-dueno .lyb-si{min-height:44px;background:var(--lyb);border-color:var(--lyb);color:var(--lyb-t);font-weight:600}
+.lyb-dueno .lyb-escribir button:hover,.lyb-dueno .lyb-si:hover{background:var(--lyb);filter:brightness(.9)}
+.lyb-cabeza .lyb-escribir{max-width:720px;margin:20px 0 0}
+.lyb-cabeza .lyb-escribir input{min-height:52px;padding:8px 16px;border-color:var(--sup);margin-top:6px}
+.lyb-dueno .lyb-cabeza .lyb-escribir button{min-height:52px;padding:8px 24px;border-color:var(--lyb-t);background:var(--lyb-t);color:var(--lyb)}
+.lyb-cabeza .lyb-escribir input:focus-visible,.lyb-dueno .lyb-cabeza button:focus-visible{outline:3px solid var(--lyb-t);outline-offset:3px;box-shadow:none}
+
+/* Asistente: orden del teléfono; en el computador se acomoda en dos columnas */
+.lyb-cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
+.lyb-numeros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lyb-dueno .lyb-numeros button{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:16px 18px;border-color:var(--ln2);border-radius:12px;text-align:left}
+.lyb-dueno .lyb-numeros button:hover{border-color:var(--lyb-b);background:var(--sup)}
+/* La flecha dice que el número se puede apretar */
+.lyb-numeros button::after{content:"";position:absolute;top:22px;right:18px;width:7px;height:7px;border:solid var(--tx3);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.lyb-numeros button:hover::after{border-color:var(--lyb-b)}
+.lyb-numeros .lyb-et{color:var(--tx2);font-size:13px}
+.lyb-numeros strong{font-size:26px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lyb-numeros small{color:var(--tx2);font-size:13px}
+.lyb-numeros .lyb-ojo strong{color:var(--ojo)}
+.lyb-numeros .lyb-mal strong{color:var(--mal)}
+.lyb-dueno .lyb-numeros button[aria-pressed=true]{border-color:var(--lyb-b);background:var(--sup);color:var(--tx);box-shadow:inset 0 0 0 1px var(--lyb-b)}
+
+.lyb-grupos{padding:8px}
+.lyb-grupos details+details{border-top:1px solid var(--ln)}
+.lyb-grupos summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}
+.lyb-grupos summary::-webkit-details-marker{display:none}
+.lyb-grupos summary::after{content:"";width:8px;height:8px;margin:0 4px 4px auto;border:solid var(--tx2);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lyb-grupos details[open]>summary::after{margin-bottom:-4px;transform:rotate(225deg)}
+.lyb-grupos summary:hover{background:var(--sua)}
+.lyb-grupos summary .dashicons{color:var(--lyb-b)}
+.lyb-dueno .lyb-grupos .lyb-botones{flex-direction:column;gap:2px;padding:2px 0 10px}
+.lyb-dueno .lyb-grupos .lyb-botones button{padding:8px 12px 8px 42px;border-color:transparent;background:none;text-align:left}
+.lyb-dueno .lyb-grupos .lyb-botones button:hover{background:var(--sua)}
+.lyb-dueno .lyb-grupos .lyb-botones button[aria-pressed=true]{background:var(--lyb);color:var(--lyb-t);font-weight:600}
+
+/* Respuesta */
+.lyb-dueno .lyb-resp{scroll-margin-top:60px}
+.lyb-corto .lyb-resp{margin-bottom:16px}
+.lyb-corto .lyb-mas{margin:16px 0 0}
+.lyb-dueno .lyb-resp h3{margin:0 0 8px;font-size:18px;line-height:1.3}
+.lyb-completo .lyb-resp h3{font-size:20px}
+.lyb-dueno .lyb-resp p{max-width:68ch;margin:0 0 4px;font-size:14px}
+.lyb-completo .lyb-resp h3+p{margin-bottom:8px;font-size:16px}
+.lyb-dueno .lyb-resp p.lyb-nota{margin-top:12px;color:var(--tx2);font-size:13px}
+.lyb-dueno table:not(.widefat){width:100%;margin-top:12px;border-collapse:collapse}
+.lyb-dueno .lyb-resp td{padding:10px 0;border-top:1px solid var(--ln);overflow-wrap:anywhere}
+.lyb-dueno .lyb-resp td+td{padding-left:16px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lyb-dueno .lyb-resp .lyb-botones{margin-top:16px}
-.lyb-dueno button[disabled]{opacity:.6;cursor:default}
-.lyb-dueno .lyb-excel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid #e5e5e5}
-.lyb-dueno .lyb-excel label{font-weight:600}
-.lyb-dueno .lyb-excel select{min-height:40px}
-.lyb-dueno .lyb-excel p{flex-basis:100%;margin:0;color:#50575e;font-size:13px}
+.lyb-guia{margin:16px 0;padding:0;list-style:none}
+.lyb-guia li{display:flex;gap:14px;align-items:center;margin:0;padding:12px 0;border-top:1px solid var(--ln)}
+.lyb-guia .dashicons{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--sua);color:var(--lyb-b);font-size:22px}
+.lyb-guia li>span+span{color:var(--tx2)}
+.lyb-dueno .lyb-guia button{display:flex;flex:1;gap:14px;align-items:center;margin:-6px -8px;padding:6px 8px;border-color:transparent;background:none;text-align:left}
+.lyb-dueno .lyb-guia button:hover{border-color:var(--lyb-b);background:var(--sua)}
+.lyb-guia button>span+span{color:var(--tx2)}
+.lyb-guia strong{display:block;color:var(--tx);font-weight:600}
+.lyb-guia li>span+span::after{content:none}
+
+.lyb-dueno .lyb-excel{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.lyb-bajar{padding:16px 24px}
+.lyb-dueno .lyb-excel label{display:flex;gap:8px;align-items:center;font-weight:600}
+.lyb-excel .dashicons{color:var(--lyb-b)}
+.lyb-dueno .lyb-excel select{min-height:44px;border-radius:8px}
+.lyb-dueno .lyb-excel p{flex-basis:100%;margin:0;color:var(--tx2);font-size:13px}
+
+/* Ajustes */
+.lyb-dos{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
+.lyb-indice{display:flex;gap:4px;padding:8px;overflow-x:auto}
+.lyb-indice a{display:flex;flex:none;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:8px;color:var(--tx);font-size:14px;text-decoration:none}
+.lyb-indice a:hover{background:var(--sua);color:var(--tx)}
+.lyb-indice .dashicons{color:var(--lyb-b)}
+.lyb-indice a[aria-current]{background:var(--lyb);color:var(--lyb-t);font-weight:600}
+.lyb-indice a[aria-current] .dashicons{color:inherit}
+.lyb-secciones{min-width:0}
+.lyb-secciones .lyb-sec:not([hidden])~.lyb-sec{margin-top:20px}
+.lyb-ajustes [hidden]{display:none!important}
+.lyb-ajustes .form-table{margin:0}
+.lyb-ajustes .form-table tr+tr{border-top:1px solid var(--sua)}
+.lyb-ajustes .form-table th{width:220px;padding:20px 20px 20px 0;font-weight:600}
+.lyb-ajustes .form-table td{padding:14px 0}
+.lyb-ajustes .form-table input:not([type=checkbox]):not([type=color]):not([type=hidden]),.lyb-ajustes .form-table select,.lyb-ajustes textarea{min-height:44px;border-radius:8px}
+.lyb-ajustes .form-table select{padding-right:32px}
+.lyb-ajustes .form-table input.regular-text{width:100%;max-width:440px}
+.lyb-ajustes input[type=number].regular-text{max-width:120px}
+.lyb-ajustes input[type=color]{width:64px;height:44px;padding:4px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);cursor:pointer}
+/* Al avanzar con el teclado, la barra de guardar no tapa el campo */
+.lyb-ajustes input,.lyb-ajustes select,.lyb-ajustes textarea{scroll-margin:70px 0 100px}
+.lyb-ajustes .description{max-width:62ch;color:var(--tx2)}
+/* Las casillas de sí o no se ven como interruptor; siguen siendo casillas. */
+.lyb-ajustes td>input[type=checkbox]{position:relative;width:44px;height:24px;margin:4px 0;border:1px solid var(--tx3);border-radius:12px;background:var(--sup);box-shadow:none;transition:background-color .15s}
+.lyb-ajustes td>input[type=checkbox]::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;margin:0;border-radius:50%;background:var(--tx3);transition:transform .15s}
+.lyb-ajustes td>input[type=checkbox]:checked{border-color:var(--lyb-b);background:var(--lyb)}
+/* Dibujo de 24 px, zona para el dedo de 44 */
+.lyb-ajustes td>input[type=checkbox]::after{content:"";position:absolute;inset:-11px -4px}
+.lyb-ajustes td>label{display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-left:8px}
+.lyb-ajustes td>input[type=checkbox]:checked::before{width:16px;height:16px;margin:0;background:var(--lyb-t);transform:translateX(20px)}
+.lyb-ajustes td>input[type=checkbox]:focus-visible{outline:3px solid var(--lyb-b);outline-offset:2px}
+.lyb-guardar{position:sticky;bottom:0;z-index:2;margin-top:16px;padding:12px 24px;border:1px solid var(--ln2);border-radius:12px;background:var(--sup)}
+.lyb-ajustes .lyb-guardar .button{min-height:44px;padding:0 24px;border-color:var(--lyb);border-radius:8px;background:var(--lyb);color:var(--lyb-t);font-weight:600}
+.lyb-ajustes .lyb-guardar .button:hover{filter:brightness(.9)}
+.lyb-hacer{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.lyb-hacer:empty{display:none}
+#registro .lyb-hacer{margin:0 0 16px}
+.lyb-pagina .lyb-sec .button,.lyb-citas .button,.lyb-enlace .button{min-height:44px;padding:0 16px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx);box-shadow:none}
+.lyb-pagina .lyb-sec .button:hover,.lyb-citas .button:hover,.lyb-enlace .button:hover{border-color:var(--lyb-b);background:var(--sua);color:var(--tx)}
+.lyb-ancho{overflow-x:auto}
+.lyb-estado{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--sua);font-size:13px;white-space:nowrap}
+.lyb-enviado{background:var(--bien-f);color:var(--bien)}
+.lyb-fallo{background:var(--mal-f);color:var(--mal)}
+.lyb-base{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 0;border-top:1px solid var(--ln)}
+.lyb-base label,.lyb-base .description{flex-basis:100%;margin:0}
+.lyb-base label{font-weight:600}
+.lyb-base select{min-height:44px;border-radius:8px}
+.lyb-base input[type=file]{min-width:0;font-size:14px}
+.lyb-base input[type=file]::file-selector-button{min-height:44px;margin-right:10px;padding:0 14px;border:1px solid var(--bor);border-radius:8px;background:var(--sua);color:var(--tx);font:inherit;cursor:pointer}
+
+/* Agenda del panel */
+.lyb-enlace{margin:8px 0;font-size:16px;overflow-wrap:anywhere}
+.lyb-citas{margin:12px 0 0;padding:0;list-style:none}
+.lyb-citas li{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0;padding:16px 0;border-top:1px solid var(--ln)}
+.lyb-citas li:last-child{padding-bottom:0}
+.lyb-citas div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.lyb-citas div>*{display:block}
+.lyb-citas strong{font-size:15px}
+.lyb-citas small{color:var(--tx2);font-size:13px}
+.lyb-dia{width:56px;padding:6px 0;border-radius:10px;background:var(--lyb);color:var(--lyb-t);font-size:13px;line-height:1.3;text-align:center}
+.lyb-dia b{display:block;font-size:22px;line-height:1.1}
+.lyb-vacio{display:flex;gap:10px;align-items:center;margin:16px 0 0;color:var(--tx2)}
+
+@media(min-width:600px){.lyb-numeros{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:600px) and (max-width:959px){.lyb-indice{flex-wrap:wrap}}
+@media(min-width:960px){
+.lyb-cuerpo{grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;align-items:start}
+.lyb-numeros{grid-area:1/1/2/3}
+.lyb-tablero{grid-area:2/1/3/3;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.lyb-grupos{grid-area:3/1/6/2}
+.lyb-respuesta{grid-area:3/2;min-height:300px}
+.lyb-rapida{grid-area:4/2}
+.lyb-bajar{grid-area:5/2}
+.lyb-dos{grid-template-columns:240px minmax(0,1fr);align-items:start}
+.lyb-indice{position:sticky;top:52px;flex-direction:column;overflow:visible}
+}
+@media(max-width:959px){
+/* Al entrar, primero los números; con una respuesta en pantalla, ella va primero. */
+.lyb-cuerpo:has(.lyb-guia) .lyb-numeros{order:-3}.lyb-cuerpo:has(.lyb-guia) .lyb-rapida{order:-2}.lyb-cuerpo:has(.lyb-guia) .lyb-tablero{order:-1}
+}
+@media(max-width:782px){
+.lyb-guardar{padding:10px 18px}
+.lyb-cabeza{padding:20px}.lyb-cabeza h1{font-size:24px}.lyb-tarjeta{padding:18px}.lyb-grupos,.lyb-indice{padding:8px}
+.lyb-ajustes .form-table th{width:auto;padding:16px 0 0}.lyb-ajustes .form-table td{padding:6px 0 16px}
+}
+@media(max-width:600px){
+/* Un nombre largo ocupa su línea y el dato queda debajo, en vez de partir el nombre en pedacitos */
+.lyb-dueno .lyb-resp tr{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
+.lyb-dueno .lyb-resp td{max-width:100%;padding:0;border:0}
+.lyb-dueno .lyb-resp td+td{margin-left:auto;padding:0}
+.lyb-guardar .button{width:100%}
+/* «Últimos avisos» en el teléfono: cada aviso es un bloque, no cuatro columnas apretadas */
+#registro .widefat{border:0}
+#registro thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#registro tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px;border-radius:8px}
+#registro tbody td{padding:0;overflow-wrap:anywhere}
+#registro tbody td:nth-child(2){grid-row:1;grid-column:1/3;color:var(--tx);font-weight:600}
+#registro tbody td:nth-child(4){grid-column:1/3;margin-top:4px}
+}
+@media(max-width:400px){.lyb-dueno .lyb-cabeza .lyb-escribir button{padding:8px 16px}.lyb-numeros strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.lyb-ajustes input[type=checkbox],.lyb-ajustes input[type=checkbox]::before{transition:none!important}}
+/* Servicios y preguntas en casillas */
+.lyb-filas [hidden],.lyb-ajustes textarea[hidden]{display:none!important}
+.lyb-fila{display:grid;gap:10px;align-items:end;margin:0 0 12px;padding:14px;border:1px solid var(--ln2);border-radius:10px;background:var(--sua)}
+.lyb-fila label span{display:block;margin:0 0 4px;font-size:13px;font-weight:600}
+.lyb-ajustes .form-table .lyb-fila input,.lyb-ajustes .form-table .lyb-fila textarea{display:block;width:100%;max-width:none;margin:0}
+.lyb-fila .button{justify-self:start}
+.lyb-filas>.button{margin:0 8px 0 0!important}
+.lyb-corte{padding:18px 0 6px!important}.lyb-corte h3{margin:0;color:var(--tx2);font-size:13px;font-weight:600}.lyb-corte+li{border-top:0!important;padding-top:6px!important}
+@media(min-width:1100px){.lyb-fila-4{grid-template-columns:2fr 1fr 90px}.lyb-fila-4 label:nth-child(4){grid-column:1/3}.lyb-fila-4 .button{justify-self:end}}
+@media(max-width:600px){.lyb-filas>.button{width:100%;margin:0 0 8px!important}}
+/* Venta del local con toques */
+.lyb-rapida h2{margin:0 0 4px;font-size:18px;line-height:1.3}
+.lyb-rapida p{margin:0;color:var(--tx2);font-size:14px}
+.lyb-rapida ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.lyb-rapida li{margin:0}
+.lyb-dueno .lyb-rapida li button{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:6px;width:100%;height:100%;min-height:76px;padding:12px;border-color:var(--ln2);border-radius:10px;text-align:left;overflow-wrap:anywhere;touch-action:manipulation}
+.lyb-rapida li span{font-weight:600;line-height:1.3}
+.lyb-rapida li small{color:var(--tx2);font-size:14px;font-variant-numeric:tabular-nums}
+.lyb-dueno .lyb-rapida li button.lyb-va{border-color:var(--lyb-b);box-shadow:inset 0 0 0 1px var(--lyb-b)}
+.lyb-va span{padding-right:26px}
+.lyb-cuenta{position:absolute;top:8px;right:8px;min-width:26px;box-sizing:border-box;padding:0 6px;border-radius:13px;background:var(--lyb);color:var(--lyb-t);font-size:14px;line-height:26px;text-align:center}.lyb-cuenta:empty{display:none}
+.lyb-cobrar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}.lyb-cobrar[hidden]{display:none}
+.lyb-cobrar select{min-height:44px;margin-left:6px;border-radius:8px}
+/* Tablero: ventas por día y ganancia del mes */
+.lyb-tablero{display:grid;gap:20px}.lyb-tablero[hidden]{display:none}
+.lyb-tablero h2{margin:0;font-size:14px;font-weight:600;color:var(--tx2)}
+.lyb-tablero .lyb-total{margin:2px 0 0;font-size:28px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lyb-ganas{display:flex;flex-direction:column;align-items:flex-start}
+.lyb-ganas p{margin:6px 0 0}.lyb-ganas .lyb-falta{color:var(--ojo)}.lyb-ganas p:empty{display:none}
+.lyb-pagina .lyb-ganas .button{margin-top:auto;min-height:44px;padding:6px 16px;border:1px solid var(--bor);border-radius:8px;background:var(--sup);color:var(--tx)}
+.lyb-tablero .lyb-antes{margin:2px 0 8px;color:var(--tx2);font-size:13px}.lyb-tablero .lyb-antes:empty{display:none}
+.lyb-pierde .lyb-total{color:var(--mal)}
+.lyb-ganas dl{width:100%;margin:8px 0 0}.lyb-ganas dl:empty{display:none}
+.lyb-ganas dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--ln)}
+.lyb-ganas dt{color:var(--tx2)}.lyb-ganas dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.lyb-barras{min-height:176px}
+.lyb-barras .lyb-dice{margin:0 0 8px;color:var(--tx2);font-size:14px;font-variant-numeric:tabular-nums}
+.lyb-barras ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
+.lyb-barras li{flex:1;min-width:0;margin:0;text-align:center}
+/* Se toca toda la columna, no solo la barra */
+.lyb-dueno .lyb-barras button{display:flex;align-items:flex-end;justify-content:center;width:100%;height:120px;min-height:0;padding:0;border:0;border-bottom:1px solid var(--ln2);border-radius:4px 4px 0 0;background:none}
+.lyb-barras button span{display:block;width:min(100%,24px);border-radius:4px 4px 0 0;background:var(--lyb-b)}
+.lyb-dueno .lyb-barras button:hover,.lyb-dueno .lyb-barras button:focus{background:var(--sua)}
+.lyb-barras small{display:block;margin-top:4px;color:var(--tx2);font-size:12px;font-variant-numeric:tabular-nums}
+/* Costos y ganancia */
+.lyb-filtro{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:0 0 16px}
+.lyb-filtro label{font-weight:600}.lyb-filtro label input[type=text]{display:block;width:260px;max-width:100%;margin-top:4px}
+.lyb-costos input[type=text]{min-height:44px;border-radius:8px}
+.lyb-filtro .lyb-solo{display:flex;gap:6px;align-items:center;min-height:44px;font-weight:400}
+.lyb-costos .button{min-height:44px;padding:0 18px;border-radius:8px}
+.lyb-costos ul{margin:0;padding:0;list-style:none}
+.lyb-costos li{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:2px 16px;align-items:center;margin:0;padding:12px 0;border-top:1px solid var(--ln)}
+.lyb-costos li label{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.lyb-costos li .lyb-vende{grid-row:2;color:var(--tx2);font-size:13px}
+.lyb-costos li input{grid-area:1/2/3/3;width:100%;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}
+.lyb-costos li output{grid-column:1/3;color:var(--bien);font-weight:600;font-variant-numeric:tabular-nums}
+.lyb-costos li output:empty{display:none}
+.lyb-costos li output.lyb-mal{color:var(--mal)}
+.lyb-costos .lyb-guardar .button{border-color:var(--lyb);background:var(--lyb);color:var(--lyb-t);font-weight:600}
+@media(min-width:783px){.lyb-costos li{grid-template-columns:minmax(0,1fr) 140px 200px}.lyb-costos li output{grid-area:1/3/3/4;text-align:right}.lyb-costos li output:empty{display:block}}
+.lyb-costos .lyb-filtro .button{border-color:var(--bor);background:var(--sup);color:var(--tx)}
+.lyb-costos .lyb-guardar{margin:0 -24px;border-width:1px 0 0;border-radius:0 0 12px 12px}
+.lyb-costos input{scroll-margin:70px 0 100px}
+.lyb-costos .lyb-paginas{margin:16px 0 0}
+@media(max-width:782px){.lyb-costos .lyb-guardar{margin:0 -18px}}
+/* Selector de aspecto */
+.lyb-cabeza{position:relative}
+.lyb-aspecto{display:inline-flex;gap:2px;margin:12px 0 0;padding:3px;border:1px solid;border-radius:10px}
+.lyb-pagina .lyb-aspecto button{min-height:36px;padding:4px 14px;border:0;border-radius:7px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.lyb-pagina .lyb-aspecto button:hover{background:none;text-decoration:underline}
+.lyb-pagina .lyb-aspecto button[aria-pressed=true]{background:var(--lyb-t);color:var(--lyb);font-weight:600}
+.lyb-pagina .lyb-aspecto button:focus-visible{outline:3px solid var(--lyb-t);outline-offset:2px;box-shadow:none}
+@media(min-width:783px){.lyb-aspecto{position:absolute;top:24px;right:28px;margin:0}.lyb-cabeza h1{padding-right:260px}}
+@media(max-width:782px){.lyb-pagina .lyb-aspecto button{min-height:44px}}
+/* Oscuro y neón: los mismos dibujos con otros colores. Solo en nuestras pantallas. */
+.lyb-noche{--sup:#1b1f24;--sua:#262b32;--ln:#2f353d;--ln2:#3a424c;--bor:#77818d;--tx:#eef1f4;--tx2:#b3bcc6;--tx3:#98a2ad;--mal:#ff9a94;--mal-f:#4a1f20;--ojo:#ffc46b;--bien:#7fe0a0;--bien-f:#17402a;background:#121519}
+.lyb-neon{--sup:#0d1014;--sua:#181d24;--ln:#232a33;--ln2:#303944;--tx:#f4f7fa;background:#050608}
+.lyb-noche .lyb-pagina,.lyb-noche .lyb-dueno{--lyb-b:#eef1f4;color-scheme:dark}
+@supports(color:oklch(from red max(l,.5) c h)){
+.lyb-noche .lyb-pagina,.lyb-noche .lyb-dueno{--lyb-b:oklch(from var(--lyb) max(l,.76) c h)}
+.lyb-neon .lyb-pagina,.lyb-neon .lyb-dueno{--lyb-b:oklch(from var(--lyb-tono) .86 .2 h)}
+/* En neón los botones y lo elegido usan el tono encendido, con letra negra. La cabecera queda negra con su línea de color. */
+.lyb-neon .lyb-pagina .lyb-cabeza{border:1px solid var(--lyb-b);background:#0d1014;color:#f4f7fa}
+.lyb-neon .lyb-cabeza h1{color:var(--lyb-b)}
+.lyb-neon .lyb-pagina>*,.lyb-neon .lyb-dueno>*{--lyb:var(--lyb-b);--lyb-t:#06080a}
+.lyb-neon .lyb-pagina .lyb-cabeza .lyb-escribir button,.lyb-neon .lyb-pagina .lyb-aspecto button[aria-pressed=true]{border-color:var(--lyb-b);background:var(--lyb-b);color:#06080a}
+.lyb-neon .lyb-pagina .lyb-cabeza :focus-visible{outline-color:#f4f7fa}
+}
+.lyb-noche #wpfooter,.lyb-noche .lyb-pagina>h2{color:var(--tx2)}
+.lyb-noche .lyb-pagina :is(h1,h2,h3,h4,label,th){color:inherit}
+.lyb-noche .lyb-tablero h2,.lyb-noche .lyb-corte h3{color:var(--tx2)!important}
+.lyb-noche .lyb-tarjeta:not(.lyb-indice) a:not([class]){color:var(--lyb-b)}
+.lyb-noche .lyb-pagina :is(input:not([type=checkbox]):not([type=color]):not([type=submit]),select,textarea){border-color:var(--bor);background-color:var(--sup);color:var(--tx)}
+.lyb-noche .lyb-pagina ::placeholder{color:var(--tx3);opacity:1}
+.lyb-noche .lyb-pagina select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 6l5 5 5-5 2 1-7 7-7-7z' fill='%23b3bcc6'/%3E%3C/svg%3E")}
+.lyb-noche .lyb-pagina .widefat{border-color:var(--ln2);background:var(--sup);color:var(--tx)}
+.lyb-noche .lyb-pagina .widefat :is(th,td){border-color:var(--ln);color:var(--tx)}
+.lyb-noche .lyb-pagina .widefat>tbody>:nth-child(odd){background:var(--sua)}
+.lyb-noche .lyb-pagina :is(.description,.form-table td p,code){color:var(--tx2)}.lyb-noche .lyb-pagina code{background:var(--sua)}
+.lyb-noche .lyb-costos input[type=checkbox]{border-color:var(--bor);background:var(--sua)}

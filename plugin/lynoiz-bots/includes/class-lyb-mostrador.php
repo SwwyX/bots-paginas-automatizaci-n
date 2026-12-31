@@ -27,22 +27,50 @@ class LYB_Mostrador {
         $t = str_replace(['¿', '?', '¡', '!', '"', '«', '»', ':', '(', ')'], ' ', $t);
         $t = ' ' . trim(preg_replace('/\s+/u', ' ', $t), ' .,') . ' ';
         $t0 = $t;
-        if (!preg_match('/^(.*?) (?:[vb]e?nd[ie]\w*|venta|se (?:me )?(?:llev|fue)\w*|(?:me|nos) (?:llev|compr)(?:o|aron)|compraron|llevaron) (.*)$/', $t, $m)) {
+        if (!preg_match('/^(.*?) (?:[vb]e?nd[ie]\w*|venta|se (?:me |nos )?(?:llev|fue)\w*|(?:me|nos) (?:llev|compr)(?:o|aron)|compraron|llevaron),? (.*)$/', $t, $m)) {
+            // «salieron 2 filtros», «entregué una prensa»: puede ser una venta o un pedido de la página, que ya descontó.
+            if (preg_match("/^ (?:hoy )?(?:salio|salieron|entregue|entregamos|despache|despachamos) ($num [a-z#][^,\d]*) $/", $t, $m)) {
+                return ['error' => 'Si fue una venta del local, tócala aquí abajo o escribe «vendí» en vez de esa palabra. Si era un pedido de la página, ya está descontado.', 'frase' => 'vendí ' . trim($m[1])];
+            }
             return null;
         }
         $antes = " $m[1] ";
         $t = " $m[2] ";
-        if (preg_match('/ [vb]end(?:er\w+|iera\w*|iese\w*) /', $t0) || preg_match('/ (?:quiero|quisiera|queria|voy a|vamos a|van a|necesito|tengo que|hay que|pienso|puedo|podria|podemos|espero|falta|me gustaria|debo|deberia|si) (?:poder )?(?:vender|vendo) /', $t0)) {
+        if (preg_match('/ [vb]end(?:er\w+|iera\w*|iese\w*) /', $t0) || preg_match('/ (?:quiero|quisiera|queria|voy a|vamos a|van a|necesito|tengo que|hay que|pienso|puedo|podria|podemos|espero|falta|me gustaria|debo|deberia|si|por|sin|ojala) (?:poder )?(?:vender|vendo) /', $t0)) {
             return ['error' => 'Aquí se anotan ventas ya hechas. Cuando la vendas, escribe por ejemplo «vendí 2 filtros».'];
+        }
+        // «ayer vendí 2», «anoche vendí 2»: el día puede ir antes. «esta mañana» sí es de hoy.
+        $dias = implode('|', LYB_Preguntas::DIAS);
+        $otro_dia = "/ (?:ayer|anoche|anteayer|antier|antes de ayer|(?:el|este) (?:dia )?(?:$dias)(?: pasado)?|(?:el )?\\d{1,2} de (?:" . implode('|', LYB_Preguntas::MESES) . ')|en (?:' . implode('|', LYB_Preguntas::MESES) . ')|semana pasada|mes pasado)(?= )/';
+        if (preg_match($otro_dia, $t0) && preg_match("/ $num /", $t) && !preg_match('/ (?:que|cuant\w+|como|cual(?:es)?) /', $t0)) {
+            return ['error' => 'Aquí se anotan las ventas de este momento. Una de otro día se agrega en WooCommerce → Pedidos, con su fecha.'];
+        }
+        if (preg_match('/ manana (?!que )/', preg_replace('/ (?:esta|la|de) manana /', ' ', $t0)) && preg_match("/ $num /", $t)) {
+            return ['error' => 'Aquí se anotan ventas ya hechas. Cuando la vendas, escribe por ejemplo «vendí 2 filtros».'];
+        }
+        if (preg_match('/ (?:se rompio|llegaron|repuse) /', $antes)) { // «perdí 10 en la venta»
+            return ['error' => 'No me quedó claro si es una venta. Escríbeme una cosa a la vez. ' . self::EJEMPLO];
+        }
+        // «se robaron 2 colombia y vendí 1 etiopía»: la primera parte también dice algo, y no se bota.
+        if (preg_match("/ $num (?!" . LYB_Cambios::GENTE . ')[a-z#]/', preg_replace('/ a las? \d{1,2}(?:[ .]\d{2})?/', ' ', $antes)) && preg_match("/^ (?:\w+ )?$num [a-z#]/", $t)) {
+            return ['error' => 'Son dos cosas distintas. Escríbeme una a la vez. ' . self::EJEMPLO];
         }
         if (preg_match('/ (?:quedan?|hay|faltan?|llegaron|tengo) (?:\w+ )?\d/', $antes)) {
             return ['error' => 'No me quedó claro si es una venta o lo que queda. Escribe «vendí 5 filtros» o «quedan 5 filtros».'];
         }
-        if (preg_match('/ (?:casi|como|unos|unas|aprox\w*|mas o menos) (?=\d)/', $t)) {
+        if (preg_match('/ (?:casi|como|unos|unas|aprox\w*|mas o menos|(?:mas|menos|cerca|alrededor) de|al menos|por lo menos|minimo|maximo) (?=' . $num . ' )|^ *' . $num . '(?: y|,)? ' . $num . ' [a-z#]/', $t)) {
             return ['error' => 'Dime el número exacto que vendiste. ' . self::EJEMPLO];
         }
         if (preg_match('/ y medi[oa](?! (?:kilo|litro|kg|docena))(?= |$)/', $t)) {
             return ['error' => 'Las ventas van en unidades enteras, de 1 a 999. ' . self::EJEMPLO];
+        }
+        // «vendí hartos filtros», «vendí todos»: sin un número no se inventa uno.
+        if (preg_match("/^ (?:(?:de |del )?(?:tod[oa]s?|vari[oa]s|hart[oa]s?|algun[oa]s?|much[oa]s?|poc[oa]s|un[oa]s|caleta|ene|cualquier cantidad|(?:l[oa]s )?ultim[oa]s|resto|casi)) (?!$num )/", $t) && LYB_Buscador::buscar(LYB_Buscador::con_te($t, true), 1)) {
+            return ['error' => 'Dime el número exacto que vendiste. ' . self::EJEMPLO];
+        }
+        // «vendí 2 colombia y quedan 5 etiopía»: son dos productos, así que son dos cambios.
+        if (preg_match('/ quedan? \d+ (?:de )?(?!unidad|en |no |y )[a-z#]/', $t)) {
+            return ['error' => 'Son dos cosas distintas. Escríbeme una a la vez. ' . self::EJEMPLO];
         }
         // «vendí 2 y quedan 5»: esas 5 no se usan, y se dice.
         $quedan = preg_match('/ quedan? (\d+)/', $t, $x) ? (int) $x[1] : null;
@@ -50,9 +78,30 @@ class LYB_Mostrador {
             return null; // es una pregunta: «cuánto vendí hoy»
         }
         $t = preg_replace('/[,.]? (?:y )?(?:me |nos |solo |ahora )*quedan? .*$/', ' ', $t);
-        $t = preg_replace('/ (?:hoy|recien|ahora|denuevo|por favor|porfa|gracias|en (?:el|la) (?:local|tienda|mostrador|caja)|a (?:un|una|el|la|mi) (?:client|senor|vecin|amig|chic|person)\w*)(?= )/', ' ', $t);
+        $t = preg_replace('/ (?:hoy|recien|ahora|denuevo|por favor|porfa|gracias|en (?:el|la) (?:local|tienda|mostrador|caja)|hace (?:un )?(?:rato|ratito|poco|poquito)|hace \d+ (?:minutos?|min|horas?)|(?:en|esta|por) (?:la )?(?:manana|tarde|noche)|denantes?|endenantes?|ahorita|un total de|en total)(?= )/', ' ', $t);
+        // A quién: «a un turista», «al vecino», «a don Pedro». Después de «a un» va una persona, no un producto.
+        $t = preg_replace('/ (?:a (?:un|una|unos|unas|mi|mis|otr[oa]s?) [a-z]+|al? (?:la |el |l[oa]s )?' . LYB_Cambios::GENTE . '(?: \d+(?=\s*$|,| con | por ))?|a (?:don|dona) [a-z]+)(?=\s*$| (?:con |en |por |y |\d)|,)/', ' ', $t);
+        $t = preg_replace('/ y (?:tambien|ademas|aparte)(?: de)? /', ' y ', preg_replace('/,? (?:junto (?:con|a)|ademas(?: de)?|tambien|aparte(?: de)?) (?=' . $num . ' )/', ' y ', $t));
+        $t = preg_replace('/ (?:de )?(?:los|las) de (?=\d+(?: ?' . LYB_Cambios::MEDIDAS . ')?(?: |,))/', ' de ', $t);
+        // «colombia 2 unidades»: la palabra «unidades» al final no es un producto.
+        $t = preg_replace('/(?<=[a-z]) (\d{1,3}) unidad(?:es)?(?= ?(?:,|y | $|$))/', ' $1', $t);
         $pago = '';
-        $t = preg_replace_callback('/,? (?:y )?(?:me |nos )?(?:pag\w+ )?(?:con |en |por )?(' . implode('|', array_keys(self::PAGOS)) . ')(?= )/', function ($x) use (&$pago) {
+        // Otras maneras de decir cómo pagó: «al contado», «redcompra», «por transfe», «por la maquinita».
+        foreach ([
+            '(?:al contado|(?:en |con )(?:cash|billetes?|plata|sencillo))' => 'en efectivo',
+            '(?:con |por )?(?:la )?(?:redcompra|red compra|cuenta ?rut)' => 'con debito',
+            '(?:con |por )(?:el |la |una )?(?:maquinita|maquina|webpay|pos|sumup|getnet|datafono|plastico)' => 'con tarjeta',
+            '(?:y |,)? ?(?:me |nos )?(?:lo |la )?(?:transfirio|transfirieron|deposito|depositaron)(?=\s*$| ?,)|(?:y )?(?:me |nos )?(?:hizo|hicieron) (?:una )?transfer\w*|(?:con |por )(?:una )?(?:transfe|transf|deposito)(?:rencia)?(?: bancaria)?' => 'por transferencia',
+            '(?:con |por )?tarjeta de (debito|credito)' => 'con $1',
+        ] as $de => $a) {
+            $t = preg_replace("/ (?:$de)(?= |,)/", " $a", $t);
+        }
+        // «en efectivo vendí 2 colombia».
+        if (preg_match('/ (?:con|en|por) (' . implode('|', array_keys(self::PAGOS)) . ') /', $antes, $x)) {
+            $pago = self::PAGOS[$x[1]];
+            $antes = str_replace($x[0], ' ', $antes);
+        }
+        $t = preg_replace_callback('/,? (?:y )?(?:me |nos )?(?:(?:pag|cancel|abon)\w+ )?(?:con |en |por )?(' . implode('|', array_keys(self::PAGOS)) . ')(?= )/', function ($x) use (&$pago) {
             $pago = self::PAGOS[$x[1]];
             return ' ';
         }, $t);
@@ -64,7 +113,7 @@ class LYB_Mostrador {
         $t = preg_replace('/^mil (?=[a-z#])/', '1000 ', $t);
         // «mesa 4», «boleta 123», «a las 17:30»: es de la venta, no del producto.
         $t = trim(preg_replace('/(?: a las? \d{1,2}(?:[ .:]\d{2})?(?: ?(?:hrs?|horas?|am|pm))?| (?:(?:al?|del?|la|el|para|en|con) )*(?:cliente|mesa|boleta|factura|ticket|folio)(?: (?:n|nro|numero))? ?\d+)(?= |$)/', ' ', $t));
-        if (preg_match('/(?<![a-z\d])\d ?x ?\d(?!\d)|^\d+ ?[+\/] ?\d/', $t) || preg_match('/ (?:descuento|dcto|rebaja|rebajad[oa]s?|fiad[oa]s?|cortesia|mitad de precio|(?:pagaron|pago|cobre|abono) \$? ?\d[\d.]*|(?<! caja )(?<! set )de regalo|regalad[oa]s?|gratis)(?=[ ,.])|\d ?(?:%|por ?ciento)/', " $t ")) {
+        if (preg_match('/(?<![a-z\d])\d ?x ?\d(?!\d)|^\d+ ?[+\/] ?\d/', $t) || preg_match('/ (?:descuento|dcto|rebaja|rebajad[oa]s?|fiad[oa]s?|cortesia|mitad de precio|(?:pagaron|pago|cobre|abono) \$? ?\d[\d.]*|promo\w* de \d|(?<! caja )(?<! set )de regalo|regalad[oa]s?|gratis)(?=[ ,.])|\d ?(?:%|por ?ciento)/', " $t ")) {
             return ['error' => 'La venta se anota con el precio de la tienda: aquí no van descuentos, promociones, regalos ni fiados. Si cobraste otro monto, anótala en WooCommerce → Pedidos.'];
         }
         $t = preg_replace('/(^| )(\d+) ?(?:x|-) ?(?=[a-z#])/', '$1$2 ', $t);
@@ -111,6 +160,10 @@ class LYB_Mostrador {
             // «vendí un colombia» y «vendí colombia» son una unidad, pero solo si de verdad es un producto.
             return $t !== '' && ($t[0] === '#' || LYB_Buscador::buscar(LYB_Buscador::con_te($t, true))) ? ['lineas' => [[1, self::nombre($t)]], 'pago' => $pago] : null;
         }
+        // «vendí colombia y 2 filtros»: lo que va antes del primer número no se bota si es un producto.
+        if (!preg_match("/^$num [a-z#]/", $t) && preg_match("/^(.+?)(?<![a-z\d])$num [a-z#]/", $t, $m) && LYB_Buscador::buscar(LYB_Buscador::con_te($m[1], true), 1)) {
+            return ['error' => 'Dime cuántos de cada uno. ' . self::EJEMPLO];
+        }
         $t = preg_replace("/^.*?(?=(?<![a-z\d])$num [a-z#])/", '', $t, 1);
         $lineas = [];
         foreach (preg_split("/(?:,| y | e | mas |\+|;| con )+ ?(?=$num [a-z#])/", $t) as $parte) {
@@ -127,7 +180,7 @@ class LYB_Mostrador {
     }
 
     private static function nombre($n) {
-        return trim(preg_replace('/^(?:(?:unidad(?:es)?|bolsas?|paquetes?|cajas?) (?=de ))?(?:(?:de|del|el|la|los|las) )*/', '', trim($n)), ' ,.');
+        return trim(preg_replace('/^(?:mas (?=de ))?(?:(?:unidad(?:es)?|bols(?:it)?as?|paquet(?:it[oe]|e)s?|caj(?:it)?as?|frasc?q?u?(?:it)?os?) (?=de ))?(?:(?:de|del|el|la|los|las) )*/', '', trim($n)), ' ,.');
     }
 
     private static function no($motivo) {
@@ -138,7 +191,8 @@ class LYB_Mostrador {
     public static function proponer($o) {
         global $wpdb;
         if (isset($o['error'])) {
-            return self::no($o['error']);
+            // Cuando falta solo confirmar qué fue, se ofrece la frase ya lista para tocar.
+            return LYB_Cambios::decir('No anoté la venta', $o['error'], isset($o['frase']) ? ['opciones' => [['texto' => 'Fue una venta del local', 'frase' => $o['frase']]]] : []);
         }
         $cantidad = [];
         foreach ($o['lineas'] as $i => [$q, $nombre]) {

@@ -22,7 +22,7 @@ class LYB_Informes {
     }
 
     private static function contar($desde, $hasta) {
-        $r = ['pedidos' => 0, 'total' => 0.0, 'caja' => 0.0, 'por_pagar' => 0, 'otra_moneda' => 0, 'sin_detalle' => 0.0, 'cuadra' => true, 'productos' => []];
+        $r = ['pedidos' => 0, 'total' => 0.0, 'caja' => 0.0, 'por_pagar' => 0, 'otra_moneda' => 0, 'sin_detalle' => 0.0, 'cuadra' => true, 'productos' => [], 'dias' => []];
         $moneda = get_woocommerce_currency();
         // Primero la lista completa: así, si un pedido cambia mientras se cuenta, ninguno se salta ni se repite.
         $todos = [];
@@ -58,6 +58,7 @@ class LYB_Informes {
                 $r['pedidos']++;
                 $neto = (float) $p->get_total() - (float) $p->get_total_refunded();
                 $r['total'] += $neto;
+                self::al_dia($r, $cuando, $neto);
                 $r['caja'] += LYB_Pedidos::de_caja($p) ? $neto : 0;
                 $devuelto = (float) $p->get_total_refunded() > 0;
                 foreach ($devuelto ? $p->get_refunds() : [] as $d) {
@@ -69,9 +70,10 @@ class LYB_Informes {
                         continue;
                     }
                     $k = ($item->get_variation_id() ?: $item->get_product_id()) ?: 'n:' . $item->get_name();
-                    $r['productos'][$k] = $r['productos'][$k] ?? ['nombre' => $item->get_name(), 'cantidad' => 0, 'total' => 0.0];
+                    $r['productos'][$k] = $r['productos'][$k] ?? ['nombre' => $item->get_name(), 'cantidad' => 0, 'total' => 0.0] + self::EN_CERO;
                     $r['productos'][$k]['cantidad'] += $cantidad;
                     $r['productos'][$k]['total'] += (float) $item->get_total() + (float) $item->get_total_tax() - ($devuelto ? self::devuelto($p, $item, $id) : 0);
+                    self::con_costo($r['productos'][$k], $cantidad, (float) $item->get_total() - ($devuelto ? (float) $p->get_total_refunded_for_item($id) : 0), $item->get_meta('_lyb_costo'));
                 }
             }
             if (count($todos) > 200) {
@@ -88,6 +90,24 @@ class LYB_Informes {
             return [$b['cantidad'], $b['total']] <=> [$a['cantidad'], $a['total']];
         });
         return $r;
+    }
+
+    /** neto = sin impuesto; costo = lo que costaron las unidades con costo anotado al venderlas; sin_costo = las que no lo tenían. */
+    const EN_CERO = ['neto' => 0.0, 'costo' => 0.0, 'sin_costo' => 0, 'neto_sin' => 0.0];
+
+    private static function con_costo(&$x, $cantidad, $neto, $costo) {
+        $x['neto'] += $neto;
+        if (is_numeric($costo)) {
+            $x['costo'] += $costo * $cantidad;
+        } else {
+            $x['sin_costo'] += $cantidad;
+            $x['neto_sin'] += $neto;
+        }
+    }
+
+    private static function al_dia(&$r, $cuando, $neto) {
+        $d = wp_date('Y-m-d', $cuando);
+        $r['dias'][$d] = [($r['dias'][$d][0] ?? 0) + $neto, ($r['dias'][$d][1] ?? 0) + 1];
     }
 
     /** Lo mismo que la cuenta pedido a pedido, leyendo muchos de una vez. Las pruebas comparan las dos. */
@@ -113,7 +133,7 @@ class LYB_Informes {
             }
             $d = $wpdb->get_results("SELECT o.ID id, o.post_parent pedido, t.meta_value total FROM $wpdb->posts o LEFT JOIN $wpdb->postmeta t ON t.post_id=o.ID AND t.meta_key='_order_total' WHERE o.post_type='shop_order_refund' AND o.post_parent IN ($en)");
         }
-        $entran = $neto = [];
+        $entran = $neto = $dia = [];
         foreach ($pedidos as $id => [$total, $mon, $pago, $via, $creado, $pagado]) {
             $cuando = $pago === 'cod' || $via === 'admin' ? $creado : ($pagado ?: $creado);
             if ($cuando < $desde || $cuando >= $hasta) {
@@ -125,6 +145,7 @@ class LYB_Informes {
             }
             $entran[$id] = LYB_Pedidos::via_caja($via);
             $neto[$id] = $total;
+            $dia[$id] = $cuando;
         }
         foreach ($d as $f) {
             if (isset($neto[(int) $f->pedido])) {
@@ -135,6 +156,7 @@ class LYB_Informes {
         foreach ($entran as $id => $caja) {
             $r['pedidos']++;
             $r['total'] += $neto[$id];
+            self::al_dia($r, $dia[$id], $neto[$id]);
             $r['caja'] += $caja ? $neto[$id] : 0;
         }
         if (!$entran) {
@@ -155,14 +177,15 @@ class LYB_Informes {
             $r['sin_detalle'] += $monto;
         }
         foreach (array_chunk(array_keys($lineas), 2000) as $tanda) {
-            foreach ($wpdb->get_results("SELECT order_item_id id, meta_key, meta_value FROM {$wpdb->prefix}woocommerce_order_itemmeta WHERE order_item_id IN (" . implode(',', $tanda) . ") AND meta_key IN ('_product_id','_variation_id','_qty','_line_total','_line_tax','_refunded_item_id')", ARRAY_N) as [$id, $k, $v]) {
-                $lineas[(int) $id][$k] = (float) $v;
+            foreach ($wpdb->get_results("SELECT order_item_id id, meta_key, meta_value FROM {$wpdb->prefix}woocommerce_order_itemmeta WHERE order_item_id IN (" . implode(',', $tanda) . ") AND meta_key IN ('_product_id','_variation_id','_qty','_line_total','_line_tax','_refunded_item_id','_lyb_costo')", ARRAY_N) as [$id, $k, $v]) {
+                $lineas[(int) $id][$k] = $k === '_lyb_costo' ? $v : (float) $v;
             }
         }
         foreach ($lineas as $l) {
             if (isset($devs[$l['pedido']]) && ($de = (int) ($l['_refunded_item_id'] ?? 0))) {
                 $menos[$de][0] = ($menos[$de][0] ?? 0) + abs($l['_qty'] ?? 0);
                 $menos[$de][1] = ($menos[$de][1] ?? 0) + abs($l['_line_total'] ?? 0) + abs($l['_line_tax'] ?? 0);
+                $menos[$de][2] = ($menos[$de][2] ?? 0) + abs($l['_line_total'] ?? 0);
             }
         }
         foreach ($lineas as $id => $l) {
@@ -171,9 +194,10 @@ class LYB_Informes {
                 continue;
             }
             $k = ((int) ($l['_variation_id'] ?? 0) ?: (int) ($l['_product_id'] ?? 0)) ?: 'n:' . $l['nombre'];
-            $r['productos'][$k] = $r['productos'][$k] ?? ['nombre' => $l['nombre'], 'cantidad' => 0, 'total' => 0.0];
+            $r['productos'][$k] = $r['productos'][$k] ?? ['nombre' => $l['nombre'], 'cantidad' => 0, 'total' => 0.0] + self::EN_CERO;
             $r['productos'][$k]['cantidad'] += $cantidad == (int) $cantidad ? (int) $cantidad : $cantidad;
             $r['productos'][$k]['total'] += ($l['_line_total'] ?? 0) + ($l['_line_tax'] ?? 0) - ($menos[$id][1] ?? 0);
+            self::con_costo($r['productos'][$k], $cantidad, ($l['_line_total'] ?? 0) - ($menos[$id][2] ?? 0), $l['_lyb_costo'] ?? '');
         }
     }
 

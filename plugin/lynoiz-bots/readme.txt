@@ -4,7 +4,7 @@ Tags: woocommerce, chatbot, stock, agenda, carrito abandonado
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,7 @@ Avisos, bots y automatizaciones para el negocio, con su propio nombre y colores.
 
 * Avisa al dueño de pedidos, stock bajo, agotados y productos que volvieron.
 * El dueño pregunta por sus ventas y cambia precios o stock escribiendo, con confirmación y deshacer.
+* Con el costo de cada producto anotado, calcula la ganancia.
 * El cliente pregunta por productos, precio y stock con datos reales. Lo que no se sabe, se deriva a WhatsApp.
 * Agenda de horas, carro abandonado, ventas del local y estado del respaldo.
 
@@ -36,6 +37,16 @@ El plugin solo se conecta a un servicio si el dueño escribe su clave o lo activ
 El botón de WhatsApp abre wa.me con el texto que el cliente decide enviar.
 
 == Changelog ==
+
+= 0.3.4 =
+* El bot de clientes entiende muchas más formas de preguntar «qué tienes», también con errores de escritura, y el lenguaje muy formal.
+* El bot del dueño entiende más maneras de anotar ventas y cambiar precios o stock. Si hay dudas, pregunta.
+* Costos y ganancia: se anota lo que cuesta cada producto y el bot dice cuánto se gana y con qué margen.
+* Panel nuevo con ventas de 14 días, ganancia del mes y venta del local tocando los productos.
+* Aspecto claro, oscuro o neón. Cada persona elige el suyo.
+* La agenda muestra los próximos días con horas libres.
+* Servicios y preguntas frecuentes se llenan en casillas.
+* «Hace 3 días» muestra las ventas de ese día.
 
 = 0.3.3 =
 * «¿Qué no se vende?» avisa cuando la tienda es muy nueva para saberlo.
