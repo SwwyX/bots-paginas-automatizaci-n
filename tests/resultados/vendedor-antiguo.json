@@ -1,0 +1,427 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T17:11:18+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Vendedor: vende (guardado antiguo)": [
+            {
+                "caso": "anota una venta, baja el stock y queda su nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "con faltas de ortografía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la ganancia del dueño cuenta esa venta con su costo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ventas de hoy: solo las suyas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "busca productos y no muestra borradores ni privados",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "las variaciones salen una por una",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "agotado se ve, no se vende y le dice a quién avisar",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Vendedor: anular (guardado antiguo)": [
+            {
+                "caso": "anula la suya y vuelve el stock",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no anula la de otro",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pasados 10 minutos, solo el encargado",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no confirma la venta que preparó otro",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Vendedor: lo que no puede ver ni tocar (guardado antiguo)": [
+            {
+                "caso": "«sube el colombia a 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock del colombia en 5»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 10 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto gané hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto vendí este mes»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuánto me cuesta el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cambios»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ventas de hoy»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«qué falta»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«costo del colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /lyb/v1/dueno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /lyb/v1/dueno/ahora",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /lyb/v1/dueno/tablero",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: POST /lyb/v1/dueno/escribir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: POST /lyb/v1/dueno/confirmar",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: POST /lyb/v1/dueno/deshacer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /wc/v3/orders",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /wc/v3/products",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /wc/v3/products/11",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /wc/v3/reports/sales",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /wc-analytics/reports/revenue/stats",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: POST /wc/v3/products/11",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: POST /wp/v2/settings",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "negado: GET /wp/v2/users",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "sus permisos son tres, sin nada de la tienda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ninguna respuesta suya trae el costo",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la puerta del vendedor, cerrada para customer",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la puerta del vendedor, cerrada para subscriber",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la puerta del vendedor, cerrada para editor",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la puerta del vendedor, cerrada para shop_manager",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la puerta del vendedor, cerrada sin sesión",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Vendedor en navegador real (guardado antiguo)": [
+            {
+                "caso": "celular: al entrar cae en su pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: su menú tiene solo vender, la página y salir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: toca dos, quita uno, cobra y aparece en sus ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: busca, no pierde lo tocado y suma los dos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: anula la suya desde la lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a admin.php?page=lyb-asistente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a admin.php?page=lyb-costos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a admin.php?page=lyb-agenda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a admin.php?page=lynoiz-bots",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a admin.php?page=wc-orders",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a admin.php?page=wc-admin",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a edit.php?post_type=product",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a post.php?post=N&action=edit",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a users.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a plugins.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a index.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a tools.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: no entra a export.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: cambia el color y cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: sin errores en la página",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: al entrar cae en su pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: su menú tiene solo vender, la página y salir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: toca dos, quita uno, cobra y aparece en sus ventas",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: busca, no pierde lo tocado y suma los dos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: anula la suya desde la lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a admin.php?page=lyb-asistente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a admin.php?page=lyb-costos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a admin.php?page=lyb-agenda",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a admin.php?page=lynoiz-bots",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a admin.php?page=wc-orders",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a admin.php?page=wc-admin",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a edit.php?post_type=product",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a post.php?post=N&action=edit",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a users.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a plugins.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a index.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a tools.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: no entra a export.php",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: cambia el color y cabe en la pantalla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: sin errores en la página",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

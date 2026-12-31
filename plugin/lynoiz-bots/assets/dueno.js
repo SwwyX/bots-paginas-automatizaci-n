@@ -186,6 +186,7 @@
       ev.preventDefault();
       if (t) { quieto = 0; escrito = t; pedir('/escribir', { texto: t }); i.select(); }
     });
-    if (frase) frase.querySelector('input').addEventListener('click', function () { if (escrito && this.value.trim() === escrito) { escrito = ''; setTimeout(this.select.bind(this)); } });
+    // Tocar una frase que no se entendió la deja marcada: lo que se escriba la reemplaza. Un segundo toque pone el cursor donde se quiera.
+    if (frase) frase.querySelector('input').addEventListener('mousedown', function (ev) { if (escrito && this.value.trim() === escrito) { ev.preventDefault(); escrito = ''; this.focus(); this.select(); } });
   });
 })();

@@ -209,8 +209,8 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Correo por SMTP (servidor local) | simulado | 18 de 18 | 0 |
 | Telegram (respuestas simuladas) | simulado | 17 de 17 | 0 |
 | Núcleo: al desactivar no quedan tareas | simulado | 16 de 16 | 0 |
-| Panel del dueño en navegador real (guardado antiguo) | simulado | 55 de 55 | 0 |
-| Panel del dueño en navegador real | simulado | 55 de 55 | 0 |
+| Panel del dueño en navegador real (guardado antiguo) | simulado | 57 de 57 | 0 |
+| Panel del dueño en navegador real | simulado | 57 de 57 | 0 |
 | Planilla: anota los pedidos (guardado antiguo) | simulado | 19 de 19 | 0 |
 | Planilla: dirección pegada (guardado antiguo) | simulado | 16 de 16 | 0 |
 | Estado del pedido para el cliente (guardado antiguo) | simulado | 29 de 29 | 0 |
@@ -257,10 +257,18 @@ Este archivo lo escribe `python3 tests/estado.py`. No se edita a mano.
 | Uso real: el cliente pide un tamaño | simulado | 18 de 18 | 0 |
 | Uso real: lo que pregunta un cliente | simulado | 50 de 50 | 0 |
 | Uso real: mover la lista escribiendo | simulado | 9 de 9 | 0 |
-| Widget en navegador real (guardado antiguo) | simulado | 35 de 35 | 0 |
-| Widget en navegador real | simulado | 35 de 35 | 0 |
+| Vendedor: vende (guardado antiguo) | simulado | 7 de 7 | 0 |
+| Vendedor: anular (guardado antiguo) | simulado | 4 de 4 | 0 |
+| Vendedor: lo que no puede ver ni tocar (guardado antiguo) | simulado | 31 de 31 | 0 |
+| Vendedor en navegador real (guardado antiguo) | simulado | 40 de 40 | 0 |
+| Vendedor: vende | simulado | 7 de 7 | 0 |
+| Vendedor: anular | simulado | 4 de 4 | 0 |
+| Vendedor: lo que no puede ver ni tocar | simulado | 31 de 31 | 0 |
+| Vendedor en navegador real | simulado | 40 de 40 | 0 |
+| Widget en navegador real (guardado antiguo) | simulado | 36 de 36 | 0 |
+| Widget en navegador real | simulado | 36 de 36 | 0 |
 
-Total sin repetir: 3190 pruebas distintas. Además, 2880 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
+Total sin repetir: 3275 pruebas distintas. Además, 2965 de ellas se repitieron con el guardado antiguo de pedidos de WooCommerce. Fallas: 0.
 
 ## Fallas abiertas
 

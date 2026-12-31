@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T15:45:47+00:00",
+    "fecha": "2026-12-31T17:05:54+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -93,6 +93,11 @@
             },
             {
                 "caso": "botones de al menos 44 px",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "no tapa la barra fija del tema, y vuelve a su lugar si no hay",
                 "ok": true,
                 "error": ""
             },

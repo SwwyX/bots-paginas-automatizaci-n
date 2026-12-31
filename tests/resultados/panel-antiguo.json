@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T15:48:27+00:00",
+    "fecha": "2026-12-31T17:12:32+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -78,6 +78,11 @@
             },
             {
                 "caso": "celular: vende tocando los productos, sin escribir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: dos preguntas seguidas no se pegan, y lo que no entendió queda para corregir",
                 "ok": true,
                 "error": ""
             },
@@ -213,6 +218,11 @@
             },
             {
                 "caso": "computador: vende tocando los productos, sin escribir",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: dos preguntas seguidas no se pegan, y lo que no entendió queda para corregir",
                 "ok": true,
                 "error": ""
             },
