@@ -3,6 +3,7 @@
 *.sql
 *.log
 /.lab/
-/dist/
+/dist/*
+!/dist/lynoiz-bots.zip
 /privado/
 node_modules/

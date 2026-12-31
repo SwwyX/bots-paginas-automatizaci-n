@@ -32,6 +32,11 @@ class LYB_Lista {
             // «un», «dos» sueltos pueden ser parte de un nombre: se dejan como están.
             return $m[0] === '' || (!$cien && empty($m[2])) ? $m[0] : (string) ($cien + $vale($m[2] ?? '', $d) + $vale($m[3] ?? '', $u) + $solo);
         }, $t);
+        // «11 lucas y media», «2 mil 500», «una luca y media», «media luca»: el monto completo, para no botar la mitad.
+        $t = preg_replace_callback("/(?<![a-z\\d.,])(?:(\\d{1,3}|{$o($u)}) )?(lucas?|lukas?|mil)(?: y (medi[oa])| (?:y |con )?(\\d{3})(?! ?" . LYB_Cambios::MEDIDAS . "))(?![a-z\\d.,]*\\d)(?![a-z])/", function ($m) use ($u) {
+            return (string) (1000 * (($m[1] ?? '') === '' ? 1 : ($u[$m[1]] ?? (int) $m[1])) + (($m[3] ?? '') !== '' ? 500 : (int) $m[4]));
+        }, $t);
+        $t = preg_replace('/(?<![a-z\d])media lu[ck]as?(?![a-z])/', '500', $t);
         $n = "(\\d{1,3}|{$o($u)})";
         $cuanto = function ($w) use ($u) { return $u[$w] ?? (int) $w; };
         $t = preg_replace_callback("/(?<![a-z\\d])$n (medias docenas?|pares|par)(?: de)?(?![a-z])/", function ($m) use ($cuanto) { return (string) ($cuanto($m[1]) * ($m[2][0] === 'm' ? 6 : 2)); }, $t);
@@ -170,7 +175,7 @@ class LYB_Lista {
             // «saca 1 etiopía» saca una unidad; «saca el etiopía» lo saca entero.
             return ['quitar' => array_map('intval', $ids)] + (isset($x[1]) ? ['q' => $q] : []);
         }
-        $o = count($ps) === 1 && $q > 0 ? self::opciones(LYB_Bot_Cliente::variacion($ps[0], $nombre) ?: $ps[0]) : [];
+        $o = count($ps) === 1 && $q > 0 && LYB_Cambios::no_calza($ps[0], $nombre) === '' ? self::opciones(LYB_Bot_Cliente::variacion($ps[0], $nombre) ?: $ps[0]) : [];
         return count($o) === 1 ? ['texto' => "Puse $q × " . LYB_Stock::nombre(wc_get_product($o[0]['id'])) . ' en tu lista.', 'lista' => [['id' => $o[0]['id'], 'q' => $q]]] : null;
     }
 
@@ -214,7 +219,11 @@ class LYB_Lista {
             $nombre = trim(preg_replace('/ (?:por favor|porfa|porfavor|gracias)\W*$/', '', ' ' . preg_replace('/^(?:(?:unidades|bolsas?|paquetes?|cajas?) )?(?:de )?(?:(?:el|la|los|las) )?/', '', $m[2])));
             $ps = array_values(array_filter(array_map(['LYB_Bot_Cliente', 'visible'], LYB_Buscador::buscar(LYB_Buscador::con_te($nombre, true)))));
             $o = count($ps) === 1 ? self::opciones(LYB_Bot_Cliente::variacion($ps[0], $nombre) ?: $ps[0]) : [];
-            if (count($o) === 1 && $q > 0) {
+            // «taza azul» y solo hay roja: se muestra, pero no entra sola a la lista.
+            if ($o && count($ps) === 1 && ($no = LYB_Cambios::no_calza($ps[0], $nombre))) {
+                $dudas[] = "No veo «{$no}» en " . $ps[0]->get_name() . '. Agrégalo solo si igual te sirve.';
+                $tarjetas = array_merge($tarjetas, $ps);
+            } elseif (count($o) === 1 && $q > 0) {
                 $lista[] = ['id' => $o[0]['id'], 'q' => $q];
             } else {
                 $dudas[] = !$ps ? "No encontré «{$nombre}»." : (count($ps) > 1 || $o ? "Elige cuál quieres de «{$nombre}»." : LYB_Stock::nombre($ps[0]) . ' no está disponible.');

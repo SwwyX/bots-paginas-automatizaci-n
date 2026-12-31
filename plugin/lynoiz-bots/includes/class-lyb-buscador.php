@@ -119,6 +119,11 @@ class LYB_Buscador {
         $wpdb->replace(LYB_BD::tabla('indice'), ['producto' => $id, 'nombre' => mb_substr($nombre, 0, 250), 'resto' => $resto]);
     }
 
+    /** Recién instalado, el bot todavía no conoce todo el catálogo: se dice, para que nadie crea que un producto no existe. */
+    public static function aun() {
+        return class_exists('WooCommerce') && !get_option('lyb_indice_listo') ? ' Todavía estoy aprendiendo el catálogo: si no aparece lo que buscas, pregúntame de nuevo en unos minutos.' : '';
+    }
+
     /** Recorre el catálogo de a poco; así una tienda grande no se pega al instalar. */
     public static function tanda($cuantos = 0) {
         global $wpdb;
@@ -180,7 +185,7 @@ class LYB_Buscador {
             }
             foreach (array_slice(array_unique($pruebas, SORT_REGULAR), 0, 8) as $corregidas) {
                 $utiles = array_values(array_diff_key($corregidas, $sobran));
-                if ($corregidas !== $palabras && $utiles && ($mejor = self::puntuar(self::candidatos($utiles, $categoria, $tope), $utiles, 1.0, $categoria))) {
+                if ($corregidas !== $palabras && preg_grep('/^(?!(?:[ck]g|ml|cm|mm)$)[a-z]{2}/', $utiles) && ($mejor = self::puntuar(self::candidatos($utiles, $categoria, $tope), $utiles, 1.0, $categoria))) {
                     $r = $mejor;
                     break;
                 }
@@ -227,7 +232,7 @@ class LYB_Buscador {
 
     private static function puntuar($filas, $palabras, $minimo = 0.0, $categoria = false) {
         $pts = [];
-        $con_letras = array_filter($palabras, function ($p) { return !preg_match('/^\d|^[a-z]$|^(?:kg|ml|cm|mm)$/', $p); });
+        $con_letras = array_filter($palabras, function ($p) { return !preg_match('/^\d|^[a-z]$|^(?:[ck]g|ml|cm|mm)$/', $p); });
         foreach ($filas as $f) {
             $suma = 0.0;
             $halladas = 0;

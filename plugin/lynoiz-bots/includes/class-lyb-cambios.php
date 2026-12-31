@@ -7,6 +7,7 @@ defined('ABSPATH') || exit;
  */
 class LYB_Cambios {
     const VALE = 15 * MINUTE_IN_SECONDS; // lo que dura una propuesta sin confirmar
+    const CON_NO = 'Leí un «no» y prefiero no adivinar. Escribe cómo debe quedar. Ejemplo: «sube el café Colombia a 6.490» o «stock de filtros en 20».';
     const MEDIDAS = '(?:g|gr|grs|gramos?|kg|kilos?|ml|cc|l|lt|litros?|cm|mm|mts?|metros?|oz|w|v|gb|tb|pulgadas|años)\b';
 
     public static function iniciar() {
@@ -50,8 +51,11 @@ class LYB_Cambios {
         if ($es('(?:anul|borr|elimin|deshac|deshag|cancel)\\w* (?:\\w+ ){0,3}(?:venta|cambio)|deshacer|me equivoque')) {
             return LYB_Bot_Dueno::responder('cambios');
         }
-        if ($es('(?:borr|elimin|crea|crear|agreg|nuevo)\\w* ') && !$es('pedidos')) {
+        if ($es('(?:borr|elimin|crea|crear|agreg|nuevo)\\w* ') && !$es('pedidos|cuant')) {
             return self::decir('Eso se hace en Productos', ['Crear o borrar productos se hace en el menú Productos de WordPress.', 'Si solo quieres dejar de vender uno, escribe por ejemplo «marca la prensa como agotada».']);
+        }
+        if ($es('(?:que|cual(?:es)?|en que) (?:es el |fue el )?(?:dia|hora|horario)') && $es('vend|venta')) {
+            return self::decir('Todavía no comparo días ni horas', 'Pregúntame un día a la vez, por ejemplo «ventas del 24/12», o descarga tus pedidos en Excel al final de este cuadro: trae la fecha de cada uno.');
         }
         if ($es('descarg|export|excel')) {
             return self::decir('Tus pedidos en Excel', 'Usa el botón «Descargar», al final de este cuadro.');
@@ -189,6 +193,9 @@ class LYB_Cambios {
         // «stock de la prensa 600 ml» nombra un tamaño, no una cantidad: es una pregunta.
         if (!preg_match('/(?<![#\d.,])\d[\d.,]*(?![\d.,])(?! ?' . self::MEDIDAS . ')/', $t)) {
             if (preg_match('/ agotad[oa]s? /', $t) && preg_match("/ (?:marca\w*|$poner) /", $t)) {
+                if (preg_match('/ (?:no|nunca|tampoco) /', $t)) {
+                    return ['error' => self::CON_NO];
+                }
                 return self::listo('stock', 'fijo', 0.0, preg_replace("/ (?:marca\w*|$poner|agotad[oa]s?|como) /", ' ', str_replace(' ', '  ', $t)));
             }
             return $orden && preg_match("/ (?:$subir|$bajar|$poner) /", $t) ? ['error' => 'Falta el número. Ejemplo: «sube el café Colombia a 6.490».'] : [];
@@ -196,13 +203,19 @@ class LYB_Cambios {
         if (!$orden && !preg_match('/ (?:quedan?|hay) \d/', $t)) {
             return [];
         }
+        if (preg_match('/ (?:no(?! mas )|nunca|jamas|tampoco|ni) /', $t)) {
+            return ['error' => self::CON_NO];
+        }
+        if (preg_match('/ (?:menos|casi|aprox\w*|mas o menos) | y (?:medi[oa](?! (?:kilo|litro|kg))|pico|tant[oa]s?) /', $t)) {
+            return ['error' => 'Escríbeme el número exacto. Ejemplo: «stock de filtros en 20» o «sube el café Colombia a 6.490».'];
+        }
         if (preg_match('/ (?:ofertas?|promocion\w*|liquidacion|cupon\w*) /', $t)) {
             return ['error' => 'Las ofertas se cambian dentro del producto, para elegir también sus fechas. Aquí cambio el precio normal y el stock.'];
         }
         if (preg_match('/(?:^|[ $])-\d/', $t)) {
             return ['error' => 'No uso números negativos.'];
         }
-        if (preg_match_all("/ (?:a|en|por) $num(?! ?" . self::MEDIDAS . ')/', $t) > 1 || ($de_stock && strpos($t, ' precio ') !== false)) {
+        if (preg_match_all("/(?<!\d) (?:a|en|por) $num(?! ?" . self::MEDIDAS . ')/', $t) > 1 || ($de_stock && strpos($t, ' precio ') !== false)) {
             return ['error' => 'Hagámoslo de a un cambio. Escribe solo el primero.'];
         }
         if (preg_match("/ (?:$sumar|$restar|$subir|$bajar|$poner)(?: \w+){0,2} (?:todo|todos|todas) /", $t)) {
@@ -248,6 +261,14 @@ class LYB_Cambios {
                     return ['error' => 'Tus precios no llevan decimales. ¿Quisiste decir ' . number_format($v * 1000, 0, ',', '.') . '? Escríbelo así, con los miles completos.'];
                 }
                 $fijo = $m[1] === 'a' || !$signo;
+                // «descuenta 3 tazas» son unidades; «pon 9 perú» no es un precio de $9.
+                $suelto = empty($m[3]) && !preg_match('/\$|pesos/', $m[0]);
+                $chico = $v < 100 && function_exists('wc_get_price_decimals') && wc_get_price_decimals() === 0;
+                $sigue = substr($t, strpos($t, $m[0]) + strlen($m[0])); // «sube 500 el colombia» es plata; «sube 500 colombia» no se sabe
+                $de_que = preg_match("/^ (?:$subir|$bajar|$poner) /", $m[0]) && preg_match('/^ (?!(?:el|la|los|las|al|a|pesos) )[a-z#]/', $sigue);
+                if ($suelto && ($chico || $de_que)) {
+                    return ['error' => '¿Son unidades o pesos? Para el stock escribe «stock de filtros en 20» o «llegaron 5 filtros». Para el precio, el monto completo: «filtros a 6.490».'];
+                }
                 $r = self::precio($fijo ? 'fijo' : 'suma', $fijo ? $v : $signo * $v, preg_replace('/' . preg_quote($m[0], '/') . '/', ' ', $t, 1), "$subir|$bajar|$poner");
                 return $r + ($fijo && $signo ? ['pidio' => $signo] : []);
             }
@@ -295,12 +316,12 @@ class LYB_Cambios {
     }
 
     /** Palabras que no son de ese producto («azul», «orgánico») ni son de relleno, tolerando una falta de tipeo. */
-    private static function extranas($p, $nombre) {
+    public static function extranas($p, $nombre) {
         $id = $p->get_parent_id() ?: $p->get_id();
         $papa = $p->get_parent_id() ? wc_get_product($id) : $p;
         $suyas = LYB_Buscador::palabras(LYB_Buscador::con_te($p->get_name() . ' ' . $papa->get_name() . ' ' . $p->get_sku(), true));
-        $relleno = LYB_Buscador::palabras('cliente clienta señora señor vecino vecina amigo amiga local tienda mostrador recien venta boleta factura unidad unidades paquete bolsa caja sobre tarro frasco mas otro otra extra persona gente rato mañana normal clasico entrega retiro despacho mercado feria quebro quebraron rompio rompieron vencio vencieron perdio perdieron llego llegaron favor nuevo nueva solo todo ellos ella');
-        return array_values(array_filter(LYB_Buscador::ajenas($id, $nombre), function ($x) use ($suyas, $relleno) {
+        $relleno = LYB_Buscador::palabras('cliente clienta señora señor vecino vecina amigo amiga local tienda mostrador recien venta boleta factura unidad unidades paquete bolsa caja sobre tarro frasco mas otro otra extra persona gente rato mañana normal clasico entrega retiro despacho mercado feria quebro quebraron rompio rompieron vencio vencieron perdio perdieron llego llegaron favor nuevo nueva solo todo ellos ella nomas');
+        $sobran = array_filter(LYB_Buscador::ajenas($id, $nombre), function ($x) use ($suyas, $relleno) {
             if (in_array($x, $relleno, true)) {
                 return false;
             }
@@ -310,7 +331,22 @@ class LYB_Cambios {
                 }
             }
             return true;
-        }));
+        });
+        // El buscador guarda las palabras como suenan («asul»): se devuelven como las escribió la persona.
+        return array_values(array_map(function ($x) use ($nombre) {
+            foreach (explode(' ', LYB_Buscador::normal($nombre)) as $w) {
+                if ((LYB_Buscador::palabras($w)[0] ?? '') === $x) {
+                    return $w;
+                }
+            }
+            return $x;
+        }, $sobran));
+    }
+
+    /** Lo que se pidió y ese producto no tiene: un tamaño, un número o una característica. @return string vacío si calza */
+    public static function no_calza($p, $dicho) {
+        $x = self::sobra($p, $dicho);
+        return $x !== '' ? $x : implode(' ', array_slice(self::extranas($p, $dicho), 0, 3));
     }
 
     /** Un número o tamaño que el dueño escribió y que ese producto no tiene. @return string vacío si todo calza */
@@ -374,7 +410,7 @@ class LYB_Cambios {
             }));
             $lista = count($exactos) === 1 ? $exactos : $lista;
             if (!$lista) {
-                return self::decir('No hice ningún cambio', "No encontré «{$o['nombre']}» entre tus productos publicados.");
+                return self::decir('No hice ningún cambio', "No encontré «{$o['nombre']}» entre tus productos publicados." . LYB_Buscador::aun());
             }
             if (count($lista) > 1) {
                 return self::cual($lista);

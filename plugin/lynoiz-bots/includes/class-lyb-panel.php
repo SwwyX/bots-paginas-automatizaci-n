@@ -44,12 +44,14 @@ class LYB_Panel {
             delete_transient('lyb_google_token');
             $g = LYB_Planilla::anotados(LYB_Ajustes::ver('planilla'));
             set_transient('lyb_prueba_planilla', is_wp_error($g) ? $g->get_error_message() : 'ok', 60);
+        } elseif (in_array($que, ['base', 'copiar', 'cargar'], true)) {
+            $res = LYB_Base::accion($que);
         } elseif ($que === 'reintentar') {
             LYB_Avisos::reintentar_fallidos();
             LYB_Avisos::procesar();
             $res = 'reintentado';
         }
-        wp_safe_redirect(admin_url('admin.php?page=lynoiz-bots&res=' . $res . '#registro'));
+        wp_safe_redirect(admin_url('admin.php?page=lynoiz-bots&res=' . $res . (strpos($res, 'base') === 0 ? '' : '#registro')));
         exit;
     }
 
@@ -101,6 +103,7 @@ class LYB_Panel {
             echo '<div class="notice notice-success"><p>Cambios guardados.</p></div>';
         }
         $res = sanitize_key($_GET['res'] ?? '');
+        LYB_Base::aviso($res);
         if (strpos($res, 'respaldo') === 0) {
             echo '<div class="notice notice-' . ($res === 'respaldo' ? 'success' : 'error') . '"><p>' . ($res === 'respaldo' ? 'Copias programadas.' : 'No se pudieron programar las copias. Revisa UpdraftPlus.') . '</p></div>';
         }
@@ -214,6 +217,8 @@ class LYB_Panel {
                 . esc_html(($estados[$f->estado] ?? $f->estado) . ($f->error ? ': ' . $f->error : '')) . '</td></tr>';
         }
         echo $filas ? '' : '<tr><td colspan="4">Todavía no hay avisos.</td></tr>';
-        echo '</tbody></table></div>';
+        echo '</tbody></table>';
+        LYB_Base::pantalla();
+        echo '</div>';
     }
 }

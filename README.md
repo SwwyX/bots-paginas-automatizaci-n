@@ -3,6 +3,8 @@
 Un solo plugin de WordPress para las páginas y tiendas de los clientes de Lynoiz. Lleva el nombre y los colores de cada negocio.
 
 - **Instalar:** sigue [docs/INSTALAR.md](docs/INSTALAR.md).
+- **Usarlo en otra página parecida:** [docs/REUTILIZAR.md](docs/REUTILIZAR.md).
+- **Hasta dónde llega gratis según el tamaño:** [docs/TAMANOS.md](docs/TAMANOS.md).
 - **Qué está probado y qué falta:** [docs/ESTADO.md](docs/ESTADO.md).
 - **Armar el archivo para instalar:** `./empaquetar.sh` crea `dist/lynoiz-bots.zip`.
 

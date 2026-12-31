@@ -17,5 +17,5 @@
 - PHP 7.4 a 8.2. Todo corrió en PHP 8.3.
 - Una venta en la web y otra en la caja por la última unidad en el mismo instante. Entre cajas sí se probó.
 - Restaurar en un hosting nuevo y vacío.
-- Muchas compras a la vez (10, 50 y 100). Hay que hacerlo en el hosting definitivo: en el taller el número no serviría como promesa.
+- Muchas compras a la vez en un hosting de verdad. En el taller, 50 personas pagando a la vez por 10 unidades dio 10 ventas exactas, pero la velocidad allá será otra.
 - Las cuentas contra las de una tienda con historia real. Aquí se compararon con pedidos inventados al azar.

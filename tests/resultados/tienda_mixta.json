@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T02:45:43+00:00",
+    "fecha": "2026-12-31T03:30:11+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -205,6 +205,46 @@
             },
             {
                 "caso": "sí existe: «prensa 600 ml»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«termo de 250 g» no es cualquier cosa de ese tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«harina 500 g» no es cualquier cosa de ese tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«yerba mate de 250 g» no es cualquier cosa de ese tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«arroz de 1 kg» no es cualquier cosa de ese tamaño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hablando del Colombia, «cuanto cuesta el helicoptero» no responde con el Colombia",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hablando del Colombia, «hay stock de la tetera?» no responde con el Colombia",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hablando del Colombia, «quiero comprar el molinillo» no responde con el Colombia",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "hablando del Colombia, «y la licuadora cuanto vale» no responde con el Colombia",
                 "ok": true,
                 "error": ""
             }
@@ -719,17 +759,17 @@
                 "error": ""
             },
             {
-                "caso": "«ventas de un día con barras» ventas del 29/12",
+                "caso": "«ventas de un día con barras» ventas del 30/12",
                 "ok": true,
                 "error": ""
             },
             {
-                "caso": "«ventas de un día con barras» cuanto vendi el 29/12/2026",
+                "caso": "«ventas de un día con barras» cuanto vendi el 30/12/2026",
                 "ok": true,
                 "error": ""
             },
             {
-                "caso": "«ventas de un día con barras» ventas del 29-12-26",
+                "caso": "«ventas de un día con barras» ventas del 30-12-26",
                 "ok": true,
                 "error": ""
             }

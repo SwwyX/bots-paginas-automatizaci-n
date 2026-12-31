@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T02:31:11+00:00",
+    "fecha": "2026-12-31T03:15:11+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -143,6 +143,23 @@
             },
             {
                 "caso": "la memoria no se dispara",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Tienda grande: aprendiendo el catálogo": [
+            {
+                "caso": "lo dice al cliente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo dice al dueño",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "al terminar ya no lo dice",
                 "ok": true,
                 "error": ""
             }

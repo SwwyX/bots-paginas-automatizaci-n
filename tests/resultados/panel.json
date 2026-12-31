@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T02:29:32+00:00",
+    "fecha": "2026-12-31T03:31:28+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -43,6 +43,16 @@
             },
             {
                 "caso": "celular: los botones responden después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: anota, pregunta al tiro y toca un botón: responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "celular: pregunta antes de que llegue la respuesta de la venta: los botones siguen vivos",
                 "ok": true,
                 "error": ""
             },
@@ -98,6 +108,16 @@
             },
             {
                 "caso": "computador: los botones responden después",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: anota, pregunta al tiro y toca un botón: responde",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "computador: pregunta antes de que llegue la respuesta de la venta: los botones siguen vivos",
                 "ok": true,
                 "error": ""
             },

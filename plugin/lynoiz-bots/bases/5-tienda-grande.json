@@ -1,0 +1,22 @@
+{
+  "lynoiz_base": 1,
+  "nombre": "Tienda WooCommerce de 1.000 productos o más",
+  "detalle": "Pide por correo solo lo importante: cuida el tope diario del plan gratis.",
+  "ajustes": {
+    "aviso_pedido": 1,
+    "aviso_stock_bajo": 0,
+    "aviso_agotado": 1,
+    "aviso_volvio": 0,
+    "pedido_whatsapp": 1,
+    "avisame": 1,
+    "resumen": "diario",
+    "resumen_hora": 20,
+    "carro": 1,
+    "carro_horas": 2,
+    "agenda": 0,
+    "respaldo": "4horas",
+    "bot_cliente": 1,
+    "aviso_caja": 0,
+    "preguntas": "¿Hacen despacho? =\n¿Cuánto demora el despacho? =\n¿Venden al por mayor? =\n¿Cómo se paga? =\n¿Dan boleta o factura? =\n¿Tienen cambios o devoluciones? ="
+  }
+}

@@ -28,3 +28,9 @@ caso($F, 'suma exacta con miles de pedidos', function () use ($mes) { $v = LYB_I
 caso($F, 'un cambio de stock no se nota al comprar', function () use ($mide, $ini) { $mide(1, function () use ($ini) { wc_update_product_stock($ini + 7, 1); LYB_Stock::despachar(); }); });
 caso($F, 'la memoria no se dispara', function () { cierto(memory_get_peak_usage() < 256 * 1048576, round(memory_get_peak_usage() / 1048576) . ' MB'); });
 echo 'segundos: ', implode(' ', $MEDIDAS ?? []), ' · memoria: ', round(memory_get_peak_usage() / 1048576), " MB\n";
+
+// Recién instalado: mientras aprende el catálogo lo dice, y después deja de decirlo.
+update_option('lyb_indice_va', 0); delete_option('lyb_indice_listo'); $wpdb->query('DELETE FROM ' . LYB_BD::tabla('indice'));
+caso('Tienda grande: aprendiendo el catálogo', 'lo dice al cliente', function () { cierto(strpos($x = LYB_Bot_Cliente::responder('tienen helicopteros')['texto'] . LYB_Bot_Cliente::responder('cafe')['texto'], 'aprendiendo el catálogo') !== false, $x); });
+caso('Tienda grande: aprendiendo el catálogo', 'lo dice al dueño', function () { $r = LYB_Cambios::escribir('vendi 2 helicopteros'); cierto(strpos($x = implode(' ', $r['lineas']), 'aprendiendo el catálogo') !== false, $x); });
+caso('Tienda grande: aprendiendo el catálogo', 'al terminar ya no lo dice', function () { for ($i = 0; $i < 60 && !get_option('lyb_indice_listo'); $i++) LYB_Buscador::tanda(1000); igual('', LYB_Buscador::aun()); cierto(strpos($x = LYB_Bot_Cliente::responder('tienen helicopteros')['texto'], 'aprendiendo') === false, $x); });

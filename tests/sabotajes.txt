@@ -67,7 +67,7 @@ cambios|class-lyb-cambios.php|if ($pregunta && !preg_match|if (false && !preg_ma
 cuentas|class-lyb-preguntas.php|if ($d > $hoy && !$ano)|if (false)
 bot_cliente|class-lyb-bot-cliente.php|if (count($partes) < 2 |if (true 
 bot_cliente|class-lyb-bot-cliente.php|$n = self::arreglar(' ' . LYB_Buscador::normal(LYB_Buscador::con_te($mensaje)) . ' ');|$n = ' ' . LYB_Buscador::normal($mensaje) . ' ';
-bot_cliente|class-lyb-bot-cliente.php|if (count($clases) < 2 && !$varios)|if (false)
+juez|class-lyb-bot-cliente.php|if (count($clases) < 2 && !$varios)|if (false)
 cuentas|class-lyb-informes.php|$n === $r['pedidos'] && abs|true || abs
 cuentas|class-lyb-informes.php|$s += (float) $p->get_tax_refunded_for_item|$s += 0 * $p->get_tax_refunded_for_item
 cuentas|class-lyb-informes.php|if ($p->get_currency() !== $moneda)|if (false)
@@ -78,11 +78,29 @@ nucleo|class-lyb-avisos.php|&& LYB_Correo::cupo_justo()|&& false
 nucleo|class-lyb-correo.php|$veces >= 3|$veces >= 9
 nucleo|class-lyb-avisos.php|3600, 21600, 43200, 43200|3600
 nucleo|class-lyb-avisos.php|($a->tipo === 'reserva' ? 1 : 0)|0
-cuentas|class-lyb-informes.php|public static $muchos = 1000|public static $muchos = 1
 uso_real|class-lyb-cambios.php|return str_replace('coma', ',', $x);|continue;
 uso_real|class-lyb-lista.php|return "¿Son $total unidades|return ""; return "¿Son $total unidades
-uso_real|class-lyb-bot-cliente.php|if ($p->get_payment_method() === 'cod' || !$p->get_date_paid()|if (false && !$p->get_date_paid()
+uso_real|class-lyb-bot-cliente.php|$p->get_payment_method() === 'cod'|false
 uso_real|class-lyb-bot-cliente.php|$productos = [$v];|$v = null;
 uso_real|class-lyb-bot-dueno.php|$p->get_total() - $p->get_total_refunded()|$p->get_total()
-uso_real|class-lyb-bot-cliente.php|!LYB_Buscador::ajenas($contexto, $n) && |
+tienda_mixta|class-lyb-bot-cliente.php|!LYB_Buscador::ajenas($contexto, $n) && |
 uso_real|class-lyb-cambios.php|preg_match("/ $llego .*\d/", $t)|false
+tienda_mixta|class-lyb-buscador.php|$con_sentido = !$con_letras;|$con_sentido = true;
+tienda_mixta|class-lyb-buscador.php|max($n, $c * 1.05)|$n
+tienda_mixta|class-lyb-cambios.php|if ($que = self::extranas($p, $o['nombre'])) {|if (false && $que = []) {
+tienda_mixta|class-lyb-cambios.php|$texto = $producto ? $texto : self::nombrar($texto);|
+tienda_mixta|class-lyb-lista.php|($m[2][0] === 'm' ? 6 : 2)|1
+tienda_mixta|class-lyb-lista.php| + (isset($x[1]) ? ['q' => $q] : [])|
+tienda_mixta|class-lyb-bot-cliente.php|self::cubre($hay, $destino) ?|true ?
+tienda_mixta|class-lyb-bot-cliente.php|return $si ? '' : 'el '|return true ? '' : 'el '
+bases|class-lyb-base.php|array_diff_key(LYB_Ajustes::todo(), array_flip(array_merge(self::PROPIO, LYB_Ajustes::SECRETOS)))|LYB_Ajustes::todo()
+bases|class-lyb-base.php|$a = array_diff_key($a, array_flip(array_merge(self::PROPIO, LYB_Ajustes::SECRETOS)));|
+juez|class-lyb-base.php|'smtp_servidor', |
+juez|class-lyb-lista.php|!== '' ? 500 :|!== '' ? 0 :
+juez|class-lyb-lista.php|if ($o && count($ps) === 1 && ($no =|if (false && ($no =
+juez|class-lyb-lista.php| && LYB_Cambios::no_calza($ps[0], $nombre) === ''|
+juez|class-lyb-cambios.php|$suelto && ($chico|false && ($chico
+juez|class-lyb-cambios.php|/ (?:no(?! mas )|/ (?:nono
+juez|class-lyb-bot-cliente.php|return $faltan ?|return false ?
+juez|class-lyb-bot-cliente.php| && $c >= $piso|
+juez|class-lyb-mostrador.php|(int) $y[2] < 100|false

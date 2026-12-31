@@ -6,9 +6,11 @@ Las claves se escriben solo en la página del cliente. Nunca en un chat ni en Gi
 
 1. Entra a `tupagina.cl/wp-admin`.
 2. **Plugins → Añadir nuevo → Subir plugin**, elige `lynoiz-bots.zip`, **Instalar** y **Activar**.
-3. Abre **Asistente → Ajustes y avisos**. Llena nombre, color, WhatsApp, correo del dueño, horario y dirección. **Guardar cambios**.
+3. Abre **Asistente → Ajustes y avisos**. Al final, en **Reutilizar en otra página**, elige la base que más se parece y aprieta **Usar esta base**. Después llena nombre, color, WhatsApp, correo del dueño, horario y dirección. Responde o borra las preguntas frecuentes que vienen en blanco: el bot no las usa hasta que tengan respuesta. **Guardar cambios**.
 4. En **Ajustes → Generales → Zona horaria** elige **Santiago** (la ciudad, no «UTC-4»). De eso dependen la agenda y las ventas del día.
 5. Si es tienda, WooCommerce tiene que estar instalado y activo.
+6. Si la tienda recibe transferencias: **WooCommerce → Ajustes → Pagos → Transferencia bancaria** y agrega los datos de la cuenta. Sin eso, el correo del pedido llega al comprador sin decirle dónde pagar.
+7. Pon los productos en categorías con nombres que usaría un cliente («Café», «Tazas»). Cuando alguien escribe «café», el bot muestra lo que está en esa categoría.
 
 ## 2. Correo (Brevo, plan gratis)
 
@@ -103,6 +105,12 @@ Se paga aparte (WCPOS Pro) solo si se necesitan lectores de tarjeta conectados, 
 WordPress trabaja cuando alguien visita la página. Si tiene pocas visitas, un aviso puede atrasarse. En el panel del hosting (**cPanel → Tareas cron**), agrega una cada 5 minutos:
 
 `curl -s https://tupagina.cl/wp-cron.php?doing_wp_cron >/dev/null`
+
+## Tiendas grandes
+
+Al instalar, el bot aprende el catálogo solo, por partes. Con 3.000 productos tarda unos segundos en el taller; en un hosting compartido puede tomar varios minutos. Los productos que agregues después, uno a uno o por archivo, los aprende igual.
+
+En **Descargar tus pedidos**, si la tienda vende cientos de pedidos al día elige **Últimos 7 días**: el archivo de un mes completo puede superar el tiempo que da el hosting.
 
 ## Si se llena un plan gratis
 

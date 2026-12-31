@@ -26,12 +26,27 @@ class LYB_Mostrador {
         $t = LYB_Lista::cifras(str_replace('×', 'x', strtolower(remove_accents(str_replace('×', 'x', $texto)))));
         $t = str_replace(['¿', '?', '¡', '!', '"', '«', '»', ':', '(', ')'], ' ', $t);
         $t = ' ' . trim(preg_replace('/\s+/u', ' ', $t), ' .,') . ' ';
+        $t0 = $t;
         if (!preg_match('/^(.*?) (?:[vb]e?nd[ie]\w*|venta|se (?:me )?(?:llev|fue)\w*|(?:me|nos) (?:llev|compr)(?:o|aron)|compraron|llevaron) (.*)$/', $t, $m)) {
             return null;
         }
         $antes = " $m[1] ";
         $t = " $m[2] ";
-        if (preg_match('/ (?:que|cual(?:es)?|como|no|cuando|quien|dime|ver|\w*(?:anul|borr|elimin|deshac|deshag|cancel|devolv|devuel|corrig|correg)\w*) /', $antes) || preg_match('/ cuant[oa]s? /', $antes . $t)) {
+        if (preg_match('/ [vb]end(?:er\w+|iera\w*|iese\w*) /', $t0) || preg_match('/ (?:quiero|quisiera|queria|voy a|vamos a|van a|necesito|tengo que|hay que|pienso|puedo|podria|podemos|espero|falta|me gustaria|debo|deberia|si) (?:poder )?(?:vender|vendo) /', $t0)) {
+            return ['error' => 'Aquí se anotan ventas ya hechas. Cuando la vendas, escribe por ejemplo «vendí 2 filtros».'];
+        }
+        if (preg_match('/ (?:quedan?|hay|faltan?|llegaron|tengo) (?:\w+ )?\d/', $antes)) {
+            return ['error' => 'No me quedó claro si es una venta o lo que queda. Escribe «vendí 5 filtros» o «quedan 5 filtros».'];
+        }
+        if (preg_match('/ (?:casi|como|unos|unas|aprox\w*|mas o menos) (?=\d)/', $t)) {
+            return ['error' => 'Dime el número exacto que vendiste. ' . self::EJEMPLO];
+        }
+        if (preg_match('/ y medi[oa](?! (?:kilo|litro|kg|docena))(?= |$)/', $t)) {
+            return ['error' => 'Las ventas van en unidades enteras, de 1 a 999. ' . self::EJEMPLO];
+        }
+        // «vendí 2 y quedan 5»: esas 5 no se usan, y se dice.
+        $quedan = preg_match('/ quedan? (\d+)/', $t, $x) ? (int) $x[1] : null;
+        if (preg_match('/ (?:que|cual(?:es)?|como|no|nunca|tampoco|cuando|quien|dime|ver|\w*(?:anul|borr|elimin|deshac|deshag|cancel|devolv|devuel|corrig|correg)\w*) /', $antes) || preg_match('/ cuant[oa]s? /', $antes . $t)) {
             return null; // es una pregunta: «cuánto vendí hoy»
         }
         $t = preg_replace('/[,.]? (?:y )?(?:me |nos |solo |ahora )*quedan? .*$/', ' ', $t);
@@ -64,8 +79,11 @@ class LYB_Mostrador {
             foreach ($partes as $x) {
                 if (preg_match('/^(#\d+|[a-z]\D*(?:[a-z]\d+\D*)*) (\d{1,3})$/', trim($x), $y)) {
                     $p = $y[1][0] === '#' ? null : wc_get_product(LYB_Buscador::buscar(LYB_Buscador::con_te($y[1], true), 1)[0] ?? 0);
-                    $al_final[] = $p && LYB_Cambios::sobra($p, $y[2]) === '' ? "1 $y[1] $y[2]" : "$y[2] $y[1]";
+                    $al_final[] = $p && LYB_Cambios::sobra($p, $y[2]) === '' ? ((int) $y[2] < 100 ? '?' : "1 $y[1] $y[2]") : "$y[2] $y[1]";
                 }
+            }
+            if (in_array('?', $al_final, true)) {
+                return ['error' => 'Ese número también es parte del nombre del producto. Pon la cantidad primero. ' . self::EJEMPLO];
             }
             if (count($al_final) === count($partes)) {
                 $t = implode(', ', $al_final);
@@ -105,7 +123,7 @@ class LYB_Mostrador {
             }
             $lineas[] = [$q, self::nombre($m[2])];
         }
-        return count($lineas) > self::MAXIMO ? ['error' => 'Son muchos productos juntos. Anótala en dos partes.'] : ['lineas' => $lineas, 'pago' => $pago];
+        return count($lineas) > self::MAXIMO ? ['error' => 'Son muchos productos juntos. Anótala en dos partes.'] : ['lineas' => $lineas, 'pago' => $pago, 'quedan' => $quedan];
     }
 
     private static function nombre($n) {
@@ -131,7 +149,7 @@ class LYB_Mostrador {
             $p = LYB_Cambios::elegir(['campo' => 'venta', 'nombre' => $nombre], $id);
             if (is_array($p)) {
                 if (empty($p['opciones'])) {
-                    return self::no($p['motivo'] ?? ($id ? 'Ese producto no existe o no tienes permiso para venderlo.' : "No encontré «{$nombre}» entre tus productos publicados."));
+                    return self::no($p['motivo'] ?? ($id ? 'Ese producto no existe o no tienes permiso para venderlo.' : "No encontré «{$nombre}» entre tus productos publicados." . LYB_Buscador::aun()));
                 }
                 if (preg_match('/ y |,/', $nombre)) {
                     return self::no('Dime cuántos de cada uno. ' . self::EJEMPLO);
@@ -154,6 +172,7 @@ class LYB_Mostrador {
         }
         $lineas = $v['lineas'];
         $lineas[] = 'Total: ' . LYB_Informes::plata($v['total']) . ($o['pago'] ? " · {$o['pago']}" : '') . '.';
+        isset($o['quedan']) && $lineas[] = "Ojo: no usé el «quedan {$o['quedan']}». Si el stock de arriba no calza con lo que tienes, corrígelo aparte.";
         $detalle = self::guardar($cantidad, $o['pago']);
         $t = LYB_BD::tabla('cambios');
         if ($hace = (int) $wpdb->get_var($wpdb->prepare("SELECT hecho FROM $t WHERE campo='venta' AND estado='hecho' AND antes=%s AND hecho > %d ORDER BY hecho DESC LIMIT 1", $detalle, time() - 5 * MINUTE_IN_SECONDS))) {

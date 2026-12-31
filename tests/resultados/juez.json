@@ -1,0 +1,788 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T03:29:29+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Revisión final: montos hablados completos": [
+            {
+                "caso": "«sube el colombia a 11 lucas y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 11 lucas y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia en una luca y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia una luca y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia en media luca»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 9 mil 990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 11 lucas 500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 12 lucas con 500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a once lucas y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja el colombia luca y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia 2 lucas y media»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 11,5 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 9 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 12 mil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia a $11.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube 500 el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube 500 pesos el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube el colombia en 500»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Revisión final: con dudas no propone nada": [
+            {
+                "caso": "«no cambies el colombia a 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia no cuesta 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no quedan 14 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ya no quedan 5 prensas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ya no pongas el colombia a 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el colombia no está a 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el peru no vale 11.500»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no hay 14 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«nunca pongas el colombia a 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no marques el colombia como agotado»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tampoco subas el colombia a 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no vendí 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«nunca vendí 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no llegaron 10 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no subas el colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«descuenta 3 tazas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«descontar 5 prensas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«rebaja 2 prensas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube 5 prensas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube 10 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja 3 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon 9 peru»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sube 500 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja la taza en 3»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia a 9»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí taza 2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí tazas 2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 colombia y medio»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 y medio colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quedan 5 prensas vendidas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 5 prensas menos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«pon 5 menos de colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quedan casi 20 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí casi 5 etiopia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí como 5 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí unos 5 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quedan 20 y pico colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero vender 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«voy a vender 4 brasil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendería 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«si vendiera 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«mañana venderé 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tengo que vender 5 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«espero vender 3 prensas»",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Revisión final: lo claro sigue andando": [
+            {
+                "caso": "«vendí taza 3»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 tazas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«sí, vendí 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendimos 2 colombia y 1 brasil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 taza roja 2 en 1»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se vendieron 3 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia nomas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí colombia 2»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 1 brasil de medio kilo»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja la taza roja 2 en 1 a 6.990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«baja la taza 2 en 1 a 6.990»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quedan 14 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«llegaron 5 prensas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«stock de prensa en 9»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«marca la prensa como agotada»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«se me rompieron 3 prensas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quita 3 unidades de la prensa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«vendí 2 colombia y quedan 5»: avisa que no usó el 5",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cuantos clientes nuevos» no habla de crear productos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que dia vendi mas» no responde otra cosa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«no se vende» sigue siendo una pregunta",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Revisión final: el comprador no recibe promesas de más": [
+            {
+                "caso": "«necesito factura»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dan factura?»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho internacional»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho a todo chile»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho por bluexpress a temuco»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho express en 2 horas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho los domingos»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dan boleta electronica de honorarios»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«despacho a Punta Arenas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho a regiones»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«dan boleta?» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola, dan boleta» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«ustedes dan boletas?» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despacho» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hacen despachos a santiago» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«el despacho es gratis?» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen despacho» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«buenas, hacen despacho porfa» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me pueden dar boleta» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«necesito boleta» responde derecho",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la comuna sale con su nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola. gracias» nunca queda en blanco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«hola, eres un robot?» nunca queda en blanco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«eres un robot? hola» nunca queda en blanco",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "dos dudas del mismo tema se responden una vez",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Revisión final: la lista solo lleva lo pedido": [
+            {
+                "caso": "«2 colombia y 1 taza azul»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«3 prensas de 1 litro y 2 colombia»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 colombia descafeinado y 1 peru»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero 2 de 500 de colombia y 1 peru»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 colombia y 1 taza roja»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«2 colombia de 250 g y 1 prensa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«quiero 2 colombia y 1 peru porfa»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«me llevo 2 colombia y 3 filtros»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "lo que no calza se dice y se muestra",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«agrega 2 tazas azules» no agrega la roja",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Revisión final: presupuesto y rasgos": [
+            {
+                "caso": "«tengo 20 lucas que me alcanza»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tengo 20 lucas que puedo comprar»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«que me alcanza con hasta 20 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe entre 10 y 12 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe entre 10.000 y 12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe de 10 a 12 lucas»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«café entre 10 mil y 12 mil»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe entre $10.000 y $12.000»",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen tazas azules» avisa que no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«taza negra» avisa que no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia descafeinado» avisa que no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia en capsulas» avisa que no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 colombia de 500» avisa que no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«taza xl» avisa que no está",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«tienen tazas rojas» no pone peros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«taza roja» no pone peros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia» no pone peros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«cafe colombia» no pone peros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«brasil molido» no pone peros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«colombia en grano» no pone peros",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«1 colombia de 250» no pone peros",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Revisión final: cargar una configuración no toca la salida del correo": [
+            {
+                "caso": "correo_via queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_servidor queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_puerto queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_usuario queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_remitente queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo_tope queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "smtp_clave queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "telegram_token queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "telegram_chat queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "whatsapp queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "correo_dueno queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "google_calendario queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "planilla queda igual",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "lynoiz_base": 1,
+  "nombre": "Landing o Express",
+  "detalle": "Muestra servicios, responde y deriva a WhatsApp. Sin agenda ni tienda.",
+  "ajustes": {
+    "aviso_pedido": 0,
+    "aviso_caja": 0,
+    "aviso_stock_bajo": 0,
+    "aviso_agotado": 0,
+    "aviso_volvio": 0,
+    "carro": 0,
+    "pedido_whatsapp": 0,
+    "avisame": 0,
+    "resumen": "no",
+    "bot_cliente": 1,
+    "agenda": 0,
+    "respaldo": "diario",
+    "preguntas": "¿Cómo se paga? =\n¿Dan boleta o factura? =\n¿Atienden a domicilio? =\n¿Cuánto demora el trabajo? =\n¿Tiene garantía? ="
+  }
+}

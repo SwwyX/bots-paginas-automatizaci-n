@@ -1,0 +1,22 @@
+{
+  "lynoiz_base": 1,
+  "nombre": "Tienda WooCommerce",
+  "detalle": "Avisos de pedidos y stock, carro abandonado, lista por WhatsApp y resumen diario.",
+  "ajustes": {
+    "aviso_pedido": 1,
+    "aviso_stock_bajo": 1,
+    "aviso_agotado": 1,
+    "aviso_volvio": 1,
+    "pedido_whatsapp": 1,
+    "avisame": 1,
+    "resumen": "diario",
+    "resumen_hora": 20,
+    "carro": 1,
+    "carro_horas": 2,
+    "agenda": 0,
+    "respaldo": "4horas",
+    "bot_cliente": 1,
+    "aviso_caja": 0,
+    "preguntas": "¿Hacen despacho? =\n¿Cuánto demora el despacho? =\n¿Se puede retirar en el local? =\n¿Cómo se paga? =\n¿Dan boleta o factura? =\n¿Tienen cambios o devoluciones? ="
+  }
+}

@@ -1,6 +1,6 @@
 {
     "tipo": "simulado",
-    "fecha": "2026-12-31T02:28:44+00:00",
+    "fecha": "2026-12-31T03:30:52+00:00",
     "wordpress": "7.2",
     "php": "8.3.6",
     "woocommerce": "11.4.2",
@@ -143,6 +143,36 @@
             },
             {
                 "caso": "al dejar datos, va lo que pidió",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«saca 1» quita una sola unidad",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "«borra todo» vacía la lista y lo dice",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "total con la lista vacía",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "pedir por WhatsApp abre con la lista al día",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si se agotó justo antes de pedir, no abre y avisa",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "si cambió el precio justo antes de pedir, no abre y avisa",
                 "ok": true,
                 "error": ""
             },

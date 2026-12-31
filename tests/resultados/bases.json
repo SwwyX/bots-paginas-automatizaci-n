@@ -1,0 +1,278 @@
+{
+    "tipo": "simulado",
+    "fecha": "2026-12-31T03:30:09+00:00",
+    "wordpress": "7.2",
+    "php": "8.3.6",
+    "woocommerce": "11.4.2",
+    "funciones": {
+        "Bases listas para reutilizar": [
+            {
+                "caso": "hay cinco bases",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1-landing: trae nombre y explicación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1-landing: todo lo que pide queda guardado igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1-landing: lo sin responder no lo usa el bot",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1-landing: no toca lo del negocio ni las claves",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "1-landing: no pisa servicios ni preguntas ya escritos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "2-pyme-agenda: trae nombre y explicación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "2-pyme-agenda: todo lo que pide queda guardado igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "2-pyme-agenda: lo sin responder no lo usa el bot",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "2-pyme-agenda: no toca lo del negocio ni las claves",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "2-pyme-agenda: no pisa servicios ni preguntas ya escritos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "3-tienda: trae nombre y explicación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "3-tienda: todo lo que pide queda guardado igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "3-tienda: lo sin responder no lo usa el bot",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "3-tienda: no toca lo del negocio ni las claves",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "3-tienda: no pisa servicios ni preguntas ya escritos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "4-tienda-local: trae nombre y explicación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "4-tienda-local: todo lo que pide queda guardado igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "4-tienda-local: lo sin responder no lo usa el bot",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "4-tienda-local: no toca lo del negocio ni las claves",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "4-tienda-local: no pisa servicios ni preguntas ya escritos",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "5-tienda-grande: trae nombre y explicación",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "5-tienda-grande: todo lo que pide queda guardado igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "5-tienda-grande: lo sin responder no lo usa el bot",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "5-tienda-grande: no toca lo del negocio ni las claves",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "5-tienda-grande: no pisa servicios ni preguntas ya escritos",
+                "ok": true,
+                "error": ""
+            }
+        ],
+        "Copiar la configuración a otra página": [
+            {
+                "caso": "la copia no lleva nombre",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva correo_dueno",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva whatsapp",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva direccion",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva google_calendario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva planilla",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva comentario_url",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva smtp_usuario",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva smtp_remitente",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva telegram_chat",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva smtp_clave",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva telegram_token",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "la copia no lleva la clave de Google",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "ida y vuelta: la otra página queda igual",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "un archivo con claves o contacto metidos a mano: se ignoran",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "valores imposibles: se mantiene lo anterior",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "HTML en un texto: queda limpio",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: vacío",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: no es JSON",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: otro JSON",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: sin ajustes",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: ajustes que no existen",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: solo claves",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: ajuste que es lista",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo malo: demasiado grande",
+                "ok": true,
+                "error": ""
+            },
+            {
+                "caso": "archivo guardado con el Bloc de notas (BOM)",
+                "ok": true,
+                "error": ""
+            }
+        ]
+    }
+}

@@ -16,7 +16,7 @@ define('LYB_VERSION', '0.3.2');
 define('LYB_ARCHIVO', __FILE__);
 define('LYB_DIR', __DIR__ . '/');
 
-foreach (['cripto', 'ajustes', 'bd', 'correo', 'telegram', 'avisos', 'panel', 'informes', 'pedidos', 'stock', 'resumen', 'bot-dueno', 'limite', 'buscador', 'temas', 'lista', 'cambios', 'exportar', 'clientes', 'bot-cliente', 'google', 'planilla', 'agenda', 'agenda-web', 'carro', 'respaldo', 'caja', 'mostrador', 'preguntas', 'privacidad'] as $lyb_clase) {
+foreach (['cripto', 'ajustes', 'bd', 'correo', 'telegram', 'avisos', 'panel', 'informes', 'pedidos', 'stock', 'resumen', 'bot-dueno', 'limite', 'buscador', 'temas', 'lista', 'cambios', 'exportar', 'clientes', 'bot-cliente', 'google', 'planilla', 'agenda', 'agenda-web', 'carro', 'respaldo', 'caja', 'mostrador', 'preguntas', 'privacidad', 'base'] as $lyb_clase) {
     require_once LYB_DIR . "includes/class-lyb-$lyb_clase.php";
 }
 

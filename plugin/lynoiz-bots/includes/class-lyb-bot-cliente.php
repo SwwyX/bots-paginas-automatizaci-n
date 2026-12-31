@@ -96,7 +96,11 @@ class LYB_Bot_Cliente {
     /** @return array texto, productos[], botones[], producto (el que queda en la conversación) */
     public static function responder($mensaje, $contexto = 0) {
         $mensaje = trim(mb_substr(wp_strip_all_tags($mensaje), 0, 500));
-        return self::varias($mensaje, $contexto) ?? self::una($mensaje, $contexto);
+        $r = self::varias($mensaje, $contexto) ?? self::una($mensaje, $contexto);
+        if (($r['productos'] || strpos($r['texto'], 'No encontré') === 0) && ($aun = LYB_Buscador::aun())) {
+            $r['texto'] .= $aun;
+        }
+        return $r;
     }
 
     /** Como escribe la gente en el teléfono: «asen embios», «cuanto bale». Solo palabras que no se confunden con otra. */
@@ -221,7 +225,7 @@ class LYB_Bot_Cliente {
         }
         if ($f = $f ?? self::frecuente($n)) {
             LYB_Temas::es('frecuente:' . $f['pregunta']);
-            return self::armar($f['respuesta'], [], self::contacto($mensaje));
+            return self::armar(self::con_cuidado($f['respuesta'], $f['pregunta'], $mensaje), [], self::contacto($mensaje));
         }
         $extra = apply_filters('lyb_respuesta_cliente', null, $n, $mensaje);
         if ($extra !== null) {
@@ -300,7 +304,7 @@ class LYB_Bot_Cliente {
             if ($es('boleta|factura')) {
                 LYB_Temas::es('boleta');
                 if ($f = self::escrito('boleta|factura')) {
-                    return self::armar($f, [], self::contacto($mensaje));
+                    return self::armar(self::con_cuidado($f, '', $mensaje), [], self::contacto($mensaje));
                 }
                 return self::persona('No tengo confirmado cómo es la boleta o factura.', $mensaje);
             }
@@ -416,6 +420,27 @@ class LYB_Bot_Cliente {
         }));
     }
 
+    /**
+     * «necesito factura» y el negocio solo escribió sobre boletas: su «Sí» no responde eso.
+     * Si preguntan por algo que él no nombró, se dice, y se muestra lo que sí escribió.
+     */
+    private static function con_cuidado($respuesta, $pregunta, $mensaje) {
+        $suyas = LYB_Buscador::palabras("$pregunta $respuesta");
+        $relleno = LYB_Buscador::palabras('ustedes hacen hacer haceis tienen tienes hay dan dar das entregan entrega emiten aceptan acepta venden ofrecen ofrece trabajan realizan cuentan existe existen puedo puedes pueden podria podrian necesito quiero quisiera gustaria saber consulta consultar pregunta preguntar duda favor porfa porfavor hola buenas buenos dias tardes noches gracias oye amigo amiga algun alguna compra compras comprar compro producto productos pedido pedidos cosas tienda local pagina web negocio ahora hoy siempre tambien solo como donde cuando cuanto cual que son esta estan sera sirve funciona pasa caso mas entonces igual bien ok tipo opcion opciones posible seguro cobran cuesta vale sale precio valor costo plata pagar informacion info datos detalle detalles');
+        $faltan = array_filter(LYB_Buscador::palabras($mensaje), function ($w) use ($suyas, $relleno) {
+            if (strlen($w) < 3 && !ctype_digit($w)) {
+                return false;
+            }
+            foreach (array_merge($suyas, $relleno) as $s) {
+                if ($w === $s || (!ctype_digit($w) && (LYB_Buscador::parecidas($w, $s) || (strlen($w) >= 5 && levenshtein($w, $s) <= 1)))) {
+                    return false;
+                }
+            }
+            return true;
+        });
+        return $faltan ? "No tengo confirmado ese detalle. Esto dice el negocio:\n$respuesta" : $respuesta;
+    }
+
     /** Lo que el negocio escribió sobre un tema en sus preguntas frecuentes. */
     private static function escrito($patron) {
         $r = [];
@@ -430,6 +455,14 @@ class LYB_Bot_Cliente {
     /** «café por menos de 10 lucas»: solo lo que hay y cuesta eso o menos. */
     private static function hasta($mensaje) {
         global $wpdb;
+        $mensaje = LYB_Lista::cifras(' ' . strtolower(remove_accents($mensaje)) . ' ');
+        // «entre 10 y 12 lucas»: también hay un mínimo.
+        $piso = 0.0;
+        $mensaje = preg_replace_callback('/(?:entre|de|desde) (?:l[oa]s )?\$?\s*(\d{1,3}(?:\.\d{3})+|\d+) ?(lucas?|lukas?|mil|k)?(?: y | a | hasta )(?:l[oa]s )?(?=\$?\s*(?:(?:\d{1,3}(?:\.\d{3})+|\d{4,})(?!\d)|\d+ ?(?:lucas?|lukas?|mil|k)(?![a-z])))/', function ($x) use (&$piso) {
+            $piso = (float) str_replace('.', '', $x[1]);
+            $piso *= $piso < 1000 ? 1000 : 1;
+            return 'hasta ';
+        }, $mensaje);
         $con = '/(?:por )?(?:menos de|bajo|debajo de|hasta|m[aá]ximo(?: de)?|no m[aá]s de|presupuesto de|tengo)\s+(?:l[oa]s )?\$?\s*(\d{1,3}(?:\.\d{3})+|\d+)(?![\d.,]*\d)\s*(lucas?\b|lukas?\b|mil\b|k\b|pesos\b)?/iu';
         if (!preg_match($con, $mensaje, $m)) {
             return null;
@@ -438,20 +471,20 @@ class LYB_Bot_Cliente {
         if ($tope < 500 && empty($m[2]) && strpos($m[0], '$') === false) {
             return null; // «hasta 5 personas» no es plata
         }
-        $que = self::sin_orden(preg_replace($con, ' ', $mensaje));
+        $que = self::sin_orden(preg_replace([$con, '/ (?:que |para |lo que )*(?:me |nos )?(?:puedo|puede|podria|alcanza\w*|compro|comprar\w*|llevar\w*|llevo|hay|tienen)(?= )/'], ' ', $mensaje));
         $ids = LYB_Buscador::palabras($que) ? LYB_Buscador::buscar($que, 50, true, $tope)
             : $wpdb->get_col($wpdb->prepare("SELECT product_id FROM {$wpdb->prefix}wc_product_meta_lookup l JOIN $wpdb->posts p ON p.ID=l.product_id WHERE p.post_type='product' AND p.post_status='publish' AND l.stock_status='instock' AND l.min_price > 0 AND l.min_price <= %f ORDER BY l.total_sales DESC, l.min_price DESC LIMIT 20", $tope));
-        $ps = array_filter(array_map([__CLASS__, 'visible'], $ids), function ($p) use ($tope) {
-            return $p && $p->is_in_stock() && ($c = self::desde($p, true)) > 0 && $c <= $tope;
+        $ps = array_filter(array_map([__CLASS__, 'visible'], $ids), function ($p) use ($tope, $piso) {
+            return $p && $p->is_in_stock() && ($c = self::desde($p, true)) > 0 && $c <= $tope && $c >= $piso;
         });
         $t = LYB_Informes::plata($tope);
         if (!$ps) {
             LYB_Temas::es('sin-producto');
-            return self::persona("No encontré algo así disponible por $t o menos.", $mensaje);
+            return self::persona($piso ? 'No encontré algo así disponible entre ' . LYB_Informes::plata($piso) . " y $t." : "No encontré algo así disponible por $t o menos.", $mensaje);
         }
         LYB_Temas::es('catalogo');
         $r = self::responder_productos(array_slice(array_values($ps), 0, 4), false, '');
-        $r['texto'] = "Esto hay por $t o menos:";
+        $r['texto'] = $piso ? 'Esto hay entre ' . LYB_Informes::plata($piso) . " y $t:" : "Esto hay por $t o menos:";
         return self::con_mas($r, count($ps) > 4);
     }
 
@@ -630,6 +663,26 @@ class LYB_Bot_Cliente {
         return strpos(self::medidas($de), " $pide ") !== false ? '' : str_replace('coma', ',', strlen($pide) < 5 && !preg_match('/\d /', $pide) ? 'talla ' . strtoupper($pide) : $pide);
     }
 
+    /** «tazas azules», «colombia descafeinado», «colombia de 500»: un rasgo que ese producto no nombra. */
+    private static function rasgo_que_no_hay($p, $mensaje) {
+        $m = self::medidas($mensaje);
+        if (preg_match('/ de (\d{2,4}) (?!' . LYB_Cambios::MEDIDAS . '|lucas?|mil |pesos)/', "$m ", $x) && LYB_Cambios::sobra($p, $x[1]) !== '') {
+            return $x[1];
+        }
+        $rasgos = 'roj[oa]|azul|verde|negr[oa]|blanc[oa]|amarill[oa]|rosad[oa]|rosa|celeste|gris|cafe|morad[oa]|naranj[oa]|dorad[oa]|plateada|beige|xs|xl|xxl|descafeinad[oa]|capsula|organic[oa]|molid[oa]|grano|instantane[oa]|integral|vegan[oa]|sin azucar|light|electric[oa]|inalambric[oa]|cuero|madera|metal|acero|vidrio|plastico|algodon|lana';
+        if (!preg_match_all("/ ($rasgos)(?:e?s)?(?= )/", $m, $x)) {
+            return '';
+        }
+        $de = LYB_Buscador::palabras($p->get_name() . ' ' . $p->get_short_description() . ' ' . $p->get_description());
+        foreach (array_intersect($x[1], array_merge(...array_map(function ($w) use ($p) { return LYB_Buscador::ajenas($p->get_id(), $w) || strlen($w) < 3 ? [$w] : []; }, $x[1]))) as $w) {
+            $s = LYB_Buscador::palabras($w)[0] ?? '';
+            if ($s !== '' && !array_filter($de, function ($d) use ($s) { return LYB_Buscador::parecidas($s, $d); }) && LYB_Cambios::sobra($p, $w) === '' && !self::variacion($p, $w)) {
+                return $w;
+            }
+        }
+        return '';
+    }
+
     /** Hay más de lo que cabe en la conversación: se dice y se ofrece la tienda completa. */
     private static function con_mas($r, $hay) {
         if ($hay) {
@@ -644,7 +697,7 @@ class LYB_Bot_Cliente {
         if (!preg_match('/ (?:envi(?:o|os|a|an|as|ar|arian|en)|despach\w*|delivery|reparto|reparten|mandan|llegan)(?: (?:cuanto|sale|es|cuesta|vale|tienen|hacen|el|un|gratis|hay|pedidos?|productos?))* (?:a|hasta|para) (?:la |el |las |los )?((?:[a-z]{3,} ?){1,4})/', $n, $m)) {
             return '';
         }
-        $d = trim(preg_replace('/ (?:cuanto|cuando|cuesta|sale|vale|hay|tienen|con|por|porfa|gratis|cuantos|demora|que|como|hoy|manana|en|el|los|las|si|y|o|gracias|hacen) .*$/', '', ' ' . trim($m[1]) . ' '));
+        $d = trim(preg_replace('/ (?:cuanto|cuando|cuesta|sale|vale|hay|tienen?|con|por|porfa|gratis|cuantos|demora|que|como|hoy|manana|en|el|los|las|si|y|o|gracias|hacen) .*$/', '', ' ' . trim($m[1]) . ' '));
         return preg_match('/^(?:mi|tu|su|casa|domicilio|todo|toda|que|donde|cual|cuanto|regalo|empresa|otra?s?|hoy|manana|el|una?|retir\w*|hora|tiempo)(?: |$)/', $d) && !preg_match('/^otras? (?:ciudad|region|comuna)/', $d) ? '' : ucwords($d);
     }
 
@@ -699,6 +752,8 @@ class LYB_Bot_Cliente {
             }
             if ($p === $papa && $p->is_in_stock() && strpos($texto, 'No alcanza') !== 0 && ($no = self::tamano_que_no_hay($p, $mensaje))) {
                 $texto = "No veo $no de ese producto. Esto es lo que hay:";
+            } elseif (strpos($texto, 'Esto es lo') === 0 && ($no = self::rasgo_que_no_hay($papa, $mensaje))) {
+                $texto = "No veo «{$no}» en ese producto. Esto es lo más parecido:";
             }
         } else {
             $texto = 'Encontré estas opciones:';

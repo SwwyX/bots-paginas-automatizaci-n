@@ -1,6 +1,6 @@
 {
  "tipo": "simulado",
- "fecha": "2026-12-31T01:28:15.488664+00:00",
+ "fecha": "2026-12-31T03:20:22.718381+00:00",
  "funciones": {
   "Instalación desde cero: express": [
    {
@@ -20,6 +20,16 @@
    },
    {
     "caso": "guarda los ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "parte desde una base sin perder lo escrito",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "descarga su configuración, la vuelve a cargar y rechaza otro archivo",
     "ok": true,
     "error": ""
    },
@@ -147,6 +157,16 @@
    },
    {
     "caso": "guarda los ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "parte desde una base sin perder lo escrito",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "descarga su configuración, la vuelve a cargar y rechaza otro archivo",
     "ok": true,
     "error": ""
    },
@@ -299,6 +319,16 @@
    },
    {
     "caso": "guarda los ajustes",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "parte desde una base sin perder lo escrito",
+    "ok": true,
+    "error": ""
+   },
+   {
+    "caso": "descarga su configuración, la vuelve a cargar y rechaza otro archivo",
     "ok": true,
     "error": ""
    },
@@ -534,13 +564,13 @@
    },
    {
     "caso": "caja: anular devuelve las unidades",
-    "ok": true,
-    "error": ""
+    "ok": false,
+    "error": "locator.click: Timeout 9000ms exceeded."
    },
    {
     "caso": "caja: en un teléfono se lee completa",
-    "ok": true,
-    "error": ""
+    "ok": false,
+    "error": "locator.waitFor: Timeout 9000ms exceeded."
    },
    {
     "caso": "cliente: dos preguntas en un mensaje",

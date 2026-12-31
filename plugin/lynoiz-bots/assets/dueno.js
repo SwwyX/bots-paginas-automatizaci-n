@@ -58,7 +58,7 @@
     if (frase) frase.addEventListener('submit', function (ev) {
       var i = frase.querySelector('input'), t = i.value.trim();
       ev.preventDefault();
-      if (t) { pedir('/escribir', { texto: t }); i.select(); }
+      if (t) { quieto = 0; pedir('/escribir', { texto: t }); i.select(); }
     });
   });
 })();
